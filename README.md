@@ -6,6 +6,6 @@ A phone-friendly Mandarin learning app for English speakers: daily practice (20�
 
 Use Safari on iPhone or Chrome on Android / computer, and allow the microphone for speaking practice.
 
-Lesson content adapted from 《學華語向前走》第一冊, © 僑務委員會 Overseas Community Affairs Council, R.O.C. (Taiwan), used under its open licence.
+Lesson content adapted from 《學華語向前走》第一、二冊, © 僑務委員會 Overseas Community Affairs Council, R.O.C. (Taiwan), used under its open licence.
 
 `src/` holds the editable parts; `index.html` is built by inserting `data.js` and `app.js` into `shell.html`.

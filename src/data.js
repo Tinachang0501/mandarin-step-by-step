@@ -1,4 +1,4 @@
-// Content adapted from 《學華語向前走》第一冊 (Let's Learn Mandarin for Children, Book 1),
+// Content adapted from 《學華語向前走》第一、二冊 (Let's Learn Mandarin for Children, Book 1),
 // © 僑務委員會 Overseas Community Affairs Council, R.O.C. (Taiwan) — openly licensed for
 // reproduction, adaptation and public transmission. Taiwan-colloquial extras and English notes added.
 // Format — vocab: "zh|pinyin|English|note"; sentence: "tok|tok|...;pinyin;English" (leading * = Taiwan everyday extra)

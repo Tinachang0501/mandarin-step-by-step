@@ -233,7 +233,7 @@ function renderHome() {
     <button class="btn big" id="go">${doneToday ? "Practise more" : "Start today's practice"} →</button>
   </section>
   <section class="card cur" id="curLesson">
-    <div class="tag">Current lesson ${L.id} / ${LESSONS.length}</div>
+    <div class="tag">Current: ${L.label} · ${L.id}/${LESSONS.length}</div>
     <div class="lt">${esc(L.zh)}</div>${pyHTML(L.py)}<div class="en">${esc(L.en)}</div>
     <div class="bar"><i style="width:${lessonProgress(L.id)}%"></i></div><div class="muted small">${lessonProgress(L.id)}% learned · next lesson unlocks at 70%</div>
   </section>
@@ -251,9 +251,9 @@ function renderHome() {
 /* ========== LESSONS ========== */
 function renderLessons() {
   setTab("lessons");
-  view.innerHTML = `<h2>Lessons</h2><p class="muted">From 《學華語向前走》Book 1, with 🇹🇼 everyday Taiwan extras for adults.</p>` +
-    LESSONS.map(L => `<button class="card lrow ${L.id > S.lesson ? "locked" : ""}" data-l="${L.id}">
-      <div class="num">${L.id}</div><div class="lmain"><div class="lt2">${esc(L.zh)}</div><div class="muted small">${esc(L.en)}</div>
+  view.innerHTML = `<h2>Lessons</h2><p class="muted">From 《學華語向前走》Books 1–2 (24 lessons), with 🇹🇼 everyday Taiwan extras for adults.</p>` +
+    LESSONS.map(L => `${L.num === 1 ? `<h3>📘 Book ${L.book} 第${L.book === 1 ? "一" : "二"}冊</h3>` : ""}<button class="card lrow ${L.id > S.lesson ? "locked" : ""}" data-l="${L.id}">
+      <div class="num">${L.num}</div><div class="lmain"><div class="lt2">${esc(L.zh)}</div><div class="muted small">${esc(L.en)}</div>
       <div class="bar sm"><i style="width:${lessonProgress(L.id)}%"></i></div></div><div class="chev">${L.id > S.lesson ? "🔒" : "›"}</div></button>`).join("");
   view.querySelectorAll("[data-l]").forEach(b => b.onclick = () => renderLesson(+b.dataset.l));
 }
@@ -263,7 +263,7 @@ function renderLesson(id) {
   const words = BY_LESSON[id].filter(i => i.kind === "word");
   view.innerHTML = `
   <button class="back" id="back">‹ Lessons</button>
-  <div class="tag">Lesson ${L.id}</div><h2 class="zh-h">${esc(L.zh)}</h2>${pyHTML(L.py)}<p class="en">${esc(L.en)} — <i>${esc(L.goal)}</i></p>
+  <div class="tag">${L.label}</div><h2 class="zh-h">${esc(L.zh)}</h2>${pyHTML(L.py)}<p class="en">${esc(L.en)} — <i>${esc(L.goal)}</i></p>
   ${id > S.lesson ? `<div class="note">🔒 This lesson unlocks when the previous one reaches 70%. You can still look and practise.</div>` : ""}
   <div class="row gap"><button class="btn" id="pl">Practise this lesson</button><button class="btn ghost" id="rp">🗣️ Role-play</button></div>
   <h3>Dialogue <button class="mini" id="playAll">▶ Play all</button></h3>
@@ -300,7 +300,7 @@ function endSession() {
   const adv = maybeAdvance();
   view.innerHTML = `<section class="hero done"><div class="big-emoji">${s.right / n >= 0.8 ? "🎉" : s.right / n >= 0.5 ? "👍" : "💪"}</div>
     <h2>${s.right} / ${n} correct</h2><p>${s.right / n >= 0.8 ? "太棒了！tài bàng le! — Excellent!" : "加油！jiāyóu! — Keep going, mistakes are how you learn."}</p>
-    ${adv ? `<div class="note good">🔓 New lesson unlocked: Lesson ${S.lesson} ${esc(lessonOf(S.lesson).zh)}</div>` : ""}
+    ${adv ? `<div class="note good">🔓 New lesson unlocked: ${lessonOf(S.lesson).label} ${esc(lessonOf(S.lesson).zh)}</div>` : ""}
     ${s.wrongIds.length ? `<p class="muted">${s.wrongIds.length} item(s) added to your Mistakes book.</p>` : ""}
     <p class="muted">🔥 ${S.streak}-day streak</p>
     <div class="row gap center"><button class="btn" id="h">Home</button>${s.wrongIds.length ? `<button class="btn ghost" id="m">Fix mistakes now</button>` : ""}</div></section>`;
@@ -344,7 +344,7 @@ function explainHTML(it) {
     const ex = Object.values(ITEMS).find(i => i.kind === "sent" && i.zh.includes(it.zh));
     if (ex) h += `<p>Example: ${esc(ex.zh)} ${spk(ex.zh)}<br><span class="muted">${esc(ex.en)}</span></p>`;
   }
-  h += `<p class="muted small">From Lesson ${L.id} 「${esc(L.zh)}」${it.tw ? " · 🇹🇼 everyday Taiwan usage" : ""}</p>`;
+  h += `<p class="muted small">From ${L.label} 「${esc(L.zh)}」${it.tw ? " · 🇹🇼 everyday Taiwan usage" : ""}</p>`;
   return h;
 }
 function distractWords(it, n, key) {
@@ -492,12 +492,12 @@ function renderTalk(lid) {
   setTab("talk");
   if (!lid) {
     view.innerHTML = `<h2>Talk 🗣️</h2><p class="muted">Have a short conversation with 小美 Xiaomei. She speaks, you answer out loud (or type). She'll understand any answer that fits — it doesn't have to match the hint exactly.</p>` +
-      LESSONS.map(L => `<button class="card lrow" data-t="${L.id}"><div class="num">${L.id}</div><div class="lmain"><div class="lt2">${esc(L.zh)}</div><div class="muted small">${esc(L.roleplay.map(r => r.npc.split(";")[2]).filter(Boolean)[0] || L.en)}</div></div><div class="chev">›</div></button>`).join("");
+      LESSONS.map(L => `${L.num === 1 ? `<h3>📘 Book ${L.book}</h3>` : ""}<button class="card lrow" data-t="${L.id}"><div class="num">${L.num}</div><div class="lmain"><div class="lt2">${esc(L.zh)}</div><div class="muted small">${esc(L.roleplay.map(r => r.npc.split(";")[2]).filter(Boolean)[0] || L.en)}</div></div><div class="chev">›</div></button>`).join("");
     view.querySelectorAll("[data-t]").forEach(b => b.onclick = () => renderTalk(+b.dataset.t));
     return;
   }
   const L = lessonOf(lid); let step = 0, tries = 0;
-  view.innerHTML = `<button class="back" id="back">‹ Talk</button><h2>Chat with 小美 · Lesson ${L.id}</h2>
+  view.innerHTML = `<button class="back" id="back">‹ Talk</button><h2>Chat with 小美 · ${L.label}</h2>
   <div class="chat" id="chat"></div>
   <div class="composer" id="comp">
     ${SR ? `<button class="mic small-mic" id="mic">🎤</button>` : ""}
@@ -565,7 +565,7 @@ function renderMistakes() {
   const ids = Object.keys(S.wrong).sort((a, b) => (S.wrong[b].at || 0) - (S.wrong[a].at || 0));
   view.innerHTML = `<h2>Mistakes book 📕</h2><p class="muted">Items leave this book after you get them right twice in a row.</p>
   ${ids.length ? `<button class="btn big" id="pm">Practise my ${ids.length} mistake${ids.length > 1 ? "s" : ""}</button>` : `<div class="card center">No mistakes right now. 太棒了！🎉</div>`}
-  <div class="wlist">${ids.map(id => { const it = ITEMS[id]; if (!it) return ""; const z = it.kind === "reply" ? it.zh + " → " + it.ans : it.zh; return `<div class="wrow"><div class="lmain"><span class="zh">${esc(z)}</span>${pyHTML(it.kind === "reply" ? it.ansPy : it.py)}<div class="en">${esc(it.kind === "reply" ? it.ansEn : it.en)}</div><div class="muted small">Missed ${S.wrong[id].n}× · right in a row: ${S.wrong[id].streak}/2 · Lesson ${it.lesson}</div></div>${spk(it.kind === "reply" ? it.ans : it.zh)}</div>`; }).join("")}</div>`;
+  <div class="wlist">${ids.map(id => { const it = ITEMS[id]; if (!it) return ""; const z = it.kind === "reply" ? it.zh + " → " + it.ans : it.zh; return `<div class="wrow"><div class="lmain"><span class="zh">${esc(z)}</span>${pyHTML(it.kind === "reply" ? it.ansPy : it.py)}<div class="en">${esc(it.kind === "reply" ? it.ansEn : it.en)}</div><div class="muted small">Missed ${S.wrong[id].n}× · right in a row: ${S.wrong[id].streak}/2 · ${lessonOf(it.lesson).label}</div></div>${spk(it.kind === "reply" ? it.ans : it.zh)}</div>`; }).join("")}</div>`;
   const pm = $("#pm"); if (pm) pm.onclick = () => startSession(buildSession({ mistakes: true }));
 }
 
@@ -575,13 +575,13 @@ function renderAsk() {
   view.innerHTML = `<h2>Ask ❓</h2><p class="muted">Look up any word or sentence from your lessons (English, pinyin or Chinese), or read the explanations below.</p>
   <input class="search" id="sq" placeholder="e.g. birthday, xihuan, 喜歡, how many…" autocomplete="off"><div id="sr"></div>
   <h3>Common questions</h3>${FAQ.map(([q, a]) => `<details class="card faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
-  <h3>All grammar points</h3>${LESSONS.map(L => L.grammar.map(g => `<details class="card faq"><summary><span class="tag">L${L.id}</span> ${esc(g.t)}</summary><p>${esc(g.en)}</p>${g.ex.map(x => `<div class="ex">${esc(x)} ${spk(x)}</div>`).join("")}</details>`).join("")).join("")}`;
+  <h3>All grammar points</h3>${LESSONS.map(L => L.grammar.map(g => `<details class="card faq"><summary><span class="tag">B${L.book}·L${L.num}</span> ${esc(g.t)}</summary><p>${esc(g.en)}</p>${g.ex.map(x => `<div class="ex">${esc(x)} ${spk(x)}</div>`).join("")}</details>`).join("")).join("")}`;
   const strip = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, "").toLowerCase();
   $("#sq").oninput = e => {
     const q = e.target.value.trim(); if (!q) { $("#sr").innerHTML = ""; return; }
     const qs = strip(q);
     const hits = Object.values(ITEMS).filter(i => i.kind !== "reply" && (i.zh.includes(q) || strip(i.py || "").includes(qs) || (i.en || "").toLowerCase().includes(q.toLowerCase()))).slice(0, 25);
-    $("#sr").innerHTML = hits.length ? `<div class="wlist">${hits.map(h => `<div class="wrow"><div class="lmain"><span class="zh">${esc(h.zh)}</span>${pyHTML(h.py)}<div class="en">${esc(h.en)}</div>${h.note ? `<div class="muted small">${esc(h.note)}</div>` : ""}<div class="muted small">Lesson ${h.lesson}${h.tw ? " · 🇹🇼" : ""}</div></div>${spk(h.zh)}</div>`).join("")}</div>`
+    $("#sr").innerHTML = hits.length ? `<div class="wlist">${hits.map(h => `<div class="wrow"><div class="lmain"><span class="zh">${esc(h.zh)}</span>${pyHTML(h.py)}<div class="en">${esc(h.en)}</div>${h.note ? `<div class="muted small">${esc(h.note)}</div>` : ""}<div class="muted small">${lessonOf(h.lesson).label}${h.tw ? " · 🇹🇼" : ""}</div></div>${spk(h.zh)}</div>`).join("")}</div>`
       : `<div class="card muted">Not in your lessons yet. Try another word, or ask your Chinese-speaking friend 😊</div>`;
   };
 }
@@ -602,9 +602,9 @@ function renderSettings() {
   <div class="card set"><b>Move progress between devices</b>
   <button class="btn ghost" id="cp">Copy progress code</button>
   <textarea id="code" placeholder="Paste a progress code here"></textarea><button class="btn ghost" id="ps">Load pasted code</button></div>
-  <div class="card set"><b>Lessons</b><label>Unlock up to lesson <select id="ul">${LESSONS.map(L => `<option ${S.lesson === L.id ? "selected" : ""}>${L.id}</option>`).join("")}</select></label>
+  <div class="card set"><b>Lessons</b><label>Unlock up to lesson <select id="ul">${LESSONS.map(L => `<option value="${L.id}" ${S.lesson === L.id ? "selected" : ""}>${L.label} ${esc(L.zh)}</option>`).join("")}</select></label>
   <button class="mini danger" id="rs">Reset all progress</button></div>
-  <p class="muted small">Lesson content adapted from 《學華語向前走》第一冊, © 僑務委員會 (OCAC, Taiwan), used under its open licence. Audio uses your device's Taiwan Mandarin voice.</p>`;
+  <p class="muted small">Lesson content adapted from 《學華語向前走》第一、二冊, © 僑務委員會 (OCAC, Taiwan), used under its open licence. Audio uses your device's Taiwan Mandarin voice.</p>`;
   $("#back").onclick = renderHome;
   $("#nm").onchange = e => { S.name = e.target.value.trim(); save(); };
   $("#gl").onchange = e => { S.goal = +e.target.value; save(); };
@@ -613,7 +613,7 @@ function renderSettings() {
   $("#rt").onchange = e => { S.rate = +e.target.value; save(); };
   $("#vc").onchange = e => { S.voice = e.target.value; save(); };
   $("#test").onclick = () => speak("你好！我是你的華語老師。歡迎來臺灣！");
-  $("#ul").onchange = e => { S.lesson = +e.target.value; save(); toast("Current lesson: " + S.lesson); };
+  $("#ul").onchange = e => { S.lesson = +e.target.value; save(); toast("Current: " + lessonOf(S.lesson).label); };
   $("#cp").onclick = async () => {
     const code = btoa(unescape(encodeURIComponent(JSON.stringify(S))));
     try { await navigator.clipboard.writeText(code); toast("Copied! Paste it on your other device."); } catch (e) { $("#code").value = code; toast("Select and copy the code below"); }
