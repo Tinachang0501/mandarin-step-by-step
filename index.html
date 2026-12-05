@@ -727,6 +727,15 @@ function maybeAdvance() {
 }
 
 /* ========== Session builder ========== */
+const GAMES = [
+  { id: "cards", icon: "🃏", name: "Flashcards", desc: "Flip & learn words", kinds: ["word"], types: ["flash"] },
+  { id: "listen", icon: "🎧", name: "Listening", desc: "Hear it, pick it", kinds: ["word", "sent"], types: ["listen", "listenmean"] },
+  { id: "meaning", icon: "🔤", name: "Word quiz", desc: "Chinese ⇄ English", kinds: ["word"], types: ["meaning", "reverse"] },
+  { id: "build", icon: "🧩", name: "Sentence builder", desc: "Put words in order", kinds: ["sent"], types: ["build"] },
+  { id: "fill", icon: "✏️", name: "Fill the gap", desc: "Sentence patterns", kinds: ["sent"], types: ["fill"] },
+  { id: "speak", icon: "🎤", name: "Speak it", desc: "Pronunciation check", kinds: ["word", "sent"], types: ["speak"] },
+  { id: "reply", icon: "💬", name: "Quick replies", desc: "Answer like a local", kinds: ["reply"], types: ["reply", "replyspeak"] }
+];
 function questionFor(it) {
   const seen = S.srs[it.id]?.seen || 0;
   if (it.kind === "word") {
@@ -742,6 +751,13 @@ function questionFor(it) {
 function buildSession(opts = {}) {
   const N = opts.n || S.goal; const d = today(); const out = []; const used = new Set();
   const add = (it, type) => { if (!it || used.has(it.id) || out.length >= N) return; used.add(it.id); out.push({ it, type: type || questionFor(it) }); };
+  if (opts.game) {
+    const g = GAMES.find(g => g.id === opts.game);
+    const pool = Object.values(ITEMS).filter(i => i.lesson <= S.lesson && g.kinds.includes(i.kind));
+    const seenFirst = pool.filter(i => S.srs[i.id]), fresh = pool.filter(i => !S.srs[i.id]);
+    shuffle(seenFirst).concat(shuffle(fresh)).slice(0, opts.n || 12).forEach(i => add(i, pick(g.types, 1)[0]));
+    return shuffle(out);
+  }
   if (opts.mistakes) {
     shuffle(Object.keys(S.wrong)).forEach(id => add(ITEMS[id]));
     return out;
@@ -764,10 +780,12 @@ function buildSession(opts = {}) {
   // 4) top up with current lesson, then anything unlocked
   shuffle(cur).forEach(i => add(i));
   shuffle(unlocked).forEach(i => add(i));
-  // keep new flashcards near the start but mix the rest
+  // at most 8 flashcards per session; other new words become games
+  let fc = 0;
+  out.forEach(q => { if (q.type === "flash" && ++fc > 8) q.type = pick(["meaning", "listen", "reverse"], 1)[0]; });
   const flashes = out.filter(q => q.type === "flash"), rest = shuffle(out.filter(q => q.type !== "flash"));
   const mixed = [];
-  flashes.forEach((f, k) => { mixed.push(f); if (rest.length && k % 2 === 1) mixed.push(rest.shift()); });
+  flashes.forEach((f, k) => { mixed.push(f); if (rest.length && k % 2 === 1) mixed.push(rest.shift()); if (rest.length && k % 2 === 1) mixed.push(rest.shift()); });
   return mixed.concat(rest);
 }
 
@@ -807,13 +825,15 @@ function renderHome() {
     <div class="lt">${esc(L.zh)}</div>${pyHTML(L.py)}<div class="en">${esc(L.en)}</div>
     <div class="bar"><i style="width:${lessonProgress(L.id)}%"></i></div><div class="muted small">${lessonProgress(L.id)}% learned · next lesson unlocks at 70%</div>
   </section>
-  <div class="grid2">
+  <h3>🎮 Games — pick one</h3>
+  <div class="grid2">${GAMES.map(g => `<button class="tile" data-game="${g.id}">${g.icon}<b>${g.name}</b><span>${g.desc}</span></button>`).join("")}
     <button class="tile" data-go="talk">🗣️<b>Talk</b><span>Role-play a real chat</span></button>
     <button class="tile" data-go="mistakes">📕<b>Mistakes</b><span>${mist} to fix</span></button>
   </div>`;
   $("#go").onclick = () => startSession(buildSession());
   $("#curLesson").onclick = () => renderLesson(L.id);
   view.querySelectorAll("[data-go]").forEach(b => b.onclick = () => route(b.dataset.go));
+  view.querySelectorAll("[data-game]").forEach(b => b.onclick = () => startSession(buildSession({ game: b.dataset.game })));
 }
 
 /* ========== LESSONS ========== */
@@ -884,7 +904,7 @@ function nextQ() {
   view.innerHTML = head + `<div id="q" class="q"></div><div id="fb"></div>`;
   $("#quit").onclick = () => { document.body.classList.remove("in-session"); SESSION = null; renderHome(); toast("Saved — see you soon!"); };
   const Q = $("#q");
-  ({ flash: qFlash, meaning: qMeaning, listen: qListen, reverse: qReverse, speakword: qSpeak, speak: qSpeak, build: qBuild, fill: qFill, listenmean: qListenMean, reply: qReply, replyspeak: qReplySpeak }[type] || qMeaning)(Q, it);
+  (it.kind === "sent" && type === "listen" ? qListenMean : { flash: qFlash, meaning: qMeaning, listen: qListen, reverse: qReverse, speakword: qSpeak, speak: qSpeak, build: qBuild, fill: qFill, listenmean: qListenMean, reply: qReply, replyspeak: qReplySpeak }[type] || qMeaning)(Q, it);
   window.scrollTo(0, 0);
 }
 function answered(it, correct, extra = "") {
