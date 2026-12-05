@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f5f5b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>學華語向前走 · Step-by-Step Mandarin</title>
+<style>
+:root{--bg:#fbf6ee;--card:#fff;--ink:#22302f;--muted:#6b7a78;--teal:#1f5f5b;--teal2:#2f8079;--red:#d4473a;--gold:#e8a93a;--ok:#2e8b57;--bad:#c8433a;--line:#e9e1d4;--r:16px;
+--zh:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,var(--zh),sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+header .brand{font-family:var(--zh);font-weight:700;font-size:18px;letter-spacing:1px}
+header .brand small{display:block;font:500 11px/1 -apple-system,sans-serif;opacity:.8;letter-spacing:0;margin-top:3px}
+#gear{background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+main{max-width:640px;margin:0 auto;padding:16px 16px 110px}
+body.in-session nav,body.in-session header{display:none}
+body.in-session main{padding-top:calc(12px + env(safe-area-inset-top))}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;border:0;font-size:11px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 0;cursor:pointer}
+nav button span{font-size:21px}
+nav button.on{color:var(--teal);font-weight:700}
+h2{margin:6px 0 4px;font-size:22px}h3{margin:22px 0 8px;font-size:17px;display:flex;align-items:center;gap:8px}
+.zh,.lt,.lt2,.zh-h,.hi{font-family:var(--zh)}
+.zh-h{font-size:28px;margin:2px 0}
+.py{color:var(--teal2);font-size:14px;margin:2px 0}
+.en{color:var(--ink)}.muted{color:var(--muted)}.small{font-size:13px}.center{text-align:center;justify-content:center}
+.card{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:10px 0;font:inherit;color:inherit}
+button.card{cursor:pointer}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:999px;padding:12px 20px;font:600 16px/1 inherit;cursor:pointer;font-family:inherit}
+.btn:disabled{opacity:.4}.btn.ghost{background:#fff;color:var(--teal);border:2px solid var(--teal)}.btn.big{width:100%;padding:16px;font-size:17px;margin-top:12px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:13px inherit;font-family:inherit;color:var(--teal);cursor:pointer}
+.mini.danger{color:var(--bad)}
+.row{display:flex;flex-wrap:wrap}.gap{gap:10px;margin:12px 0}.hidden{display:none!important}
+.tag{display:inline-block;background:#f1e7d6;color:#8a5a12;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px}
+.note{background:#fff7e6;border:1px solid #f1d9a6;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}.note.good{background:#e9f6ee;border-color:#b8e0c6}
+.bar{height:8px;background:#efe6d8;border-radius:99px;overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal2),var(--gold));border-radius:99px;transition:width .4s}.bar.sm{height:6px;margin:6px 0 0}
+/* home */
+.hero{background:linear-gradient(160deg,var(--teal),#174744);color:#fff;border-radius:22px;padding:18px;margin-bottom:6px}
+.hero .muted{color:#cfe3e0}.hero-top{display:flex;justify-content:space-between;align-items:flex-start}
+.hi{font-size:22px;font-weight:700}.hi-py{font-size:13px;opacity:.8}
+.streak{background:rgba(255,255,255,.15);border-radius:999px;padding:4px 12px;font-weight:700}
+.ring-wrap{display:flex;gap:16px;align-items:center;margin:16px 0 4px}
+.ring{--p:0;width:96px;height:96px;flex:none;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.18) 0);display:grid;place-items:center}
+.ring span{width:76px;height:76px;border-radius:50%;background:#1b524e;display:grid;place-items:center;font-size:26px;font-weight:800}
+.ring small{font-size:13px;opacity:.75}.ring-txt{font-size:14px}
+.hero .btn.big{background:var(--gold);color:#3a2604}
+.hero.done{text-align:center}.big-emoji{font-size:56px}
+.cur .lt{font-size:22px;font-weight:700;margin-top:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;font-size:26px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;cursor:pointer;font-family:inherit;color:inherit}
+.tile b{font-size:16px}.tile span{font-size:13px;color:var(--muted)}
+/* lessons */
+.lrow{display:flex;align-items:center;gap:14px}.lrow.locked{opacity:.6}
+.num{width:38px;height:38px;flex:none;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700}
+.lmain{flex:1;min-width:0}.lt2{font-size:18px;font-weight:600}.chev{font-size:22px;color:var(--muted)}
+.back{background:none;border:0;color:var(--teal);font:600 15px inherit;font-family:inherit;padding:4px 0;cursor:pointer}
+.dlg .line{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.who{flex:none;width:56px;font-family:var(--zh);font-weight:700;color:var(--red);font-size:14px;padding-top:3px}
+.dlg .zh{font-size:19px}
+.wlist{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.wrow{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}.wrow:last-child{border:0}
+.wrow .zh{font-size:20px;font-weight:600}.pyi{color:var(--teal2);font-size:14px;margin-left:4px}
+.gram p{margin:6px 0}.ex{font-family:var(--zh);font-size:17px;padding:4px 0}
+.spk{background:#eaf3f2;border:0;border-radius:999px;width:36px;height:36px;font-size:17px;cursor:pointer;flex:none;vertical-align:middle}
+.spk.slow{background:#f5efe4}.spk.playing{animation:pulse .8s infinite}
+.spk.huge-btn{width:96px;height:96px;font-size:42px;background:var(--teal);box-shadow:0 6px 16px rgba(31,95,91,.3)}
+@keyframes pulse{50%{transform:scale(1.12)}}
+/* session */
+.qhead{display:flex;align-items:center;gap:10px}.qbar{flex:1;margin:0}
+.x{background:none;border:0;font-size:22px;color:var(--muted);cursor:pointer}
+.q{margin-top:14px}.qtype{font-weight:700;color:var(--teal);margin-bottom:10px}
+.prompt{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;text-align:center;margin-bottom:14px}
+.prompt.bubble{text-align:left;border-radius:20px 20px 20px 4px;background:#f2f8f7}
+.huge{font-size:52px;font-weight:700;line-height:1.2}.big-zh{font-size:26px;line-height:1.5}.big-en{font-size:20px;font-weight:600}
+.opts{display:grid;gap:10px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px;font:17px inherit;font-family:inherit;color:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.opt .zh{font-size:21px}.opt small{color:var(--teal2);font-size:13px}
+.opt.right{border-color:var(--ok);background:#e9f6ee}.opt.bad{border-color:var(--bad);background:#fbeceb}
+.blank{display:inline-block;min-width:2.2em;border-bottom:3px solid var(--gold);color:transparent}
+.flip{position:relative;height:280px;perspective:1000px;cursor:pointer;margin-bottom:12px}
+.face{position:absolute;inset:0;background:#fff;border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .5s}
+.face.back{transform:rotateY(180deg);background:#f2f8f7}.flip.flipped .front{transform:rotateY(180deg)}.flip.flipped .back{transform:rotateY(360deg)}
+.slots{min-height:64px;border:2px dashed var(--line);border-radius:14px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;background:#fff}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:6px}
+.tile-w{background:#fff;border:2px solid var(--teal2);border-radius:12px;padding:8px 12px;font:20px var(--zh);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.tile-w small{font:11px -apple-system,sans-serif;color:var(--teal2)}.tile-w.in{background:#eaf3f2}.tile-w.used{visibility:hidden}
+.mic{display:block;margin:16px auto 6px;width:86px;height:86px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:38px;cursor:pointer;box-shadow:0 6px 16px rgba(212,71,58,.35)}
+.mic.rec{animation:pulse 1s infinite;background:#a8261b}
+.heard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin:10px 0;text-align:center}
+.chars{font:28px var(--zh);letter-spacing:2px}.chars .g{color:var(--ok)}.chars .r{color:var(--bad);text-decoration:underline wavy}
+.fb{margin-top:16px;border-radius:18px;padding:14px 16px;border:2px solid}
+.fb.ok{background:#eef8f1;border-color:#b8e0c6}.fb.no{background:#fdf0ee;border-color:#f0c2bd}
+.fbh{font-weight:800;margin-bottom:6px}.ans .zh{font-size:22px;font-weight:600}
+.why{margin-top:10px;background:#fff;border-radius:12px;padding:8px 12px}.why summary{cursor:pointer;font-weight:600;color:var(--teal)}
+/* talk */
+.chat{display:flex;flex-direction:column;gap:10px;min-height:200px;padding:6px 0}
+.msg{max-width:85%;padding:10px 14px;border-radius:18px}
+.msg.npc{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--teal);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.msg.me .en{color:#cfe3e0;font-size:12px}.msg .zh{font-size:19px}
+.composer{position:sticky;bottom:76px;display:flex;gap:8px;align-items:center;background:var(--bg);padding:10px 0}
+.composer input{flex:1;min-width:0;border:2px solid var(--line);border-radius:999px;padding:12px 14px;font:16px inherit;font-family:inherit}
+.mic.small-mic{width:50px;height:50px;font-size:22px;margin:0;flex:none}
+/* ask / settings */
+.search{width:100%;border:2px solid var(--line);border-radius:14px;padding:13px 14px;font:16px inherit;font-family:inherit;margin:6px 0 8px}
+.faq summary{cursor:pointer;font-weight:600}.faq p{margin:8px 0 2px}
+.set label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0}
+.set label.chk{justify-content:flex-start}.set input:not([type=checkbox]),.set select{font:15px inherit;font-family:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:10px;max-width:60%}
+.set textarea{width:100%;min-height:60px;margin:8px 0;border:1px solid var(--line);border-radius:10px;padding:8px;font:12px monospace}
+.set .btn{margin:6px 0}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:#22302f;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:9;max-width:90%;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+@media (min-width:700px){.huge{font-size:64px}.flip{height:320px}}
+</style>
+</head>
+<body>
+<header><div class="brand">學華語向前走<small>Step-by-Step Mandarin · Taiwan</small></div><button id="gear" aria-label="Settings">⚙️</button></header>
+<main id="view"></main>
+<nav>
+  <button data-tab="home" class="on"><span>🏠</span>Today</button>
+  <button data-tab="lessons"><span>📚</span>Lessons</button>
+  <button data-tab="talk"><span>🗣️</span>Talk</button>
+  <button data-tab="mistakes"><span>📕</span>Mistakes</button>
+  <button data-tab="ask"><span>❓</span>Ask</button>
+</nav>
+<div id="toast"></div>
+<script>
+// Content adapted from 《學華語向前走》第一冊 (Let's Learn Mandarin for Children, Book 1),
+// © 僑務委員會 Overseas Community Affairs Council, R.O.C. (Taiwan) — openly licensed for
+// reproduction, adaptation and public transmission. Taiwan-colloquial extras and English notes added.
+// Format — vocab: "zh|pinyin|English|note"; sentence: "tok|tok|...;pinyin;English" (leading * = Taiwan everyday extra)
+const LESSONS = [
+{
+  id: 1, zh: "你好", py: "nǐ hǎo", en: "Hello",
+  goal: "Greet people, say your name, ask someone's name.",
+  dialogue: [
+    ["大文", "你好，我是李大文。", "nǐ hǎo, wǒ shì Lǐ Dàwén.", "Hello, I'm Devin Li."],
+    ["心美", "你好，我叫陳心美。", "nǐ hǎo, wǒ jiào Chén Xīnměi.", "Hello, my name is May Chen."],
+    ["大文", "他叫什麼名字？", "tā jiào shénme míngzi?", "What's his name?"],
+    ["心美", "他叫林東明。", "tā jiào Lín Dōngmíng.", "His name is Tony Lin."]
+  ],
+  vocab: [
+    "你好|nǐ hǎo|hello|Works any time of day.",
+    "你|nǐ|you|",
+    "我|wǒ|I, me|",
+    "是|shì|to be (am / is / are)|Never changes: 我是, 你是, 他是.",
+    "叫|jiào|to be called|我叫… = My name is…",
+    "他|tā|he, him|",
+    "她|tā|she, her|Same sound as 他 — only the character differs.",
+    "什麼|shénme|what|Taiwanese speakers often say it like “shé-me”.",
+    "名字|míngzi|name|In Taiwan you'll also hear míng-zì with a full tone."
+  ],
+  tw: [
+    "嗨|hāi|hi|Very common casual greeting in Taiwan.",
+    "哈囉|hā luó|hello (casual)|From English “hello”.",
+    "請問|qǐngwèn|excuse me, may I ask…|Polite opener before any question.",
+    "很高興認識你|hěn gāoxìng rènshì nǐ|nice to meet you|",
+    "我姓…|wǒ xìng…|my surname is…|Polite: 您貴姓？nín guì xìng? = What's your surname?",
+    "掰掰|bāi bāi|bye-bye|What most people in Taiwan actually say. 再見 zàijiàn is more formal."
+  ],
+  sentences: [
+    "你好|，|我|是|李大文|。;nǐ hǎo, wǒ shì Lǐ Dàwén.;Hello, I'm Devin Li.",
+    "我|叫|陳心美|。;wǒ jiào Chén Xīnměi.;My name is May Chen.",
+    "你|叫|什麼|名字|？;nǐ jiào shénme míngzi?;What's your name?",
+    "他|叫|什麼|名字|？;tā jiào shénme míngzi?;What's his name?",
+    "他|叫|林東明|。;tā jiào Lín Dōngmíng.;His name is Tony Lin.",
+    "*請問|，|你|叫|什麼|名字|？;qǐngwèn, nǐ jiào shénme míngzi?;Excuse me, what's your name?",
+    "*很|高興|認識|你|。;hěn gāoxìng rènshì nǐ.;Nice to meet you."
+  ],
+  grammar: [
+    { t: "我是 + name", en: "是 shì means am / is / are, and it never changes form. Use it to say who someone is.", ex: ["我是李大文。", "她是陳心美。"] },
+    { t: "我叫 + name / 你叫什麼名字？", en: "叫 jiào literally means “to be called”. To ask, just put 什麼名字 (what name) where the answer would go — Chinese questions keep the same word order as the answer.", ex: ["你叫什麼名字？", "我叫陳心美。"] },
+    { t: "他 / 她", en: "Both are pronounced tā. In speech there is no he/she difference at all.", ex: ["他叫林東明。", "她叫陳心美。"] }
+  ],
+  roleplay: [
+    { npc: "嗨！你好，我是小美。;hāi! nǐ hǎo, wǒ shì Xiǎoměi.;Hi! Hello, I'm Xiaomei.", expect: [["你好"], ["嗨"], ["哈囉"]], hint: "你好！;nǐ hǎo!;Hello!", ok: "😊" },
+    { npc: "你叫什麼名字？;nǐ jiào shénme míngzi?;What's your name?", expect: [["我叫"], ["我是"]], hint: "我叫 ___。;wǒ jiào ___.;My name is ___.", ok: "很高興認識你！;hěn gāoxìng rènshì nǐ!;Nice to meet you!" },
+    { npc: "他叫什麼名字？（他 = 林東明）;tā jiào shénme míngzi? (he = Lín Dōngmíng);What's his name? (he = Tony Lin)", expect: [["東明"]], hint: "他叫林東明。;tā jiào Lín Dōngmíng.;His name is Tony Lin.", ok: "對！;duì!;Right!" },
+    { npc: "好，掰掰！;hǎo, bāi bāi!;OK, bye-bye!", expect: [["掰"], ["拜"], ["再見"]], hint: "掰掰！;bāi bāi!;Bye-bye!", ok: "👋" }
+  ]
+},
+{
+  id: 2, zh: "你家有幾個人？", py: "nǐ jiā yǒu jǐ ge rén?", en: "How many people are in your family?",
+  goal: "Talk about your family and count from 1 to 5.",
+  dialogue: [
+    ["王老師", "心美，你家有幾個人？", "Xīnměi, nǐ jiā yǒu jǐ ge rén?", "May, how many people are in your family?"],
+    ["陳心美", "我家有五個人，爸爸、媽媽、哥哥、弟弟和我。", "wǒ jiā yǒu wǔ ge rén, bàba, māma, gēge, dìdi hàn wǒ.", "There are five people in my family: Dad, Mum, my older brother, my younger brother and me."],
+    ["王老師", "大文，你家有幾個人？", "Dàwén, nǐ jiā yǒu jǐ ge rén?", "Devin, how many people are in your family?"],
+    ["李大文", "我家有四個人。爸爸、媽媽、妹妹和我，老師呢？", "wǒ jiā yǒu sì ge rén. bàba, māma, mèimei hàn wǒ, lǎoshī ne?", "Four: Dad, Mum, my little sister and me. What about you, teacher?"],
+    ["王老師", "我家有三個人。", "wǒ jiā yǒu sān ge rén.", "There are three people in my family."]
+  ],
+  vocab: [
+    "家|jiā|family; home|",
+    "有|yǒu|to have; there is / are|",
+    "幾|jǐ|how many (small numbers)|Use when you expect an answer under ~10.",
+    "個|ge|general measure word|Goes between a number and a noun: 三個人.",
+    "人|rén|person, people|",
+    "爸爸|bàba|dad|",
+    "媽媽|māma|mum|",
+    "哥哥|gēge|older brother|",
+    "姐姐|jiějie|older sister|",
+    "弟弟|dìdi|younger brother|",
+    "妹妹|mèimei|younger sister|",
+    "和|hàn / hé|and (joins nouns)|In Taiwan people say hàn; mainland China says hé.",
+    "呢|ne|what about…?|我叫大文，你呢？ = I'm Devin, and you?",
+    "老師|lǎoshī|teacher|Also a polite title: 王老師 = Teacher Wang.",
+    "一|yī|one|", "二|èr|two|", "三|sān|three|", "四|sì|four|", "五|wǔ|five|"
+  ],
+  tw: [
+    "跟|gēn|and; with|In everyday Taiwan speech 跟 is even more common than 和: 我跟我媽媽.",
+    "老公|lǎogōng|husband (casual)|",
+    "老婆|lǎopó|wife (casual)|",
+    "小孩|xiǎohái|child, kids|",
+    "沒有|méiyǒu|don't have; there isn't|我沒有哥哥 = I don't have an older brother.",
+    "養狗|yǎng gǒu|keep a dog|我家有養狗 — Taiwan grammar uses 有 + verb for “do / have done”."
+  ],
+  sentences: [
+    "你|家|有|幾|個|人|？;nǐ jiā yǒu jǐ ge rén?;How many people are in your family?",
+    "我|家|有|五|個|人|。;wǒ jiā yǒu wǔ ge rén.;There are five people in my family.",
+    "爸爸|、|媽媽|、|妹妹|和|我|。;bàba, māma, mèimei hàn wǒ.;Dad, Mum, my little sister and me.",
+    "我|有|一|個|哥哥|。;wǒ yǒu yí ge gēge.;I have one older brother.",
+    "我|叫|大文|，|你|呢|？;wǒ jiào Dàwén, nǐ ne?;I'm Devin. And you?",
+    "老師|家|有|三|個|人|。;lǎoshī jiā yǒu sān ge rén.;The teacher has three people in her family.",
+    "*我|沒有|哥哥|。;wǒ méiyǒu gēge.;I don't have an older brother.",
+    "*我|跟|我|媽媽|。;wǒ gēn wǒ māma.;My mum and me."
+  ],
+  grammar: [
+    { t: "有幾個 + noun？", en: "“How many … are there?” Number + 個 + noun. Chinese always needs a measure word between a number and a noun; 個 is the all-purpose one.", ex: ["你家有幾個人？", "我有一個哥哥。"] },
+    { t: "A 和 B", en: "和 joins nouns (Dad and Mum). It does NOT join two sentences like English “and”. In Taiwan it's often pronounced hàn, and 跟 gēn is just as common.", ex: ["爸爸、媽媽和我。", "我跟我媽媽。"] },
+    { t: "…，你呢？", en: "Bounce the question back: say your answer, then 你呢？ = “and you?”", ex: ["我叫大文，你呢？"] }
+  ],
+  roleplay: [
+    { npc: "我叫小美，你呢？;wǒ jiào Xiǎoměi, nǐ ne?;I'm Xiaomei. And you?", expect: [["我叫"], ["我是"]], hint: "我叫 ___。;wǒ jiào ___.;I'm ___.", ok: "很高興認識你！;hěn gāoxìng rènshì nǐ!;Nice to meet you!" },
+    { npc: "你家有幾個人？;nǐ jiā yǒu jǐ ge rén?;How many people are in your family?", expect: [["個人"], ["人"]], hint: "我家有四個人。;wǒ jiā yǒu sì ge rén.;There are four people in my family.", ok: "喔，好棒！;ō, hǎo bàng!;Oh, nice!" },
+    { npc: "你有幾個哥哥？;nǐ yǒu jǐ ge gēge?;How many older brothers do you have?", expect: [["個"], ["沒有"]], hint: "我有一個哥哥。/ 我沒有哥哥。;wǒ yǒu yí ge gēge. / wǒ méiyǒu gēge.;I have one. / I don't have one.", ok: "了解！;liǎojiě!;Got it!" },
+    { npc: "我家有三個人，爸爸、媽媽和我。;wǒ jiā yǒu sān ge rén, bàba, māma hàn wǒ.;Three: Dad, Mum and me.", expect: [["喔"], ["好"], ["我家"], ["我也"]], hint: "喔，我家有 ___ 個人。;ō, wǒ jiā yǒu ___ ge rén.;Oh, my family has ___ people.", ok: "😊" }
+  ]
+},
+{
+  id: 3, zh: "你們班有幾個同學？", py: "nǐmen bān yǒu jǐ ge tóngxué?", en: "How many students are in your class?",
+  goal: "Count 6–10, use 兩 for “two”, and say “also” with 也.",
+  dialogue: [
+    ["大文", "心美，你們班有幾個同學？", "Xīnměi, nǐmen bān yǒu jǐ ge tóngxué?", "May, how many students are in your class?"],
+    ["心美", "我們班有九個同學，兩個男生，七個女生。", "wǒmen bān yǒu jiǔ ge tóngxué, liǎng ge nánshēng, qī ge nǚshēng.", "Nine: two boys and seven girls."],
+    ["大文", "東明，你們班呢？", "Dōngmíng, nǐmen bān ne?", "Tony, what about your class?"],
+    ["東明", "我們班有十個同學，八個男生，兩個女生。", "wǒmen bān yǒu shí ge tóngxué, bā ge nánshēng, liǎng ge nǚshēng.", "Ten: eight boys and two girls."],
+    ["大文", "我們班也有十個同學，六個女生，四個男生。", "wǒmen bān yě yǒu shí ge tóngxué, liù ge nǚshēng, sì ge nánshēng.", "Our class also has ten: six girls and four boys."]
+  ],
+  vocab: [
+    "你們|nǐmen|you (plural)|們 makes words for people plural.",
+    "我們|wǒmen|we, us|",
+    "他們|tāmen|they, them|",
+    "班|bān|class|",
+    "同學|tóngxué|classmate|",
+    "男生|nánshēng|boy; guy|In Taiwan used for adult men too.",
+    "女生|nǚshēng|girl; woman|In Taiwan used for adult women too.",
+    "兩|liǎng|two (before a measure word)|兩個人, never 二個人.",
+    "也|yě|also, too|Always goes before the verb.",
+    "六|liù|six|", "七|qī|seven|", "八|bā|eight|", "九|jiǔ|nine|", "十|shí|ten|"
+  ],
+  tw: [
+    "公司|gōngsī|company, office|",
+    "同事|tóngshì|colleague|",
+    "朋友|péngyǒu|friend|",
+    "大概|dàgài|about, roughly|大概二十個人 = about twenty people.",
+    "很多|hěn duō|a lot, many|",
+    "對啊|duì a|yeah, right|The most common way to agree in Taiwan."
+  ],
+  sentences: [
+    "你們|班|有|幾|個|同學|？;nǐmen bān yǒu jǐ ge tóngxué?;How many students are in your class?",
+    "我們|班|有|九|個|同學|。;wǒmen bān yǒu jiǔ ge tóngxué.;There are nine students in our class.",
+    "兩|個|男生|，|七|個|女生|。;liǎng ge nánshēng, qī ge nǚshēng.;Two boys and seven girls.",
+    "我們|班|也|有|十|個|同學|。;wǒmen bān yě yǒu shí ge tóngxué.;Our class also has ten students.",
+    "我們|老師|也|是|王老師|。;wǒmen lǎoshī yě shì Wáng lǎoshī.;Our teacher is also Teacher Wang.",
+    "*你們|公司|有|幾|個|人|？;nǐmen gōngsī yǒu jǐ ge rén?;How many people are in your company?",
+    "*我|有|兩|個|妹妹|。;wǒ yǒu liǎng ge mèimei.;I have two younger sisters."
+  ],
+  grammar: [
+    { t: "Number + 個 + noun", en: "Every counted noun needs a measure word: 九個同學 (nine classmates). Without 個 it sounds wrong.", ex: ["我們班有九個同學。"] },
+    { t: "兩 vs 二", en: "Both mean two. Use 兩 liǎng before a measure word (兩個人). Use 二 èr when counting or in bigger numbers (一、二、三; 十二; 二十).", ex: ["兩個男生", "十二個人"] },
+    { t: "也 = also", en: "也 goes right before the verb, never at the end like English “too”.", ex: ["我們班也有十個同學。", "我也是老師。"] },
+    { t: "們 plural", en: "Add 們 to people words: 我們, 你們, 他們, 同學們. Not used for things.", ex: ["你們班呢？"] }
+  ],
+  roleplay: [
+    { npc: "你們公司有幾個人？;nǐmen gōngsī yǒu jǐ ge rén?;How many people are in your company?", expect: [["個"], ["很多"], ["大概"]], hint: "我們公司大概有二十個人。;wǒmen gōngsī dàgài yǒu èrshí ge rén.;About twenty people.", ok: "喔，了解！;ō, liǎojiě!;Oh, got it!" },
+    { npc: "我有兩個妹妹，你呢？;wǒ yǒu liǎng ge mèimei, nǐ ne?;I have two younger sisters. And you?", expect: [["有"], ["沒有"]], hint: "我也有兩個妹妹。/ 我沒有妹妹。;wǒ yě yǒu liǎng ge mèimei. / wǒ méiyǒu mèimei.;Me too. / I don't have any.", ok: "😊" },
+    { npc: "我們公司男生很多。;wǒmen gōngsī nánshēng hěn duō.;There are lots of guys in our company.", expect: [["對"], ["我們"], ["也"]], hint: "我們公司也是！;wǒmen gōngsī yě shì!;Ours too!", ok: "哈哈！;hāhā!;Haha!" }
+  ]
+},
+{
+  id: 4, zh: "來吃早飯", py: "lái chī zǎofàn", en: "Come and eat breakfast",
+  goal: "Talk about food and drink; say what you want.",
+  dialogue: [
+    ["媽媽", "大文，來吃早飯。", "Dàwén, lái chī zǎofàn.", "Devin, come and have breakfast."],
+    ["大文", "今天早飯有什麼？", "jīntiān zǎofàn yǒu shénme?", "What's for breakfast today?"],
+    ["媽媽", "有牛奶、麵包，還有水果。", "yǒu niúnǎi, miànbāo, hái yǒu shuǐguǒ.", "There's milk, bread, and also fruit."],
+    ["大文", "我還要喝果汁。", "wǒ hái yào hē guǒzhī.", "I also want some juice."]
+  ],
+  vocab: [
+    "來|lái|to come|來 + verb = come and do it.",
+    "吃|chī|to eat|",
+    "喝|hē|to drink|",
+    "早飯|zǎofàn|breakfast|In Taiwan 早餐 zǎocān is more common.",
+    "午飯|wǔfàn|lunch|",
+    "晚飯|wǎnfàn|dinner|",
+    "今天|jīntiān|today|",
+    "牛奶|niúnǎi|milk|",
+    "麵包|miànbāo|bread|",
+    "水果|shuǐguǒ|fruit|",
+    "果汁|guǒzhī|juice|",
+    "要|yào|to want|",
+    "還有|hái yǒu|and there's also…|",
+    "還要|hái yào|also want|"
+  ],
+  tw: [
+    "早餐|zǎocān|breakfast|What Taiwan usually says (早餐店 = breakfast shop, on every street).",
+    "豆漿|dòujiāng|soy milk|",
+    "奶茶|nǎichá|milk tea|",
+    "珍珠奶茶|zhēnzhū nǎichá|bubble tea|Taiwan's famous drink. Short: 珍奶 zhēnnǎi.",
+    "一杯|yì bēi|a cup of|我要一杯奶茶.",
+    "內用|nèiyòng|eat in|",
+    "外帶|wàidài|take away|",
+    "吃飽了嗎？|chī bǎo le ma?|have you eaten? (greeting)|A friendly “how are you” — answer 吃飽了！"
+  ],
+  sentences: [
+    "大文|，|來|吃|早飯|。;Dàwén, lái chī zǎofàn.;Devin, come and have breakfast.",
+    "今天|早飯|有|什麼|？;jīntiān zǎofàn yǒu shénme?;What's for breakfast today?",
+    "有|牛奶|、|麵包|，|還有|水果|。;yǒu niúnǎi, miànbāo, hái yǒu shuǐguǒ.;There's milk, bread, and also fruit.",
+    "我|還要|喝|果汁|。;wǒ hái yào hē guǒzhī.;I also want to drink juice.",
+    "我|要|喝|果汁|，|還要|喝|牛奶|。;wǒ yào hē guǒzhī, hái yào hē niúnǎi.;I want juice, and milk as well.",
+    "*我|要|一杯|奶茶|。;wǒ yào yì bēi nǎichá.;I'd like a milk tea.",
+    "*內用|還是|外帶|？;nèiyòng háishì wàidài?;For here or to go?"
+  ],
+  grammar: [
+    { t: "來 + verb", en: "An invitation: “come and …”. 來吃早飯 = come and eat breakfast.", ex: ["大文，來吃早飯。", "來喝果汁。"] },
+    { t: "有什麼？ — 有 + noun", en: "“What is there?” Answer with 有 + the things.", ex: ["今天早飯有什麼？", "有牛奶和麵包。"] },
+    { t: "…，還有…", en: "Adds the last item to a list: “…, and also …”.", ex: ["有牛奶、麵包，還有水果。"] },
+    { t: "要…，還要…", en: "“I want …, and I also want …”. 還要 adds something more you want.", ex: ["我要喝果汁，還要喝牛奶。"] }
+  ],
+  roleplay: [
+    { npc: "早安！你要吃什麼？;zǎo ān! nǐ yào chī shénme?;Good morning! What would you like to eat?", expect: [["要"], ["吃"]], hint: "我要麵包。;wǒ yào miànbāo.;I'd like bread.", ok: "好！;hǎo!;OK!" },
+    { npc: "你要喝什麼？;nǐ yào hē shénme?;What would you like to drink?", expect: [["要"], ["喝"], ["杯"]], hint: "我要一杯豆漿。;wǒ yào yì bēi dòujiāng.;A soy milk, please.", ok: "好喔！;hǎo o!;Sure!" },
+    { npc: "內用還是外帶？;nèiyòng háishì wàidài?;For here or to go?", expect: [["內用"], ["外帶"]], hint: "外帶，謝謝。;wàidài, xièxie.;To go, thanks.", ok: "好，請稍等。;hǎo, qǐng shāo děng.;OK, one moment." },
+    { npc: "這是你的早餐！;zhè shì nǐ de zǎocān!;Here's your breakfast!", expect: [["謝"]], hint: "謝謝！;xièxie!;Thank you!", ok: "掰掰！;bāi bāi!;Bye!" }
+  ]
+},
+{
+  id: 5, zh: "我喜歡夏天", py: "wǒ xǐhuān xiàtiān", en: "I like summer",
+  goal: "Talk about weather and likes/dislikes; say “very”, “a bit”, “too”.",
+  dialogue: [
+    ["心美", "今天很冷！", "jīntiān hěn lěng!", "It's really cold today!"],
+    ["大文", "我也覺得有一點冷。", "wǒ yě juéde yǒu yìdiǎn lěng.", "I think it's a bit cold too."],
+    ["心美", "我不喜歡冬天，冬天太冷了。", "wǒ bù xǐhuān dōngtiān, dōngtiān tài lěng le.", "I don't like winter. Winter is too cold."],
+    ["東明", "我喜歡夏天。", "wǒ xǐhuān xiàtiān.", "I like summer."],
+    ["大文", "可是夏天太熱了。", "kěshì xiàtiān tài rè le.", "But summer is too hot."]
+  ],
+  vocab: [
+    "很|hěn|very|Adjectives need 很 (or similar) — no 是.",
+    "冷|lěng|cold|",
+    "熱|rè|hot|",
+    "覺得|juéde|to feel, to think|",
+    "有一點|yǒu yìdiǎn|a little bit (usually negative)|",
+    "太…了|tài…le|too …|",
+    "喜歡|xǐhuān|to like|Taiwan keeps a full tone on 歡: xǐ-huān.",
+    "不|bù|not|Becomes bú before a 4th tone: 不是 bú shì.",
+    "冬天|dōngtiān|winter|",
+    "夏天|xiàtiān|summer|",
+    "可是|kěshì|but|"
+  ],
+  tw: [
+    "好冷喔|hǎo lěng o|so cold!|好 + adjective + 喔 is how people really talk.",
+    "熱死了|rè sǐ le|boiling hot (lit. hot to death)|",
+    "有點|yǒu diǎn|a bit|People usually drop the 一: 有點冷.",
+    "超|chāo|super|超熱 = super hot.",
+    "天氣|tiānqì|weather|",
+    "下雨|xià yǔ|to rain|",
+    "颱風|táifēng|typhoon|Summer in Taiwan = typhoon season."
+  ],
+  sentences: [
+    "今天|很|冷|！;jīntiān hěn lěng!;It's really cold today!",
+    "我|也|覺得|有一點|冷|。;wǒ yě juéde yǒu yìdiǎn lěng.;I think it's a bit cold too.",
+    "我|不|喜歡|冬天|。;wǒ bù xǐhuān dōngtiān.;I don't like winter.",
+    "冬天|太|冷|了|。;dōngtiān tài lěng le.;Winter is too cold.",
+    "可是|夏天|太|熱|了|。;kěshì xiàtiān tài rè le.;But summer is too hot.",
+    "爸爸|喜歡|夏天|，|可是|媽媽|不|喜歡|。;bàba xǐhuān xiàtiān, kěshì māma bù xǐhuān.;Dad likes summer, but Mum doesn't.",
+    "*今天|好|熱|喔|！;jīntiān hǎo rè o!;It's so hot today!",
+    "*臺灣|的|夏天|超|熱|。;Táiwān de xiàtiān chāo rè.;Summer in Taiwan is super hot."
+  ],
+  grammar: [
+    { t: "很 + adjective", en: "Say 今天很冷, NOT 今天是冷. Adjectives work like verbs, and 很 is the normal link (it's often weaker than English “very”).", ex: ["今天很冷！"] },
+    { t: "有一點 vs 太…了", en: "有一點 + adj = a bit (mildly unpleasant). 太 + adj + 了 = too much.", ex: ["我覺得有一點冷。", "冬天太冷了。"] },
+    { t: "不 + verb", en: "不 makes a verb or adjective negative. Before a 4th tone it changes to bú: 不是 bú shì, 不熱 bú rè.", ex: ["我不喜歡冬天。"] },
+    { t: "可是 = but", en: "Starts the second half to show contrast.", ex: ["爸爸喜歡夏天，可是媽媽不喜歡。"] }
+  ],
+  roleplay: [
+    { npc: "今天好冷喔！;jīntiān hǎo lěng o!;It's so cold today!", expect: [["冷"]], hint: "對啊，我也覺得有一點冷。;duì a, wǒ yě juéde yǒu yìdiǎn lěng.;Yeah, I think it's a bit cold too.", ok: "😊" },
+    { npc: "你喜歡夏天嗎？;nǐ xǐhuān xiàtiān ma?;Do you like summer?", expect: [["喜歡"]], hint: "我喜歡夏天。/ 我不喜歡夏天，夏天太熱了。;wǒ xǐhuān xiàtiān. / wǒ bù xǐhuān xiàtiān, xiàtiān tài rè le.;I like it. / I don't — it's too hot.", ok: "我也是！;wǒ yě shì!;Me too!" },
+    { npc: "英國的冬天很冷嗎？;Yīngguó de dōngtiān hěn lěng ma?;Is winter in the UK cold?", expect: [["冷"], ["很"]], hint: "很冷，可是我喜歡。;hěn lěng, kěshì wǒ xǐhuān.;Very cold, but I like it.", ok: "哇！;wa!;Wow!" }
+  ]
+},
+{
+  id: 6, zh: "我的生日", py: "wǒ de shēngrì", en: "My birthday",
+  goal: "Say dates, invite someone, use 的, 快到了 and 好不好.",
+  dialogue: [
+    ["大文", "我的生日快到了，來我家吃蛋糕，好不好？", "wǒ de shēngrì kuài dào le, lái wǒ jiā chī dàngāo, hǎo bù hǎo?", "My birthday is coming up. Come to my place for cake, OK?"],
+    ["心美", "好，你的生日是幾月幾號？", "hǎo, nǐ de shēngrì shì jǐ yuè jǐ hào?", "Sure! What date is your birthday?"],
+    ["大文", "我的生日是十一月二十八號，你呢？", "wǒ de shēngrì shì shíyī yuè èrshíbā hào, nǐ ne?", "It's 28 November. What about yours?"],
+    ["心美", "我的生日是九月三十號。你喜歡什麼禮物？", "wǒ de shēngrì shì jiǔ yuè sānshí hào. nǐ xǐhuān shénme lǐwù?", "Mine is 30 September. What presents do you like?"],
+    ["大文", "我喜歡玩具和漫畫書。", "wǒ xǐhuān wánjù hàn mànhuà shū.", "I like toys and comic books."]
+  ],
+  vocab: [
+    "的|de|’s (possession)|我的 = my, 你的 = your.",
+    "生日|shēngrì|birthday|",
+    "快到了|kuài dào le|is coming soon|",
+    "蛋糕|dàngāo|cake|",
+    "好不好|hǎo bù hǎo|OK? / shall we?|",
+    "好|hǎo|OK; good|",
+    "月|yuè|month|十一月 = November (month 11).",
+    "號|hào|day of the month|",
+    "禮物|lǐwù|present, gift|",
+    "玩具|wánjù|toy|",
+    "漫畫書|mànhuà shū|comic book|",
+    "書|shū|book|",
+    "十一|shíyī|eleven|", "二十八|èrshíbā|twenty-eight|", "三十|sānshí|thirty|"
+  ],
+  tw: [
+    "生日快樂|shēngrì kuàilè|happy birthday|",
+    "慶生|qìngshēng|to celebrate a birthday|",
+    "幾號|jǐ hào|what date?|In casual talk the month is often skipped.",
+    "下個月|xià ge yuè|next month|",
+    "禮拜六|lǐbài liù|Saturday|Taiwan says 禮拜 more than 星期 in daily life.",
+    "要不要|yào bú yào|do you want to…?|要不要來我家？"
+  ],
+  sentences: [
+    "我|的|生日|快到了|。;wǒ de shēngrì kuài dào le.;My birthday is coming up.",
+    "來|我|家|吃|蛋糕|，|好不好|？;lái wǒ jiā chī dàngāo, hǎo bù hǎo?;Come to my place for cake, OK?",
+    "你|的|生日|是|幾|月|幾|號|？;nǐ de shēngrì shì jǐ yuè jǐ hào?;What date is your birthday?",
+    "我|的|生日|是|十一月|二十八號|。;wǒ de shēngrì shì shíyī yuè èrshíbā hào.;My birthday is 28 November.",
+    "你|喜歡|什麼|禮物|？;nǐ xǐhuān shénme lǐwù?;What presents do you like?",
+    "我|喜歡|玩具|和|漫畫書|。;wǒ xǐhuān wánjù hàn mànhuà shū.;I like toys and comic books.",
+    "*生日|快樂|！;shēngrì kuàilè!;Happy birthday!",
+    "*禮拜六|要不要|來|我|家|？;lǐbài liù yào bú yào lái wǒ jiā?;Do you want to come over on Saturday?"
+  ],
+  grammar: [
+    { t: "的 = ’s", en: "Marks possession: 我的生日 = my birthday, 大文的禮物 = Devin's present.", ex: ["我的生日快到了。"] },
+    { t: "…快到了", en: "“… is almost here”. Put the event first.", ex: ["夏天快到了！", "媽媽的生日快到了。"] },
+    { t: "…，好不好？", en: "Turns a suggestion into a friendly question, like “…, OK?” Answer 好 or 好啊.", ex: ["來我家吃蛋糕，好不好？"] },
+    { t: "Dates: 月 + 號", en: "Big to small: month first, then day — the opposite of British order. 28 November = 十一月二十八號.", ex: ["我的生日是九月三十號。"] }
+  ],
+  roleplay: [
+    { npc: "我的生日快到了，來我家吃蛋糕，好不好？;wǒ de shēngrì kuài dào le, lái wǒ jiā chī dàngāo, hǎo bù hǎo?;My birthday's coming — come for cake, OK?", expect: [["好"]], hint: "好啊！;hǎo a!;Sure!", ok: "太好了！;tài hǎo le!;Great!" },
+    { npc: "你的生日是幾月幾號？;nǐ de shēngrì shì jǐ yuè jǐ hào?;What date is your birthday?", expect: [["月"], ["號"]], hint: "我的生日是 ___ 月 ___ 號。;wǒ de shēngrì shì ___ yuè ___ hào.;My birthday is ___.", ok: "記住了！;jìzhù le!;Got it — I'll remember!" },
+    { npc: "你喜歡什麼禮物？;nǐ xǐhuān shénme lǐwù?;What presents do you like?", expect: [["喜歡"]], hint: "我喜歡書。;wǒ xǐhuān shū.;I like books.", ok: "好！;hǎo!;OK!" },
+    { npc: "（Say happy birthday to Xiaomei!）;;", expect: [["生日快樂"], ["快樂"]], hint: "生日快樂！;shēngrì kuàilè!;Happy birthday!", ok: "謝謝！🎂;xièxie!;Thank you!" }
+  ]
+},
+{
+  id: 7, zh: "一起畫圖吧！", py: "yìqǐ huà tú ba!", en: "Let's draw together!",
+  goal: "Suggest doing things together, ask yes/no questions, say what you can do.",
+  dialogue: [
+    ["大文", "心美，我們一起畫圖吧！", "Xīnměi, wǒmen yìqǐ huà tú ba!", "May, let's draw together!"],
+    ["心美", "好，你會畫雪人嗎？", "hǎo, nǐ huì huà xuěrén ma?", "OK! Can you draw a snowman?"],
+    ["大文", "會，我畫頭、眼睛和鼻子。", "huì, wǒ huà tóu, yǎnjīng hàn bízi.", "Yes, I'll draw the head, eyes and nose."],
+    ["心美", "我畫身體和手。", "wǒ huà shēntǐ hàn shǒu.", "I'll draw the body and hands."],
+    ["大文", "你看！雪人的身體太大了。", "nǐ kàn! xuěrén de shēntǐ tài dà le.", "Look! The snowman's body is too big."],
+    ["心美", "可是眼睛太小了。", "kěshì yǎnjīng tài xiǎo le.", "But the eyes are too small."]
+  ],
+  vocab: [
+    "一起|yìqǐ|together|",
+    "畫圖|huà tú|to draw a picture|",
+    "吧|ba|let's… (suggestion)|",
+    "會|huì|can (a learned skill)|",
+    "嗎|ma|yes/no question marker|Add to the end of any statement.",
+    "雪人|xuěrén|snowman|",
+    "頭|tóu|head|",
+    "眼睛|yǎnjīng|eyes|",
+    "鼻子|bízi|nose|",
+    "身體|shēntǐ|body|",
+    "手|shǒu|hand|",
+    "看|kàn|to look, watch|",
+    "大|dà|big|",
+    "小|xiǎo|small|"
+  ],
+  tw: [
+    "走吧|zǒu ba|let's go|",
+    "好啊|hǎo a|sure!|",
+    "中文|zhōngwén|Chinese language|Taiwan also says 華語 huáyǔ or 國語 guóyǔ.",
+    "說|shuō|to speak, say|",
+    "一點點|yìdiǎndiǎn|a tiny bit|我會說一點點中文.",
+    "不會|bú huì|can't|",
+    "拍照|pāi zhào|take photos|",
+    "咖啡|kāfēi|coffee|"
+  ],
+  sentences: [
+    "我們|一起|畫圖|吧|！;wǒmen yìqǐ huà tú ba!;Let's draw together!",
+    "你|會|畫|雪人|嗎|？;nǐ huì huà xuěrén ma?;Can you draw a snowman?",
+    "我|畫|頭|、|眼睛|和|鼻子|。;wǒ huà tóu, yǎnjīng hàn bízi.;I'll draw the head, eyes and nose.",
+    "雪人|的|身體|太|大|了|。;xuěrén de shēntǐ tài dà le.;The snowman's body is too big.",
+    "可是|眼睛|太|小|了|。;kěshì yǎnjīng tài xiǎo le.;But the eyes are too small.",
+    "*你|會|說|中文|嗎|？;nǐ huì shuō zhōngwén ma?;Can you speak Chinese?",
+    "*我|會|說|一點點|中文|。;wǒ huì shuō yìdiǎndiǎn zhōngwén.;I can speak a little Chinese.",
+    "*我們|一起|去|喝|咖啡|吧|！;wǒmen yìqǐ qù hē kāfēi ba!;Let's go for a coffee!"
+  ],
+  grammar: [
+    { t: "一起 + verb + 吧", en: "“Let's … together!” 吧 at the end makes it a suggestion.", ex: ["我們一起畫圖吧！", "走吧！"] },
+    { t: "會 + verb", en: "Can do something because you learned how (draw, swim, speak Chinese).", ex: ["你會畫雪人嗎？", "我會說一點點中文。"] },
+    { t: "Statement + 嗎？", en: "Add 嗎 to any statement to make a yes/no question. There's no word for “yes”: answer by repeating the verb — 會 / 不會, 是 / 不是.", ex: ["你會畫雪人嗎？ — 會！"] }
+  ],
+  roleplay: [
+    { npc: "你會說中文嗎？;nǐ huì shuō zhōngwén ma?;Can you speak Chinese?", expect: [["會"]], hint: "會，我會說一點點中文。;huì, wǒ huì shuō yìdiǎndiǎn zhōngwén.;Yes, a little.", ok: "你說得很好！;nǐ shuō de hěn hǎo!;You speak well!" },
+    { npc: "你會畫圖嗎？;nǐ huì huà tú ma?;Can you draw?", expect: [["會"]], hint: "不會。/ 會！;bú huì. / huì!;No. / Yes!", ok: "哈哈，沒關係！;hāhā, méi guānxi!;Haha, no worries!" },
+    { npc: "我們一起去喝咖啡吧！;wǒmen yìqǐ qù hē kāfēi ba!;Let's go for a coffee!", expect: [["好"], ["走"]], hint: "好啊，走吧！;hǎo a, zǒu ba!;Sure, let's go!", ok: "走吧！☕;zǒu ba!;Let's go!" }
+  ]
+},
+{
+  id: 8, zh: "下課以後做什麼？", py: "xiàkè yǐhòu zuò shénme?", en: "What do you do after class?",
+  goal: "Talk about hobbies, routines and how often you do things.",
+  dialogue: [
+    ["心美", "下課以後你們常常做什麼？", "xiàkè yǐhòu nǐmen chángcháng zuò shénme?", "What do you usually do after class?"],
+    ["大文", "我常常打球和跑步。", "wǒ chángcháng dǎ qiú hàn pǎobù.", "I often play ball games and go running."],
+    ["東明", "我喜歡唱歌和跳舞，心美呢？", "wǒ xǐhuān chànggē hàn tiàowǔ, Xīnměi ne?", "I like singing and dancing. What about you, May?"],
+    ["心美", "我喜歡看電視，也喜歡聽音樂。", "wǒ xǐhuān kàn diànshì, yě xǐhuān tīng yīnyuè.", "I like watching TV, and I also like listening to music."],
+    ["大文", "我覺得運動很好，我常常運動。", "wǒ juéde yùndòng hěn hǎo, wǒ chángcháng yùndòng.", "I think exercise is good. I exercise a lot."]
+  ],
+  vocab: [
+    "下課|xiàkè|to finish class|",
+    "以後|yǐhòu|after|Goes after the event: 下課以後.",
+    "常常|chángcháng|often|",
+    "做|zuò|to do, make|",
+    "打球|dǎ qiú|to play a ball game|",
+    "跑步|pǎobù|to go running|",
+    "唱歌|chànggē|to sing|",
+    "跳舞|tiàowǔ|to dance|",
+    "看電視|kàn diànshì|to watch TV|",
+    "聽音樂|tīng yīnyuè|to listen to music|",
+    "運動|yùndòng|to exercise; sport|"
+  ],
+  tw: [
+    "下班|xiàbān|to finish work|下班以後 = after work.",
+    "週末|zhōumò|weekend|",
+    "唱KTV|chàng KTV|go to karaoke|A huge Taiwan pastime.",
+    "追劇|zhuī jù|binge-watch dramas|",
+    "爬山|pá shān|to go hiking|",
+    "逛夜市|guàng yèshì|stroll a night market|",
+    "打籃球|dǎ lánqiú|play basketball|"
+  ],
+  sentences: [
+    "下課|以後|你們|常常|做|什麼|？;xiàkè yǐhòu nǐmen chángcháng zuò shénme?;What do you usually do after class?",
+    "我|常常|打球|和|跑步|。;wǒ chángcháng dǎ qiú hàn pǎobù.;I often play ball games and go running.",
+    "我|喜歡|唱歌|和|跳舞|。;wǒ xǐhuān chànggē hàn tiàowǔ.;I like singing and dancing.",
+    "我|喜歡|看電視|，|也|喜歡|聽音樂|。;wǒ xǐhuān kàn diànshì, yě xǐhuān tīng yīnyuè.;I like watching TV and also listening to music.",
+    "我|覺得|運動|很|好|。;wǒ juéde yùndòng hěn hǎo.;I think exercise is good.",
+    "*下班|以後|你|喜歡|做|什麼|？;xiàbān yǐhòu nǐ xǐhuān zuò shénme?;What do you like to do after work?",
+    "*週末|我|常常|去|爬山|。;zhōumò wǒ chángcháng qù pá shān.;At weekends I often go hiking."
+  ],
+  grammar: [
+    { t: "Event + 以後", en: "“After …” comes at the START of the sentence in Chinese: 下課以後我… = After class, I …", ex: ["下課以後我常常運動。"] },
+    { t: "常常 + verb", en: "Frequency words go before the verb.", ex: ["我常常打球。"] },
+    { t: "喜歡 + verb", en: "喜歡 can be followed directly by an activity: 喜歡唱歌 = like singing.", ex: ["我喜歡唱歌和跳舞。"] },
+    { t: "…做什麼？", en: "“What do you do …?” Put the time first, then 做什麼 at the end.", ex: ["下班以後你喜歡做什麼？"] }
+  ],
+  roleplay: [
+    { npc: "下班以後你喜歡做什麼？;xiàbān yǐhòu nǐ xǐhuān zuò shénme?;What do you like to do after work?", expect: [["喜歡"], ["常常"]], hint: "下班以後我喜歡跑步。;xiàbān yǐhòu wǒ xǐhuān pǎobù.;After work I like running.", ok: "很好！;hěn hǎo!;Nice!" },
+    { npc: "你常常運動嗎？;nǐ chángcháng yùndòng ma?;Do you exercise often?", expect: [["常常"], ["運動"], ["不"]], hint: "我常常運動。;wǒ chángcháng yùndòng.;I exercise often.", ok: "我也是！;wǒ yě shì!;Me too!" },
+    { npc: "週末我們一起去逛夜市吧！;zhōumò wǒmen yìqǐ qù guàng yèshì ba!;Let's go to the night market at the weekend!", expect: [["好"], ["走"]], hint: "好啊！;hǎo a!;Sure!", ok: "太好了！🏮;tài hǎo le!;Great!" }
+  ]
+}
+];
+
+const FAQ = [
+  ["The four tones (and the light tone)", "Mandarin has four tones plus a light tone. ā = high and flat; á = rising, like a question “eh?”; ǎ = low dip; à = sharp fall, like a firm “No!”. ma (no mark) = short and light. Tones change meaning: mā 媽 (mum) vs mǎ 馬 (horse). Tip: exaggerate them at first — native speakers will understand you much better."],
+  ["How is Taiwan Mandarin different?", "Same language, different flavour. Taiwan Mandarin: uses traditional characters (書, not 书); uses fewer light tones (喜歡 xǐ-huān, 名字 míng-zì); says 和 as hàn; softens sentences with 喔 o, 啦 la, 耶 ye; and has its own words: 早餐 (breakfast), 禮拜 (week), 掰掰 (bye-bye), 好 + adjective + 喔 (好冷喔!). This app teaches the Taiwan way and marks extras with 🇹🇼."],
+  ["Why do I need 個 between numbers and nouns?", "Chinese counts things with a measure word: 三個人 (three people). 個 is the general one and works for most people and many things. You'll meet others later (一杯奶茶 = a cup of milk tea). If unsure, 個 is a safe guess."],
+  ["嗎 vs 呢 — what's the difference?", "嗎 turns a statement into a yes/no question: 你是老師嗎？ (Are you a teacher?). 呢 bounces a question back or asks “what about …?”: 我是英國人，你呢？ (I'm British — and you?). Never use both in one question."],
+  ["How do I say “yes” and “no”?", "There's no single word. Repeat the verb: 你會說中文嗎？ — 會 (can) / 不會 (can't). 你是老師嗎？ — 是 / 不是. In Taiwan, 對 duì (right) and 對啊 are very common ways to agree."],
+  ["不 changes tone?", "不 is normally bù, but before another 4th-tone syllable it becomes bú: 不是 bú shì, 不要 bú yào. Similarly 一 becomes yí before a 4th tone (一個 yí ge) and yì before others (一起 yìqǐ)."],
+  ["What does 了 do?", "In 太…了 it is part of the pattern “too …”. In 快到了 it shows a change is about to happen. Don't translate 了 as English past tense — learn it pattern by pattern."],
+  ["Word order", "Chinese is mostly Subject–Verb–Object like English, but time and place come BEFORE the verb: 下班以後我常常跑步 (After work I often run). Question words stay where the answer would be: 你叫什麼名字？ → 我叫 May."],
+  ["How does the speaking check work?", "Tap 🎤, say the sentence, and the app compares what it heard with the target. Characters it heard correctly turn green; missed ones turn red. Speak clearly at normal speed. Works best in Chrome (Android / computer) and Safari (iPhone). If your browser can't listen, you can type or mark it yourself."],
+  ["How does the Mistakes book work?", "Anything you get wrong goes into Mistakes. It keeps coming back in your daily practice until you get it right twice in a row — then it's removed automatically. You can also practise only your mistakes."],
+  ["Moving between phone and computer", "Progress is saved on each device. To move it: Settings ⚙️ → Copy progress code on one device, then Settings → Paste progress code on the other."]
+];
+
+</script>
+<script>
+"use strict";
+/* ========== Utilities ========== */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a, n) => shuffle(a).slice(0, n);
+const PUNCT = /[，。！？、：；「」（）()!?,.\s~～…]/g;
+const isP = t => /^[，。！？、：；「」（）()!?,.\s~～…]+$/.test(t);
+const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+
+/* ========== Build item bank ========== */
+const ITEMS = {};
+const BY_LESSON = {};
+LESSONS.forEach(L => {
+  const list = BY_LESSON[L.id] = [];
+  const addV = (s, i, tw) => {
+    const [zh, py, en, note] = s.split("|");
+    const it = { id: (tw ? "t" : "v") + L.id + "-" + i, kind: "word", tw, zh, py, en, note, lesson: L.id };
+    ITEMS[it.id] = it; list.push(it);
+  };
+  L.vocab.forEach((s, i) => addV(s, i, false));
+  L.tw.forEach((s, i) => addV(s, i, true));
+  L.sentences.forEach((s, i) => {
+    let tw = false; if (s[0] === "*") { tw = true; s = s.slice(1); }
+    const [toks, py, en] = s.split(";");
+    const tokens = toks.split("|");
+    const it = { id: "s" + L.id + "-" + i, kind: "sent", tw, tokens, zh: tokens.join(""), py, en, lesson: L.id };
+    ITEMS[it.id] = it; list.push(it);
+  });
+  L.roleplay.forEach((r, i) => {
+    const [zh, py, en] = r.npc.split(";");
+    if (!zh || zh.startsWith("（")) return;
+    const [hz, hp, he] = r.hint.split(";");
+    const it = { id: "r" + L.id + "-" + i, kind: "reply", zh, py, en, ans: hz.split(" / ")[0], ansPy: hp.split(" / ")[0], ansEn: he, expect: r.expect, lesson: L.id };
+    ITEMS[it.id] = it; list.push(it);
+  });
+});
+const allWords = () => Object.values(ITEMS).filter(i => i.kind === "word");
+const lessonOf = id => LESSONS.find(L => L.id === id);
+
+/* ========== State ========== */
+const KEY = "huayu-forward-v1";
+const defaultState = () => ({ lesson: 1, goal: 25, pinyin: true, english: true, rate: 0.85, voice: "", srs: {}, wrong: {}, days: {}, streak: 0, lastDay: 0, name: "" });
+let S;
+try { S = Object.assign(defaultState(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = defaultState(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* ========== Speech output (Taiwan voice first) ========== */
+let VOICES = [];
+function loadVoices() {
+  if (!("speechSynthesis" in window)) return;
+  const all = speechSynthesis.getVoices();
+  const score = v => (/zh[-_]TW/i.test(v.lang) ? 3 : /zh[-_]HK|yue/i.test(v.lang) ? 0 : /^zh|cmn/i.test(v.lang) ? 1 : -1);
+  VOICES = all.filter(v => score(v) > 0).sort((a, b) => score(b) - score(a));
+}
+if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function speak(text, rate) {
+  return new Promise(res => {
+    if (!("speechSynthesis" in window)) return res();
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(text).replace(/___/g, "什麼"));
+    u.lang = "zh-TW";
+    const v = VOICES.find(v => v.name === S.voice) || VOICES[0];
+    if (v) u.voice = v;
+    u.rate = rate || S.rate;
+    u.onend = u.onerror = () => res();
+    speechSynthesis.speak(u);
+  });
+}
+
+/* ========== Speech input ========== */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+function listen() {
+  return new Promise((resolve, reject) => {
+    if (!SR) return reject(new Error("unsupported"));
+    try { speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
+    const r = new SR();
+    r.lang = "zh-TW"; r.interimResults = false; r.maxAlternatives = 5; r.continuous = false;
+    let done = false;
+    r.onresult = e => { done = true; const alts = []; for (const a of e.results[0]) alts.push(a.transcript); resolve(alts); };
+    r.onerror = e => { if (!done) { done = true; reject(new Error(e.error || "error")); } };
+    r.onend = () => { if (!done) { done = true; resolve([]); } };
+    r.start();
+    listen.current = r;
+  });
+}
+const S2T = { "们": "們", "个": "個", "么": "麼", "东": "東", "陈": "陳", "师": "師", "几": "幾", "妈": "媽", "两": "兩", "学": "學", "来": "來", "饭": "飯", "还": "還", "面": "麵", "欢": "歡", "觉": "覺", "点": "點", "热": "熱", "号": "號", "礼": "禮", "画": "畫", "书": "書", "会": "會", "吗": "嗎", "头": "頭", "体": "體", "课": "課", "后": "後", "电": "電", "视": "視", "听": "聽", "乐": "樂", "运": "運", "动": "動", "气": "氣", "说": "說", "浆": "漿", "内": "內", "带": "帶", "认": "認", "识": "識", "兴": "興", "请": "請", "问": "問", "谢": "謝", "庆": "慶", "周": "週", "剧": "劇", "篮": "籃", "图": "圖", "睛": "睛", "这": "這", "国": "國", "湾": "灣", "台": "臺", "颱": "颱", "风": "風", "饱": "飽", "杯": "杯", "苹": "蘋", "见": "見", "对": "對", "关": "關", "系": "係", "汉": "漢", "语": "語", "华": "華", "边": "邊", "张": "張", "里": "裡", "钱": "錢", "乐": "樂", "妹": "妹", "车": "車" };
+const DIG = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+function numToZh(n) {
+  n = parseInt(n, 10); if (isNaN(n)) return "";
+  if (n < 10) return DIG[n];
+  if (n < 20) return "十" + (n % 10 ? DIG[n % 10] : "");
+  if (n < 100) return DIG[Math.floor(n / 10)] + "十" + (n % 10 ? DIG[n % 10] : "");
+  return String(n);
+}
+function norm(s) {
+  return String(s || "").replace(/\d+/g, numToZh).split("").map(c => S2T[c] || c).join("")
+    .replace(/[妳]/g, "你").replace(/[台]/g, "臺").replace(/拜拜/g, "掰掰").replace(PUNCT, "").replace(/[a-zA-Z]/g, m => m.toLowerCase());
+}
+// LCS alignment -> which target chars were heard
+function align(target, heard) {
+  const a = target.split(""), b = heard.split("");
+  const m = a.length, n = b.length, dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = m - 1; i >= 0; i--) for (let j = n - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const ok = new Array(m).fill(false); let i = 0, j = 0;
+  while (i < m && j < n) { if (a[i] === b[j]) { ok[i] = true; i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++; }
+  const lcs = dp[0][0];
+  return { ok, score: m ? (2 * lcs) / (m + n) : 0 };
+}
+function bestMatch(targetRaw, alts) {
+  const t = norm(targetRaw); let best = { ok: t.split("").map(() => false), score: 0, heard: alts[0] || "" };
+  alts.forEach(h => { const r = align(t, norm(h)); if (r.score > best.score) best = { ...r, heard: h }; });
+  best.chars = t.split(""); return best;
+}
+function matchExpect(expect, alts) {
+  return alts.some(h => { const n = norm(h); return expect.some(group => group.every(k => n.includes(norm(k)))); });
+}
+
+/* ========== SRS + mistakes ========== */
+const INTERVALS = [0, 1, 2, 4, 7, 15, 30];
+function record(id, correct) {
+  const d = today();
+  const r = S.srs[id] || { box: 0, due: d, seen: 0, right: 0 };
+  r.seen++;
+  if (correct) { r.right++; r.box = Math.min(6, r.box + 1); } else { r.box = Math.max(0, r.box - 2); }
+  r.due = d + INTERVALS[r.box];
+  S.srs[id] = r;
+  if (!correct) { const w = S.wrong[id] || { n: 0, streak: 0 }; w.n++; w.streak = 0; w.at = Date.now(); S.wrong[id] = w; }
+  else if (S.wrong[id]) { S.wrong[id].streak++; if (S.wrong[id].streak >= 2) delete S.wrong[id]; }
+  save();
+}
+function lessonProgress(lid) {
+  const list = BY_LESSON[lid]; const learned = list.filter(i => (S.srs[i.id]?.box || 0) >= 2).length;
+  return Math.round((learned / list.length) * 100);
+}
+function maybeAdvance() {
+  if (S.lesson < LESSONS.length && lessonProgress(S.lesson) >= 70) { S.lesson++; save(); return true; }
+  return false;
+}
+
+/* ========== Session builder ========== */
+function questionFor(it) {
+  const seen = S.srs[it.id]?.seen || 0;
+  if (it.kind === "word") {
+    if (!seen) return "flash";
+    return pick(["meaning", "listen", "reverse", "speakword", "meaning", "listen"], 1)[0];
+  }
+  if (it.kind === "sent") {
+    if (!seen) return pick(["build", "listenmean"], 1)[0];
+    return pick(["build", "fill", "speak", "listenmean", "speak"], 1)[0];
+  }
+  return pick(["reply", "replyspeak"], 1)[0];
+}
+function buildSession(opts = {}) {
+  const N = opts.n || S.goal; const d = today(); const out = []; const used = new Set();
+  const add = (it, type) => { if (!it || used.has(it.id) || out.length >= N) return; used.add(it.id); out.push({ it, type: type || questionFor(it) }); };
+  if (opts.mistakes) {
+    shuffle(Object.keys(S.wrong)).forEach(id => add(ITEMS[id]));
+    return out;
+  }
+  if (opts.lesson) {
+    const list = BY_LESSON[opts.lesson];
+    list.filter(i => !S.srs[i.id] && i.kind === "word").slice(0, 10).forEach(i => add(i));
+    shuffle(list).forEach(i => add(i));
+    return shuffle(out.slice(0, Math.min(10, out.length))).concat(out.slice(10));
+  }
+  // 1) mistakes (up to ~30%)
+  shuffle(Object.keys(S.wrong)).slice(0, Math.round(N * 0.3)).forEach(id => add(ITEMS[id]));
+  // 2) due reviews from unlocked lessons
+  const unlocked = Object.values(ITEMS).filter(i => i.lesson <= S.lesson);
+  shuffle(unlocked.filter(i => S.srs[i.id] && S.srs[i.id].due <= d)).slice(0, Math.round(N * 0.35)).forEach(i => add(i));
+  // 3) new items from current lesson (words first, then sentences, then replies)
+  const cur = BY_LESSON[S.lesson];
+  const order = { word: 0, sent: 1, reply: 2 };
+  cur.filter(i => !S.srs[i.id]).sort((a, b) => order[a.kind] - order[b.kind]).slice(0, Math.max(6, N - out.length - 4)).forEach(i => add(i));
+  // 4) top up with current lesson, then anything unlocked
+  shuffle(cur).forEach(i => add(i));
+  shuffle(unlocked).forEach(i => add(i));
+  // keep new flashcards near the start but mix the rest
+  const flashes = out.filter(q => q.type === "flash"), rest = shuffle(out.filter(q => q.type !== "flash"));
+  const mixed = [];
+  flashes.forEach((f, k) => { mixed.push(f); if (rest.length && k % 2 === 1) mixed.push(rest.shift()); });
+  return mixed.concat(rest);
+}
+
+/* ========== Rendering helpers ========== */
+const view = $("#view");
+function pyHTML(py) { return S.pinyin && py ? `<div class="py">${esc(py)}</div>` : ""; }
+function enHTML(en) { return S.english && en ? `<div class="en">${esc(en)}</div>` : ""; }
+function spk(text, cls = "") { return `<button class="spk ${cls}" data-say="${esc(text)}" aria-label="Play audio">🔊</button>`; }
+function slowSpk(text) { return `<button class="spk slow" data-say="${esc(text)}" data-rate="0.6" aria-label="Play slowly">🐢</button>`; }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-say]"); if (!b) return;
+  e.stopPropagation(); b.classList.add("playing");
+  speak(b.dataset.say, b.dataset.rate ? parseFloat(b.dataset.rate) : undefined).then(() => b.classList.remove("playing"));
+});
+function setTab(name) {
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === name));
+  window.scrollTo(0, 0);
+}
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2200); }
+
+/* ========== HOME ========== */
+function renderHome() {
+  setTab("home");
+  const d = today(); const doneToday = S.days[d] || 0;
+  const L = lessonOf(S.lesson); const mist = Object.keys(S.wrong).length;
+  const dueCount = Object.values(S.srs).filter(r => r.due <= d).length;
+  view.innerHTML = `
+  <section class="hero">
+    <div class="hero-top"><div><div class="hi">${S.name ? "Hi " + esc(S.name) + "! " : ""}今天也加油！</div><div class="hi-py">jīntiān yě jiāyóu! — Keep it up today!</div></div>
+    <div class="streak" title="Day streak">🔥 ${S.streak}</div></div>
+    <div class="ring-wrap"><div class="ring" style="--p:${Math.min(100, Math.round(doneToday / S.goal * 100))}"><span>${doneToday}<small>/${S.goal}</small></span></div>
+    <div class="ring-txt"><b>${doneToday >= S.goal ? "Daily goal done! 🎉" : "Today's practice"}</b><br>${S.goal} questions · new words, review & your mistakes<br><span class="muted">${dueCount} due for review · ${mist} in Mistakes</span></div></div>
+    <button class="btn big" id="go">${doneToday ? "Practise more" : "Start today's practice"} →</button>
+  </section>
+  <section class="card cur" id="curLesson">
+    <div class="tag">Current lesson ${L.id} / ${LESSONS.length}</div>
+    <div class="lt">${esc(L.zh)}</div>${pyHTML(L.py)}<div class="en">${esc(L.en)}</div>
+    <div class="bar"><i style="width:${lessonProgress(L.id)}%"></i></div><div class="muted small">${lessonProgress(L.id)}% learned · next lesson unlocks at 70%</div>
+  </section>
+  <div class="grid2">
+    <button class="tile" data-go="talk">🗣️<b>Talk</b><span>Role-play a real chat</span></button>
+    <button class="tile" data-go="mistakes">📕<b>Mistakes</b><span>${mist} to fix</span></button>
+  </div>`;
+  $("#go").onclick = () => startSession(buildSession());
+  $("#curLesson").onclick = () => renderLesson(L.id);
+  view.querySelectorAll("[data-go]").forEach(b => b.onclick = () => route(b.dataset.go));
+}
+
+/* ========== LESSONS ========== */
+function renderLessons() {
+  setTab("lessons");
+  view.innerHTML = `<h2>Lessons</h2><p class="muted">From 《學華語向前走》Book 1, with 🇹🇼 everyday Taiwan extras for adults.</p>` +
+    LESSONS.map(L => `<button class="card lrow ${L.id > S.lesson ? "locked" : ""}" data-l="${L.id}">
+      <div class="num">${L.id}</div><div class="lmain"><div class="lt2">${esc(L.zh)}</div><div class="muted small">${esc(L.en)}</div>
+      <div class="bar sm"><i style="width:${lessonProgress(L.id)}%"></i></div></div><div class="chev">${L.id > S.lesson ? "🔒" : "›"}</div></button>`).join("");
+  view.querySelectorAll("[data-l]").forEach(b => b.onclick = () => renderLesson(+b.dataset.l));
+}
+function renderLesson(id) {
+  setTab("lessons");
+  const L = lessonOf(id);
+  const words = BY_LESSON[id].filter(i => i.kind === "word");
+  view.innerHTML = `
+  <button class="back" id="back">‹ Lessons</button>
+  <div class="tag">Lesson ${L.id}</div><h2 class="zh-h">${esc(L.zh)}</h2>${pyHTML(L.py)}<p class="en">${esc(L.en)} — <i>${esc(L.goal)}</i></p>
+  ${id > S.lesson ? `<div class="note">🔒 This lesson unlocks when the previous one reaches 70%. You can still look and practise.</div>` : ""}
+  <div class="row gap"><button class="btn" id="pl">Practise this lesson</button><button class="btn ghost" id="rp">🗣️ Role-play</button></div>
+  <h3>Dialogue <button class="mini" id="playAll">▶ Play all</button></h3>
+  <div class="dlg">${L.dialogue.map(([who, zh, py, en]) => `<div class="line"><div class="who">${esc(who)}</div><div class="lmain"><div class="zh">${esc(zh)} ${spk(zh)}</div>${pyHTML(py)}${enHTML(en)}</div></div>`).join("")}</div>
+  <h3>Words</h3>
+  <div class="wlist">${words.filter(w => !w.tw).map(wordRow).join("")}</div>
+  <h3>🇹🇼 How people really say it in Taiwan</h3>
+  <div class="wlist">${words.filter(w => w.tw).map(wordRow).join("")}</div>
+  <h3>Grammar in plain English</h3>
+  ${L.grammar.map(g => `<div class="card gram"><b>${esc(g.t)}</b><p>${esc(g.en)}</p>${g.ex.map(x => `<div class="ex">${esc(x)} ${spk(x)}</div>`).join("")}</div>`).join("")}`;
+  $("#back").onclick = renderLessons;
+  $("#pl").onclick = () => startSession(buildSession({ lesson: id, n: Math.min(30, BY_LESSON[id].length) }));
+  $("#rp").onclick = () => renderTalk(id);
+  $("#playAll").onclick = async () => { for (const [, zh] of L.dialogue) await speak(zh); };
+}
+function wordRow(w) {
+  return `<div class="wrow"><div class="lmain"><span class="zh">${esc(w.zh)}</span> <span class="pyi">${S.pinyin ? esc(w.py) : ""}</span><div class="en">${esc(w.en)}</div>${w.note ? `<div class="muted small">${esc(w.note)}</div>` : ""}</div>${spk(w.zh)}</div>`;
+}
+
+/* ========== PRACTICE SESSION ========== */
+let SESSION = null;
+function startSession(qs) {
+  if (!qs.length) { toast("Nothing to practise here yet!"); return; }
+  SESSION = { qs, i: 0, right: 0, wrongIds: [] };
+  document.body.classList.add("in-session");
+  nextQ();
+}
+function endSession() {
+  document.body.classList.remove("in-session");
+  const s = SESSION; const n = s.qs.length;
+  const d = today();
+  if (S.lastDay !== d) { S.streak = S.lastDay === d - 1 ? S.streak + 1 : 1; S.lastDay = d; }
+  save();
+  const adv = maybeAdvance();
+  view.innerHTML = `<section class="hero done"><div class="big-emoji">${s.right / n >= 0.8 ? "🎉" : s.right / n >= 0.5 ? "👍" : "💪"}</div>
+    <h2>${s.right} / ${n} correct</h2><p>${s.right / n >= 0.8 ? "太棒了！tài bàng le! — Excellent!" : "加油！jiāyóu! — Keep going, mistakes are how you learn."}</p>
+    ${adv ? `<div class="note good">🔓 New lesson unlocked: Lesson ${S.lesson} ${esc(lessonOf(S.lesson).zh)}</div>` : ""}
+    ${s.wrongIds.length ? `<p class="muted">${s.wrongIds.length} item(s) added to your Mistakes book.</p>` : ""}
+    <p class="muted">🔥 ${S.streak}-day streak</p>
+    <div class="row gap center"><button class="btn" id="h">Home</button>${s.wrongIds.length ? `<button class="btn ghost" id="m">Fix mistakes now</button>` : ""}</div></section>`;
+  $("#h").onclick = renderHome;
+  const m = $("#m"); if (m) m.onclick = () => startSession(buildSession({ mistakes: true }));
+  SESSION = null;
+}
+function nextQ() {
+  const s = SESSION;
+  if (s.i >= s.qs.length) return endSession();
+  const { it, type } = s.qs[s.i];
+  const head = `<div class="qhead"><button class="x" id="quit" aria-label="Quit">✕</button><div class="bar qbar"><i style="width:${(s.i / s.qs.length) * 100}%"></i></div><span class="muted small">${s.i + 1}/${s.qs.length}</span></div>`;
+  view.innerHTML = head + `<div id="q" class="q"></div><div id="fb"></div>`;
+  $("#quit").onclick = () => { document.body.classList.remove("in-session"); SESSION = null; renderHome(); toast("Saved — see you soon!"); };
+  const Q = $("#q");
+  ({ flash: qFlash, meaning: qMeaning, listen: qListen, reverse: qReverse, speakword: qSpeak, speak: qSpeak, build: qBuild, fill: qFill, listenmean: qListenMean, reply: qReply, replyspeak: qReplySpeak }[type] || qMeaning)(Q, it);
+  window.scrollTo(0, 0);
+}
+function answered(it, correct, extra = "") {
+  const s = SESSION; if (!s || s.locked) return; s.locked = true;
+  record(it.id, correct);
+  const d = today(); S.days[d] = (S.days[d] || 0) + 1; save();
+  if (correct) s.right++; else s.wrongIds.push(it.id);
+  const expl = explainHTML(it);
+  $("#fb").innerHTML = `<div class="fb ${correct ? "ok" : "no"}"><div class="fbh">${correct ? "✅ 對了！duì le! Correct" : "❌ Not quite — added to Mistakes"}</div>${extra}
+    <div class="ans"><span class="zh">${esc(it.kind === "reply" ? it.ans : it.zh)}</span> ${spk(it.kind === "reply" ? it.ans : it.zh)}${pyHTML(it.kind === "reply" ? it.ansPy : it.py)}<div class="en">${esc(it.kind === "reply" ? it.ansEn : it.en)}</div></div>
+    ${expl ? `<details class="why"><summary>💡 Explain</summary>${expl}</details>` : ""}
+    <button class="btn big" id="next">Continue →</button></div>`;
+  $("#next").onclick = () => { s.locked = false; s.i++; nextQ(); };
+  $("#fb").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  if (!correct) speak(it.kind === "reply" ? it.ans : it.zh);
+}
+function explainHTML(it) {
+  const L = lessonOf(it.lesson); let h = "";
+  if (it.note) h += `<p>${esc(it.note)}</p>`;
+  if (it.kind !== "word") {
+    const g = L.grammar.filter(g => g.ex.some(x => [...norm(x)].filter(c => norm(it.zh).includes(c)).length >= 3) || g.t.split(/[^一-鿿]+/).some(k => k && it.zh.includes(k)));
+    g.slice(0, 2).forEach(g => h += `<p><b>${esc(g.t)}</b> — ${esc(g.en)}</p>`);
+    if (it.kind === "sent") h += `<p class="muted small">Word by word: ${it.tokens.filter(t => !isP(t)).map(t => { const w = allWords().find(w => w.zh === t); return w ? `${esc(t)} = ${esc(w.en)}` : esc(t); }).join(" · ")}</p>`;
+  } else {
+    const ex = Object.values(ITEMS).find(i => i.kind === "sent" && i.zh.includes(it.zh));
+    if (ex) h += `<p>Example: ${esc(ex.zh)} ${spk(ex.zh)}<br><span class="muted">${esc(ex.en)}</span></p>`;
+  }
+  h += `<p class="muted small">From Lesson ${L.id} 「${esc(L.zh)}」${it.tw ? " · 🇹🇼 everyday Taiwan usage" : ""}</p>`;
+  return h;
+}
+function distractWords(it, n, key) {
+  const pool = allWords().filter(w => w.id !== it.id && w[key] !== it[key] && w.lesson <= Math.max(S.lesson, it.lesson));
+  const same = pool.filter(w => w.lesson === it.lesson);
+  return pick(same.length >= n ? same : pool, n);
+}
+function mcq(Q, it, prompt, options, correctIdx, renderOpt) {
+  Q.innerHTML = prompt + `<div class="opts">${options.map((o, k) => `<button class="opt" data-k="${k}">${renderOpt(o)}</button>`).join("")}</div>`;
+  Q.querySelectorAll(".opt").forEach(b => b.onclick = e => {
+    if (e.target.closest("[data-say]") || SESSION.locked) return;
+    const k = +b.dataset.k; const ok = k === correctIdx;
+    Q.querySelectorAll(".opt").forEach((x, j) => { x.disabled = true; if (j === correctIdx) x.classList.add("right"); });
+    if (!ok) b.classList.add("bad");
+    answered(it, ok);
+  });
+}
+function qFlash(Q, it) {
+  Q.innerHTML = `<div class="qtype">🆕 New ${it.tw ? "🇹🇼 Taiwan word" : "word"} — tap the card to flip</div>
+  <div class="flip" id="fc"><div class="face front"><div class="zh huge">${esc(it.zh)}</div>${pyHTML(it.py)}${spk(it.zh)} ${slowSpk(it.zh)}</div>
+  <div class="face back"><div class="zh">${esc(it.zh)}</div>${pyHTML(it.py)}<div class="en big-en">${esc(it.en)}</div>${it.note ? `<div class="muted">${esc(it.note)}</div>` : ""}</div></div>
+  <div class="row gap center hidden" id="rate"><button class="btn ghost" id="no">😕 Didn't know</button><button class="btn" id="yes">😀 I knew it</button></div>`;
+  speak(it.zh);
+  $("#fc").onclick = e => { if (e.target.closest("[data-say]")) return; $("#fc").classList.add("flipped"); $("#rate").classList.remove("hidden"); };
+  $("#yes").onclick = () => { record(it.id, true); S.srs[it.id].box = 1; save(); SESSION.right++; bump(); };
+  $("#no").onclick = () => { record(it.id, true); S.srs[it.id].box = 0; S.srs[it.id].due = today(); save(); SESSION.right++; bump(); };
+  function bump() { const d = today(); S.days[d] = (S.days[d] || 0) + 1; save(); SESSION.i++; nextQ(); }
+}
+function qMeaning(Q, it) {
+  const opts = shuffle([it, ...distractWords(it, 3, "en")]);
+  mcq(Q, it, `<div class="qtype">What does this mean?</div><div class="prompt"><div class="zh huge">${esc(it.zh)}</div>${pyHTML(it.py)}${spk(it.zh)}</div>`, opts, opts.indexOf(it), o => esc(o.en));
+}
+function qListen(Q, it) {
+  const opts = shuffle([it, ...distractWords(it, 3, "zh")]);
+  mcq(Q, it, `<div class="qtype">🎧 Listen and choose</div><div class="prompt">${spk(it.zh, "huge-btn")} ${slowSpk(it.zh)}</div>`, opts, opts.indexOf(it), o => `<span class="zh">${esc(o.zh)}</span>${S.pinyin ? `<small>${esc(o.py)}</small>` : ""}`);
+  setTimeout(() => speak(it.zh), 300);
+}
+function qReverse(Q, it) {
+  const opts = shuffle([it, ...distractWords(it, 3, "zh")]);
+  mcq(Q, it, `<div class="qtype">How do you say this in Chinese?</div><div class="prompt"><div class="en big-en">${esc(it.en)}</div></div>`, opts, opts.indexOf(it), o => `<span class="zh">${esc(o.zh)}</span>${S.pinyin ? `<small>${esc(o.py)}</small>` : ""}`);
+}
+function qListenMean(Q, it) {
+  const pool = Object.values(ITEMS).filter(i => i.kind === "sent" && i.id !== it.id && i.lesson <= Math.max(S.lesson, it.lesson));
+  const opts = shuffle([it, ...pick(pool.filter(i => i.lesson === it.lesson).length >= 3 ? pool.filter(i => i.lesson === it.lesson) : pool, 3)]);
+  mcq(Q, it, `<div class="qtype">🎧 Listen — what does it mean?</div><div class="prompt">${spk(it.zh, "huge-btn")} ${slowSpk(it.zh)}</div>`, opts, opts.indexOf(it), o => esc(o.en));
+  setTimeout(() => speak(it.zh), 300);
+}
+function qBuild(Q, it) {
+  const tiles = it.tokens.map((t, k) => ({ t, k })).filter(x => !isP(x.t));
+  const target = tiles.map(x => x.t);
+  let picked = [];
+  Q.innerHTML = `<div class="qtype">🧩 Build the sentence</div><div class="prompt"><div class="en big-en">${esc(it.en)}</div></div>
+  <div class="slots" id="slots"></div><div class="tiles" id="tiles"></div><div class="row gap center"><button class="btn ghost" id="clr">Clear</button><button class="btn" id="chk" disabled>Check</button></div>`;
+  const pool = shuffle(tiles);
+  function draw() {
+    $("#slots").innerHTML = picked.length ? picked.map((x, i) => `<button class="tile-w in" data-i="${i}">${esc(x.t)}</button>`).join("") : `<span class="muted">Tap the words in order</span>`;
+    $("#tiles").innerHTML = pool.map((x, i) => `<button class="tile-w ${picked.includes(x) ? "used" : ""}" data-p="${i}">${esc(x.t)}${S.pinyin ? `<small>${esc(pyOf(x.t))}</small>` : ""}</button>`).join("");
+    $("#chk").disabled = picked.length !== pool.length;
+    Q.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { const x = pool[+b.dataset.p]; if (!picked.includes(x)) { picked.push(x); speak(x.t, 1); draw(); } });
+    Q.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { picked.splice(+b.dataset.i, 1); draw(); });
+  }
+  draw();
+  $("#clr").onclick = () => { picked = []; draw(); };
+  $("#chk").onclick = () => {
+    const ok = picked.map(x => x.t).join("") === target.join("");
+    Q.querySelectorAll("button").forEach(b => b.disabled = true);
+    answered(it, ok, ok ? "" : `<div class="muted">You built: ${esc(picked.map(x => x.t).join(" "))}</div>`);
+  };
+}
+function pyOf(tok) { const w = allWords().find(w => w.zh === tok); return w ? w.py : ""; }
+function qFill(Q, it) {
+  const cands = it.tokens.map((t, k) => ({ t, k, w: allWords().find(w => w.zh === t) })).filter(x => x.w);
+  if (!cands.length) return qBuild(Q, it);
+  const c = pick(cands, 1)[0];
+  const others = pick(allWords().filter(w => w.zh !== c.t && w.lesson <= Math.max(S.lesson, it.lesson) && !it.tokens.includes(w.zh) && (w.lesson === it.lesson)), 3);
+  const opts = shuffle([c.w, ...others]);
+  const shown = it.tokens.map((t, k) => k === c.k ? `<span class="blank">＿＿</span>` : esc(t)).join("");
+  mcq(Q, it, `<div class="qtype">✏️ Fill in the blank</div><div class="prompt"><div class="zh big-zh">${shown}</div>${enHTML(it.en)}</div>`, opts, opts.indexOf(c.w), o => `<span class="zh">${esc(o.zh)}</span>${S.pinyin ? `<small>${esc(o.py)}</small>` : ""}`);
+}
+function micUI(id = "mic") {
+  return SR ? `<button class="mic" id="${id}" aria-label="Speak">🎤</button><div class="muted small center" id="micMsg">Tap the mic and speak</div>`
+    : `<div class="note">Your browser can't listen. Use Chrome (Android/computer) or Safari (iPhone) for speaking checks. For now, type it or check yourself.</div>`;
+}
+function qSpeak(Q, it) {
+  Q.innerHTML = `<div class="qtype">🎤 Say it out loud</div><div class="prompt"><div class="zh big-zh">${esc(it.zh)}</div>${pyHTML(it.py)}${enHTML(it.en)}<div>${spk(it.zh)} ${slowSpk(it.zh)}</div></div>
+  ${micUI()}<div id="heard"></div>
+  <div class="row gap center"><button class="mini" id="skip">Can't speak now</button>${SR ? "" : `<button class="btn" id="self">I said it ✓</button>`}</div>`;
+  let tries = 0;
+  const skip = $("#skip"); skip.onclick = () => { SESSION.locked = false; SESSION.i++; nextQ(); };
+  const self = $("#self"); if (self) self.onclick = () => answered(it, true);
+  const mic = $("#mic"); if (!mic) return;
+  mic.onclick = async () => {
+    if (mic.classList.contains("rec")) { try { listen.current.stop(); } catch (e) {} return; }
+    mic.classList.add("rec"); $("#micMsg").textContent = "Listening… speak now";
+    try {
+      const alts = await listen(); mic.classList.remove("rec");
+      if (!alts.length) { $("#micMsg").textContent = "Didn't catch that — tap and try again"; return; }
+      tries++;
+      const m = bestMatch(it.zh, alts);
+      const html = `<div class="heard"><div class="muted small">I heard: “${esc(m.heard)}”</div><div class="chars">${m.chars.map((c, k) => `<span class="${m.ok[k] ? "g" : "r"}">${esc(c)}</span>`).join("")}</div><div class="muted small">${Math.round(m.score * 100)}% match</div></div>`;
+      if (m.score >= 0.8) { $("#heard").innerHTML = ""; answered(it, true, html); }
+      else if (tries < 3) { $("#heard").innerHTML = html + `<div class="muted small center">Close! Listen again 🔊 and try once more (${3 - tries} left)</div>`; $("#micMsg").textContent = "Tap to try again"; }
+      else { $("#heard").innerHTML = ""; answered(it, false, html); }
+    } catch (err) {
+      mic.classList.remove("rec");
+      $("#micMsg").textContent = err.message === "not-allowed" ? "Microphone blocked — allow it in your browser settings" : "Mic problem (" + err.message + "). Try again or skip.";
+    }
+  };
+}
+function replyOptions(it) {
+  const pool = Object.values(ITEMS).filter(i => i.kind === "reply" && i.id !== it.id && i.ans !== it.ans);
+  return shuffle([{ zh: it.ans, py: it.ansPy, ok: true }, ...pick(pool, 2).map(p => ({ zh: p.ans, py: p.ansPy, ok: false }))]);
+}
+function qReply(Q, it) {
+  const opts = replyOptions(it);
+  mcq(Q, it, `<div class="qtype">💬 Someone says this to you. Best reply?</div><div class="prompt bubble"><div class="zh big-zh">${esc(it.zh)}</div>${spk(it.zh)}${pyHTML(it.py)}${enHTML(it.en)}</div>`, opts, opts.findIndex(o => o.ok), o => `<span class="zh">${esc(o.zh)}</span>${S.pinyin ? `<small>${esc(o.py)}</small>` : ""}`);
+  setTimeout(() => speak(it.zh), 300);
+}
+function qReplySpeak(Q, it) {
+  if (!SR) return qReply(Q, it);
+  Q.innerHTML = `<div class="qtype">💬 Answer out loud</div><div class="prompt bubble"><div class="zh big-zh">${esc(it.zh)}</div>${spk(it.zh)}${pyHTML(it.py)}${enHTML(it.en)}</div>
+  ${micUI()}<div id="heard"></div><div class="row gap center"><button class="mini" id="hint">💡 Hint</button><button class="mini" id="skip">Can't speak now</button></div><div id="hintBox"></div>`;
+  setTimeout(() => speak(it.zh), 300);
+  $("#hint").onclick = () => $("#hintBox").innerHTML = `<div class="note">Try: <span class="zh">${esc(it.ans)}</span> ${spk(it.ans)}${pyHTML(it.ansPy)}</div>`;
+  $("#skip").onclick = () => { SESSION.locked = false; SESSION.i++; nextQ(); };
+  let tries = 0; const mic = $("#mic");
+  mic.onclick = async () => {
+    if (mic.classList.contains("rec")) { try { listen.current.stop(); } catch (e) {} return; }
+    mic.classList.add("rec"); $("#micMsg").textContent = "Listening…";
+    try {
+      const alts = await listen(); mic.classList.remove("rec");
+      if (!alts.length) { $("#micMsg").textContent = "Didn't catch that — try again"; return; }
+      tries++;
+      const ok = matchExpect(it.expect, alts);
+      const html = `<div class="heard"><div class="muted small">I heard: “${esc(alts[0])}”</div></div>`;
+      if (ok) answered(it, true, html);
+      else if (tries < 3) { $("#heard").innerHTML = html + `<div class="muted small center">Hmm, that doesn't answer the question yet. Tap 💡 Hint and try again.</div>`; }
+      else answered(it, false, html);
+    } catch (err) { mic.classList.remove("rec"); $("#micMsg").textContent = "Mic problem (" + err.message + ")."; }
+  };
+}
+
+/* ========== TALK (role-play) ========== */
+function renderTalk(lid) {
+  setTab("talk");
+  if (!lid) {
+    view.innerHTML = `<h2>Talk 🗣️</h2><p class="muted">Have a short conversation with 小美 Xiaomei. She speaks, you answer out loud (or type). She'll understand any answer that fits — it doesn't have to match the hint exactly.</p>` +
+      LESSONS.map(L => `<button class="card lrow" data-t="${L.id}"><div class="num">${L.id}</div><div class="lmain"><div class="lt2">${esc(L.zh)}</div><div class="muted small">${esc(L.roleplay.map(r => r.npc.split(";")[2]).filter(Boolean)[0] || L.en)}</div></div><div class="chev">›</div></button>`).join("");
+    view.querySelectorAll("[data-t]").forEach(b => b.onclick = () => renderTalk(+b.dataset.t));
+    return;
+  }
+  const L = lessonOf(lid); let step = 0, tries = 0;
+  view.innerHTML = `<button class="back" id="back">‹ Talk</button><h2>Chat with 小美 · Lesson ${L.id}</h2>
+  <div class="chat" id="chat"></div>
+  <div class="composer" id="comp">
+    ${SR ? `<button class="mic small-mic" id="mic">🎤</button>` : ""}
+    <input id="txt" placeholder="${SR ? "or type in Chinese…" : "Type your answer in Chinese…"}" autocomplete="off">
+    <button class="btn" id="send">Send</button>
+  </div>
+  <div class="row gap center"><button class="mini" id="hint">💡 Hint</button><button class="mini" id="restart">↺ Restart</button></div><div id="hintBox"></div>`;
+  $("#back").onclick = () => renderTalk();
+  const chat = $("#chat");
+  const bubble = (who, zh, py, en, extra = "") => {
+    const d = document.createElement("div"); d.className = "msg " + who;
+    d.innerHTML = `<div class="zh">${esc(zh)} ${who === "npc" && zh ? spk(zh) : ""}</div>${pyHTML(py)}${enHTML(en)}${extra}`;
+    chat.appendChild(d); d.scrollIntoView({ behavior: "smooth", block: "end" });
+  };
+  function npcTurn() {
+    $("#hintBox").innerHTML = "";
+    if (step >= L.roleplay.length) {
+      bubble("npc", "你說得很好！下次見！", "nǐ shuō de hěn hǎo! xià cì jiàn!", "You did great! See you next time!");
+      speak("你說得很好！下次見！");
+      $("#comp").classList.add("hidden");
+      return;
+    }
+    const [zh, py, en] = L.roleplay[step].npc.split(";");
+    bubble("npc", zh, py, en); if (zh && !zh.startsWith("（")) speak(zh);
+    tries = 0;
+  }
+  function userSaid(alts, typed) {
+    const r = L.roleplay[step];
+    bubble("me", alts[0], "", typed ? "" : "(heard by mic)");
+    const id = "r" + L.id + "-" + step;
+    if (matchExpect(r.expect, alts)) {
+      if (ITEMS[id]) record(id, true);
+      const [oz, op, oe] = r.ok.split(";");
+      let name = ""; const m = norm(alts[0]).match(/我叫(.{1,4})/); if (step === 1 && L.id === 1 && m) name = m[1] + "，";
+      if (oz) { bubble("npc", name + oz, op || "", oe || ""); if (op) speak(name + oz); }
+      step++; setTimeout(npcTurn, 1100);
+    } else {
+      tries++;
+      if (tries >= 2) { if (ITEMS[id]) record(id, false); showHint(); }
+      const t = "嗯？可以再說一次嗎？";
+      bubble("npc", t, "ǹg? kěyǐ zài shuō yí cì ma?", "Hmm? Could you say that again?"); speak(t);
+    }
+  }
+  function showHint() {
+    const [hz, hp, he] = L.roleplay[step].hint.split(";");
+    $("#hintBox").innerHTML = `<div class="note">Try: <span class="zh">${esc(hz)}</span> ${spk(hz.split(" / ")[0])}${pyHTML(hp)}${enHTML(he)}</div>`;
+  }
+  $("#hint").onclick = showHint;
+  $("#restart").onclick = () => renderTalk(lid);
+  $("#send").onclick = () => { const v = $("#txt").value.trim(); if (!v) return; $("#txt").value = ""; userSaid([v], true); };
+  $("#txt").onkeydown = e => { if (e.key === "Enter") $("#send").click(); };
+  const mic = $("#mic");
+  if (mic) mic.onclick = async () => {
+    if (mic.classList.contains("rec")) { try { listen.current.stop(); } catch (e) {} return; }
+    mic.classList.add("rec");
+    try { const alts = await listen(); mic.classList.remove("rec"); if (alts.length) userSaid(alts, false); else toast("Didn't catch that — try again"); }
+    catch (err) { mic.classList.remove("rec"); toast(err.message === "not-allowed" ? "Please allow the microphone" : "Mic problem: " + err.message); }
+  };
+  npcTurn();
+}
+
+/* ========== MISTAKES ========== */
+function renderMistakes() {
+  setTab("mistakes");
+  const ids = Object.keys(S.wrong).sort((a, b) => (S.wrong[b].at || 0) - (S.wrong[a].at || 0));
+  view.innerHTML = `<h2>Mistakes book 📕</h2><p class="muted">Items leave this book after you get them right twice in a row.</p>
+  ${ids.length ? `<button class="btn big" id="pm">Practise my ${ids.length} mistake${ids.length > 1 ? "s" : ""}</button>` : `<div class="card center">No mistakes right now. 太棒了！🎉</div>`}
+  <div class="wlist">${ids.map(id => { const it = ITEMS[id]; if (!it) return ""; const z = it.kind === "reply" ? it.zh + " → " + it.ans : it.zh; return `<div class="wrow"><div class="lmain"><span class="zh">${esc(z)}</span>${pyHTML(it.kind === "reply" ? it.ansPy : it.py)}<div class="en">${esc(it.kind === "reply" ? it.ansEn : it.en)}</div><div class="muted small">Missed ${S.wrong[id].n}× · right in a row: ${S.wrong[id].streak}/2 · Lesson ${it.lesson}</div></div>${spk(it.kind === "reply" ? it.ans : it.zh)}</div>`; }).join("")}</div>`;
+  const pm = $("#pm"); if (pm) pm.onclick = () => startSession(buildSession({ mistakes: true }));
+}
+
+/* ========== ASK (search + explanations) ========== */
+function renderAsk() {
+  setTab("ask");
+  view.innerHTML = `<h2>Ask ❓</h2><p class="muted">Look up any word or sentence from your lessons (English, pinyin or Chinese), or read the explanations below.</p>
+  <input class="search" id="sq" placeholder="e.g. birthday, xihuan, 喜歡, how many…" autocomplete="off"><div id="sr"></div>
+  <h3>Common questions</h3>${FAQ.map(([q, a]) => `<details class="card faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
+  <h3>All grammar points</h3>${LESSONS.map(L => L.grammar.map(g => `<details class="card faq"><summary><span class="tag">L${L.id}</span> ${esc(g.t)}</summary><p>${esc(g.en)}</p>${g.ex.map(x => `<div class="ex">${esc(x)} ${spk(x)}</div>`).join("")}</details>`).join("")).join("")}`;
+  const strip = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, "").toLowerCase();
+  $("#sq").oninput = e => {
+    const q = e.target.value.trim(); if (!q) { $("#sr").innerHTML = ""; return; }
+    const qs = strip(q);
+    const hits = Object.values(ITEMS).filter(i => i.kind !== "reply" && (i.zh.includes(q) || strip(i.py || "").includes(qs) || (i.en || "").toLowerCase().includes(q.toLowerCase()))).slice(0, 25);
+    $("#sr").innerHTML = hits.length ? `<div class="wlist">${hits.map(h => `<div class="wrow"><div class="lmain"><span class="zh">${esc(h.zh)}</span>${pyHTML(h.py)}<div class="en">${esc(h.en)}</div>${h.note ? `<div class="muted small">${esc(h.note)}</div>` : ""}<div class="muted small">Lesson ${h.lesson}${h.tw ? " · 🇹🇼" : ""}</div></div>${spk(h.zh)}</div>`).join("")}</div>`
+      : `<div class="card muted">Not in your lessons yet. Try another word, or ask your Chinese-speaking friend 😊</div>`;
+  };
+}
+
+/* ========== SETTINGS ========== */
+function renderSettings() {
+  setTab("");
+  view.innerHTML = `<button class="back" id="back">‹ Back</button><h2>Settings ⚙️</h2>
+  <div class="card set"><label>Your name <input id="nm" value="${esc(S.name)}" placeholder="optional"></label>
+  <label>Questions per day <select id="gl">${[20, 25, 30].map(n => `<option ${S.goal === n ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+  <label class="chk"><input type="checkbox" id="py" ${S.pinyin ? "checked" : ""}> Show pinyin</label>
+  <label class="chk"><input type="checkbox" id="en" ${S.english ? "checked" : ""}> Show English translations</label>
+  <label>Speech speed <input type="range" id="rt" min="0.5" max="1.2" step="0.05" value="${S.rate}"></label>
+  <label>Voice <select id="vc">${VOICES.length ? VOICES.map(v => `<option value="${esc(v.name)}" ${S.voice === v.name ? "selected" : ""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("") : `<option>Default</option>`}</select></label>
+  <button class="mini" id="test">🔊 Test voice</button>
+  ${VOICES.some(v => /zh[-_]TW/i.test(v.lang)) ? "" : `<p class="muted small">No Taiwan (zh-TW) voice found on this device. On iPhone: Settings → Accessibility → Spoken Content → Voices → Chinese (Taiwan). On Android: install Google “Chinese (Taiwan)” voice data.</p>`}
+  <p class="muted small">Speaking checks: ${SR ? "✅ supported in this browser" : "❌ not supported here — use Chrome or Safari"}</p></div>
+  <div class="card set"><b>Move progress between devices</b>
+  <button class="btn ghost" id="cp">Copy progress code</button>
+  <textarea id="code" placeholder="Paste a progress code here"></textarea><button class="btn ghost" id="ps">Load pasted code</button></div>
+  <div class="card set"><b>Lessons</b><label>Unlock up to lesson <select id="ul">${LESSONS.map(L => `<option ${S.lesson === L.id ? "selected" : ""}>${L.id}</option>`).join("")}</select></label>
+  <button class="mini danger" id="rs">Reset all progress</button></div>
+  <p class="muted small">Lesson content adapted from 《學華語向前走》第一冊, © 僑務委員會 (OCAC, Taiwan), used under its open licence. Audio uses your device's Taiwan Mandarin voice.</p>`;
+  $("#back").onclick = renderHome;
+  $("#nm").onchange = e => { S.name = e.target.value.trim(); save(); };
+  $("#gl").onchange = e => { S.goal = +e.target.value; save(); };
+  $("#py").onchange = e => { S.pinyin = e.target.checked; save(); };
+  $("#en").onchange = e => { S.english = e.target.checked; save(); };
+  $("#rt").onchange = e => { S.rate = +e.target.value; save(); };
+  $("#vc").onchange = e => { S.voice = e.target.value; save(); };
+  $("#test").onclick = () => speak("你好！我是你的華語老師。歡迎來臺灣！");
+  $("#ul").onchange = e => { S.lesson = +e.target.value; save(); toast("Current lesson: " + S.lesson); };
+  $("#cp").onclick = async () => {
+    const code = btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+    try { await navigator.clipboard.writeText(code); toast("Copied! Paste it on your other device."); } catch (e) { $("#code").value = code; toast("Select and copy the code below"); }
+  };
+  $("#ps").onclick = () => {
+    try { const o = JSON.parse(decodeURIComponent(escape(atob($("#code").value.trim())))); S = Object.assign(defaultState(), o); save(); toast("Progress loaded ✅"); renderHome(); }
+    catch (e) { toast("That code doesn't look right"); }
+  };
+  $("#rs").onclick = e => { const b = e.target; if (b.dataset.sure) { S = defaultState(); save(); renderHome(); toast("Progress reset"); } else { b.dataset.sure = 1; b.textContent = "Tap again to confirm reset"; } };
+}
+
+/* ========== Router ========== */
+function route(name) {
+  SESSION = null; document.body.classList.remove("in-session");
+  ({ home: renderHome, lessons: renderLessons, talk: () => renderTalk(), mistakes: renderMistakes, ask: renderAsk, settings: renderSettings }[name] || renderHome)();
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => route(b.dataset.tab));
+$("#gear").onclick = () => route("settings");
+renderHome();
+
+</script>
+</body>
+</html>
