@@ -251,8 +251,8 @@ function renderHome() {
 /* ========== LESSONS ========== */
 function renderLessons() {
   setTab("lessons");
-  view.innerHTML = `<h2>Lessons</h2><p class="muted">From 《學華語向前走》Books 1–2 (24 lessons), with 🇹🇼 everyday Taiwan extras for adults.</p>` +
-    LESSONS.map(L => `${L.num === 1 ? `<h3>📘 Book ${L.book} 第${L.book === 1 ? "一" : "二"}冊</h3>` : ""}<button class="card lrow ${L.id > S.lesson ? "locked" : ""}" data-l="${L.id}">
+  view.innerHTML = `<h2>Lessons</h2><p class="muted">From 《學華語向前走》Books 1–${Math.max(...LESSONS.map(L => L.book))} (${LESSONS.length} lessons), with 🇹🇼 everyday Taiwan extras for adults.</p>` +
+    LESSONS.map(L => `${L.num === 1 ? `<h3>📘 Book ${L.book} 第${"一二三四五六七八九十"[L.book - 1] || L.book}冊</h3>` : ""}<button class="card lrow ${L.id > S.lesson ? "locked" : ""}" data-l="${L.id}">
       <div class="num">${L.num}</div><div class="lmain"><div class="lt2">${esc(L.zh)}</div><div class="muted small">${esc(L.en)}</div>
       <div class="bar sm"><i style="width:${lessonProgress(L.id)}%"></i></div></div><div class="chev">${L.id > S.lesson ? "🔒" : "›"}</div></button>`).join("");
   view.querySelectorAll("[data-l]").forEach(b => b.onclick = () => renderLesson(+b.dataset.l));
@@ -604,7 +604,7 @@ function renderSettings() {
   <textarea id="code" placeholder="Paste a progress code here"></textarea><button class="btn ghost" id="ps">Load pasted code</button></div>
   <div class="card set"><b>Lessons</b><label>Unlock up to lesson <select id="ul">${LESSONS.map(L => `<option value="${L.id}" ${S.lesson === L.id ? "selected" : ""}>${L.label} ${esc(L.zh)}</option>`).join("")}</select></label>
   <button class="mini danger" id="rs">Reset all progress</button></div>
-  <p class="muted small">Lesson content adapted from 《學華語向前走》第一、二冊, © 僑務委員會 (OCAC, Taiwan), used under its open licence. Audio uses your device's Taiwan Mandarin voice.</p>`;
+  <p class="muted small">Lesson content adapted from 《學華語向前走》第一至三冊, © 僑務委員會 (OCAC, Taiwan), used under its open licence. Audio uses your device's Taiwan Mandarin voice.</p>`;
   $("#back").onclick = renderHome;
   $("#nm").onchange = e => { S.name = e.target.value.trim(); save(); };
   $("#gl").onchange = e => { S.goal = +e.target.value; save(); };
