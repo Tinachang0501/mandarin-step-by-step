@@ -114,10 +114,35 @@ button.card{cursor:pointer}
 #toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:#22302f;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:9;max-width:90%;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%)}
 @media (min-width:700px){.huge{font-size:64px}.flip{height:320px}}
+
+/* pronunciation guide: pinyin / zhuyin switch */
+.hdr-r{display:flex;align-items:center;gap:8px}
+header .phon-btn{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 11px;font:600 13px/1 var(--zh);cursor:pointer}
+.qhead .phon-btn{flex:none;font-family:var(--zh)}
+.ph-zy{font-family:var(--zh);letter-spacing:.5px}
+body.phon-pinyin .ph-zy,body.phon-zhuyin .ph-py,body.phon-none .ph{display:none}
+body.phon-both .ph-zy{display:block}
+.pyi .ph-zy{font-size:14px}
+/* listening lab + conversation */
+.step{margin:14px 0 8px;color:var(--teal)}
+.row.wrap{flex-wrap:wrap;margin-top:8px}
+.grid2.lab .tile{background:linear-gradient(160deg,#fff,#eef6f4)}
+/* read-along */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font:14px inherit;font-family:var(--zh);color:var(--teal);cursor:pointer}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.ra-line{border-radius:12px;transition:background .3s}
+.ra-line.cur{background:#fff4dc}
+.ra-line.theirs{opacity:.75}
+.ra-zh{font-size:20px;line-height:1.6}
+.ra-zh .g,.g{color:var(--ok)}.ra-zh .r,.r{color:var(--bad);text-decoration:underline}
+.ra-btns{align-items:center;margin-top:6px}
+.small-mic{width:44px;height:44px;font-size:20px}
+.badge{font-weight:700;font-size:14px;margin-left:4px}.badge.good{color:var(--ok)}.badge.low{color:var(--bad)}
 </style>
 </head>
 <body>
-<header><div class="brand">學華語向前走<small>Step-by-Step Mandarin · Taiwan</small></div><button id="gear" aria-label="Settings">⚙️</button></header>
+<header><div class="brand">學華語向前走<small>Step-by-Step Mandarin · Taiwan</small></div><div class="hdr-r"><button class="phon-btn" data-phon aria-label="Switch pinyin / zhuyin">Pinyin</button><button id="gear" aria-label="Settings">⚙️</button></div></header>
 <main id="view"></main>
 <nav>
   <button data-tab="home" class="on"><span>🏠</span>Today</button>

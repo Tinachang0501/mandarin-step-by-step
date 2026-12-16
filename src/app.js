@@ -8,9 +8,70 @@ const PUNCT = /[，。！？、：；「」（）()!?,.\s~～…]/g;
 const isP = t => /^[，。！？、：；「」（）()!?,.\s~～…]+$/.test(t);
 const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
 
+/* ========== Pinyin → Zhuyin (注音符號) ========== */
+const ZY = (() => {
+  const SYL = new Set(("a ai an ang ao ba bai ban bang bao bei ben beng bi bian biao bie bin bing bo bu ca cai can cang cao ce cen ceng cha chai chan chang chao che chen cheng chi chong chou chu chua chuai chuan chuang chui chun chuo ci cong cou cu cuan cui cun cuo " +
+    "da dai dan dang dao de dei den deng di dia dian diao die ding diu dong dou du duan dui dun duo e ei en eng er fa fan fang fei fen feng fo fou fu ga gai gan gang gao ge gei gen geng gong gou gu gua guai guan guang gui gun guo " +
+    "ha hai han hang hao he hei hen heng hong hou hu hua huai huan huang hui hun huo ji jia jian jiang jiao jie jin jing jiong jiu ju juan jue jun ka kai kan kang kao ke kei ken keng kong kou ku kua kuai kuan kuang kui kun kuo " +
+    "la lai lan lang lao le lei leng li lia lian liang liao lie lin ling liu lo long lou lu luan lun luo lü lüe ma mai man mang mao me mei men meng mi mian miao mie min ming miu mo mou mu " +
+    "na nai nan nang nao ne nei nen neng ni nian niang niao nie nin ning niu nong nou nu nuan nuo nü nüe o ou pa pai pan pang pao pei pen peng pi pian piao pie pin ping po pou pu " +
+    "qi qia qian qiang qiao qie qin qing qiong qiu qu quan que qun ran rang rao re ren reng ri rong rou ru rua ruan rui run ruo sa sai san sang sao se sen seng sha shai shan shang shao she shei shen sheng shi shou shu shua shuai shuan shuang shui shun shuo si song sou su suan sui sun suo " +
+    "ta tai tan tang tao te teng ti tian tiao tie ting tong tou tu tuan tui tun tuo wa wai wan wang wei wen weng wo wu xi xia xian xiang xiao xie xin xing xiong xiu xu xuan xue xun ya yan yang yao ye yi yin ying yo yong you yu yuan yue yun " +
+    "za zai zan zang zao ze zei zen zeng zha zhai zhan zhang zhao zhe zhei zhen zheng zhi zhong zhou zhu zhua zhuai zhuan zhuang zhui zhun zhuo zi zong zou zu zuan zui zun zuo").split(" "));
+  const INI = { b: "ㄅ", p: "ㄆ", m: "ㄇ", f: "ㄈ", d: "ㄉ", t: "ㄊ", n: "ㄋ", l: "ㄌ", g: "ㄍ", k: "ㄎ", h: "ㄏ", j: "ㄐ", q: "ㄑ", x: "ㄒ", zh: "ㄓ", ch: "ㄔ", sh: "ㄕ", r: "ㄖ", z: "ㄗ", c: "ㄘ", s: "ㄙ" };
+  const FIN = { a: "ㄚ", o: "ㄛ", e: "ㄜ", ai: "ㄞ", ei: "ㄟ", ao: "ㄠ", ou: "ㄡ", an: "ㄢ", en: "ㄣ", ang: "ㄤ", eng: "ㄥ", ong: "ㄨㄥ", er: "ㄦ",
+    i: "ㄧ", ia: "ㄧㄚ", io: "ㄧㄛ", ie: "ㄧㄝ", iao: "ㄧㄠ", iu: "ㄧㄡ", iou: "ㄧㄡ", ian: "ㄧㄢ", in: "ㄧㄣ", iang: "ㄧㄤ", ing: "ㄧㄥ", iong: "ㄩㄥ",
+    u: "ㄨ", ua: "ㄨㄚ", uo: "ㄨㄛ", uai: "ㄨㄞ", ui: "ㄨㄟ", uei: "ㄨㄟ", uan: "ㄨㄢ", un: "ㄨㄣ", uen: "ㄨㄣ", uang: "ㄨㄤ", ueng: "ㄨㄥ",
+    "ü": "ㄩ", "üe": "ㄩㄝ", "üan": "ㄩㄢ", "ün": "ㄩㄣ" };
+  const TONED = { "ā": "a1", "á": "a2", "ǎ": "a3", "à": "a4", "ē": "e1", "é": "e2", "ě": "e3", "è": "e4", "ī": "i1", "í": "i2", "ǐ": "i3", "ì": "i4",
+    "ō": "o1", "ó": "o2", "ǒ": "o3", "ò": "o4", "ū": "u1", "ú": "u2", "ǔ": "u3", "ù": "u4", "ǖ": "ü1", "ǘ": "ü2", "ǚ": "ü3", "ǜ": "ü4", "v": "ü0", "ń": "n2", "ň": "n3", "ǹ": "n4" };
+  const MARK = ["˙", "", "ˊ", "ˇ", "ˋ"];
+  function syl(s) {
+    if (s === "r") return "ㄦ";
+    if (/^(zh|ch|sh|r|z|c|s)i$/.test(s)) return INI[s.slice(0, -1)];
+    let ini = "", fin = s;
+    const m = s.match(/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcs])/);
+    if (m) { ini = m[1]; fin = s.slice(ini.length); }
+    else if (s[0] === "y") fin = /^yu/.test(s) ? "ü" + s.slice(2) : s === "yong" ? "iong" : /^yi/.test(s) ? s.slice(1) : "i" + s.slice(1);
+    else if (s[0] === "w") fin = s === "wu" ? "u" : "u" + s.slice(1);
+    if (/[jqx]/.test(ini) && fin[0] === "u") fin = "ü" + fin.slice(1);
+    if (fin === "iu" || fin === "ui" || fin === "un") fin = { iu: "iu", ui: "ui", un: "un" }[fin];
+    return (INI[ini] || "") + (FIN[fin] ?? fin);
+  }
+  function word(w) {
+    let base = "", tones = [];
+    for (const ch of w.normalize("NFC").toLowerCase()) { const t = TONED[ch]; if (t) { base += t[0]; tones.push(+t[1]); } else if (/[a-zü]/.test(ch)) { base += ch; tones.push(0); } }
+    if (!base) return w;
+    if (base === "ng" || base === "n") return "ㄣ" + MARK[tones.find(Boolean) || 0].replace("˙", "");
+    const n = base.length, dp = Array(n + 1).fill(Infinity), back = Array(n + 1).fill(-1); dp[0] = 0;
+    for (let i = 1; i <= n; i++) for (let j = Math.max(0, i - 6); j < i; j++) {
+      if (dp[j] === Infinity) continue;
+      const sub = base.slice(j, i), marks = tones.slice(j, i).filter(Boolean).length;
+      const ok = SYL.has(sub) || (sub === "r" && j > 0 && i === n);
+      if (!ok || marks > 1 || (j > 0 && /^[aoe]/.test(sub))) continue;
+      const c = dp[j] + (marks ? 1 : 1.6);
+      if (c < dp[i]) { dp[i] = c; back[i] = j; }
+    }
+    if (dp[n] === Infinity) return w;
+    const out = []; let i = n;
+    while (i > 0) { const j = back[i]; const t = tones.slice(j, i).find(Boolean) || 0; const z = syl(base.slice(j, i)); out.unshift(base.slice(j, i) === "r" ? z : t === 0 ? MARK[0] + z : z + MARK[t]); i = j; }
+    return out.join(" ");
+  }
+  const cache = {};
+  return py => {
+    if (!py) return "";
+    if (cache[py]) return cache[py];
+    const r = py.replace(/[A-Za-zÀ-ɏüÜ]+/g, w => (/^[A-Z]{2,}$/.test(w) ? w : word(w)))
+      .replace(/,\s*/g, "，").replace(/\.\s*/g, "。").replace(/\?\s*/g, "？").replace(/!\s*/g, "！").replace(/[“”"]/g, m => (m === "”" ? "」" : "「"))
+      .replace(/['’]/g, " ").replace(/\s+/g, " ").trim();
+    return (cache[py] = r);
+  };
+})();
+
 /* ========== Build item bank ========== */
 const ITEMS = {};
 const BY_LESSON = {};
+const DLG_BY_LESSON = {};
 LESSONS.forEach(L => {
   const list = BY_LESSON[L.id] = [];
   const addV = (s, i, tw) => {
@@ -34,16 +95,37 @@ LESSONS.forEach(L => {
     const it = { id: "r" + L.id + "-" + i, kind: "reply", zh, py, en, ans: hz.split(" / ")[0], ansPy: hp.split(" / ")[0], ansEn: he, expect: r.expect, lesson: L.id };
     ITEMS[it.id] = it; list.push(it);
   });
+  // dialogue pairs for listening/conversation training (not counted in lesson progress)
+  const dl = DLG_BY_LESSON[L.id] = [];
+  L.dialogue.forEach(([who, zh, py, en], i) => {
+    const nx = L.dialogue[i + 1];
+    if (!nx || nx[0] === who || zh.startsWith("（") || nx[1].startsWith("（")) return;
+    const it = { id: "d" + L.id + "-" + i, kind: "dlg", zh, py, en, who, ans: nx[1], ansPy: nx[2], ansEn: nx[3], ansWho: nx[0], lesson: L.id };
+    ITEMS[it.id] = it; dl.push(it);
+  });
 });
+const isPair = it => it && (it.kind === "reply" || it.kind === "dlg");
 const allWords = () => Object.values(ITEMS).filter(i => i.kind === "word");
 const lessonOf = id => LESSONS.find(L => L.id === id);
 
 /* ========== State ========== */
 const KEY = "huayu-forward-v1";
-const defaultState = () => ({ lesson: 1, goal: 25, pinyin: true, english: true, rate: 0.85, voice: "", srs: {}, wrong: {}, days: {}, streak: 0, lastDay: 0, name: "" });
+const defaultState = () => ({ lesson: 1, goal: 25, pinyin: true, phon: "pinyin", english: true, rate: 0.85, voice: "", srs: {}, wrong: {}, days: {}, streak: 0, lastDay: 0, name: "" });
 let S;
 try { S = Object.assign(defaultState(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = defaultState(); }
+if (!["pinyin", "zhuyin", "both", "none"].includes(S.phon)) S.phon = "pinyin";
+try { if (S.pinyin === false && !JSON.parse(localStorage.getItem(KEY) || "{}").phon) S.phon = "none"; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const PHON = ["pinyin", "zhuyin", "both", "none"];
+const PHON_LABEL = { pinyin: "Pinyin", zhuyin: "注音", both: "拼音+注音", none: "Off" };
+function applyPhon() {
+  document.body.classList.remove(...PHON.map(p => "phon-" + p)); document.body.classList.add("phon-" + S.phon);
+  document.querySelectorAll("[data-phon]").forEach(b => b.textContent = (S.phon === "none" ? "ㄅ/a " : "") + PHON_LABEL[S.phon]);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-phon]"); if (!b) return;
+  S.phon = PHON[(PHON.indexOf(S.phon) + 1) % PHON.length]; save(); applyPhon(); toast("Pronunciation guide: " + PHON_LABEL[S.phon]);
+});
 
 /* ========== Speech output (Taiwan voice first) ========== */
 let VOICES = [];
@@ -139,9 +221,13 @@ function maybeAdvance() {
 }
 
 /* ========== Session builder ========== */
+const LISTEN_GAMES = [
+  { id: "lword", icon: "🎧", name: "Word listening", desc: "Hear a word — pick it or its meaning", kinds: ["word"], types: ["listen", "listenword"] },
+  { id: "lsent", icon: "👂", name: "Sentence listening", desc: "What did they say? What does it mean?", kinds: ["sent"], types: ["listenpick", "listenmean"] },
+  { id: "ldlg", icon: "📞", name: "Conversation", desc: "Hear it, understand it, reply", kinds: ["dlg", "reply"], types: ["dialog"] }
+];
 const GAMES = [
   { id: "cards", icon: "🃏", name: "Flashcards", desc: "Flip & learn words", kinds: ["word"], types: ["flash"] },
-  { id: "listen", icon: "🎧", name: "Listening", desc: "Hear it, pick it", kinds: ["word", "sent"], types: ["listen", "listenmean"] },
   { id: "meaning", icon: "🔤", name: "Word quiz", desc: "Chinese ⇄ English", kinds: ["word"], types: ["meaning", "reverse"] },
   { id: "build", icon: "🧩", name: "Sentence builder", desc: "Put words in order", kinds: ["sent"], types: ["build"] },
   { id: "fill", icon: "✏️", name: "Fill the gap", desc: "Sentence patterns", kinds: ["sent"], types: ["fill"] },
@@ -152,19 +238,20 @@ function questionFor(it) {
   const seen = S.srs[it.id]?.seen || 0;
   if (it.kind === "word") {
     if (!seen) return "flash";
-    return pick(["meaning", "listen", "reverse", "speakword", "meaning", "listen"], 1)[0];
+    return pick(["meaning", "listen", "reverse", "speakword", "listenword", "listen"], 1)[0];
   }
   if (it.kind === "sent") {
     if (!seen) return pick(["build", "listenmean"], 1)[0];
-    return pick(["build", "fill", "speak", "listenmean", "speak"], 1)[0];
+    return pick(["build", "fill", "speak", "listenmean", "listenpick", "speak"], 1)[0];
   }
-  return pick(["reply", "replyspeak"], 1)[0];
+  if (it.kind === "dlg") return "dialog";
+  return pick(["reply", "replyspeak", "dialog"], 1)[0];
 }
 function buildSession(opts = {}) {
   const N = opts.n || S.goal; const d = today(); const out = []; const used = new Set();
   const add = (it, type) => { if (!it || used.has(it.id) || out.length >= N) return; used.add(it.id); out.push({ it, type: type || questionFor(it) }); };
   if (opts.game) {
-    const g = GAMES.find(g => g.id === opts.game);
+    const g = GAMES.concat(LISTEN_GAMES).find(g => g.id === opts.game);
     const pool = Object.values(ITEMS).filter(i => i.lesson <= S.lesson && g.kinds.includes(i.kind));
     const seenFirst = pool.filter(i => S.srs[i.id]), fresh = pool.filter(i => !S.srs[i.id]);
     shuffle(seenFirst).concat(shuffle(fresh)).slice(0, opts.n || 12).forEach(i => add(i, pick(g.types, 1)[0]));
@@ -173,6 +260,13 @@ function buildSession(opts = {}) {
   if (opts.mistakes) {
     shuffle(Object.keys(S.wrong)).forEach(id => add(ITEMS[id]));
     return out;
+  }
+  if (opts.listen) {
+    const own = Object.values(ITEMS).filter(i => i.lesson === opts.lesson);
+    const typeOf = i => i.kind === "word" ? pick(["listen", "listenword"], 1)[0] : i.kind === "sent" ? pick(["listenpick", "listenmean"], 1)[0] : "dialog";
+    const take = (k, n) => shuffle(own.filter(i => k.includes(i.kind))).slice(0, n).forEach(i => add(i, typeOf(i)));
+    take(["word"], 6); take(["sent"], 6); take(["dlg", "reply"], 8);
+    return shuffle(out);
   }
   if (opts.lesson) {
     const list = BY_LESSON[opts.lesson];
@@ -203,7 +297,9 @@ function buildSession(opts = {}) {
 
 /* ========== Rendering helpers ========== */
 const view = $("#view");
-function pyHTML(py) { return S.pinyin && py ? `<div class="py">${esc(py)}</div>` : ""; }
+function phonSpans(py) { return py ? `<span class="ph-py">${esc(py)}</span><span class="ph-zy">${esc(ZY(py))}</span>` : ""; }
+function phSmall(py) { return py ? `<small class="ph">${phonSpans(py)}</small>` : ""; }
+function pyHTML(py) { return py ? `<div class="py ph">${phonSpans(py)}</div>` : ""; }
 function enHTML(en) { return S.english && en ? `<div class="en">${esc(en)}</div>` : ""; }
 function spk(text, cls = "") { return `<button class="spk ${cls}" data-say="${esc(text)}" aria-label="Play audio">🔊</button>`; }
 function slowSpk(text) { return `<button class="spk slow" data-say="${esc(text)}" data-rate="0.6" aria-label="Play slowly">🐢</button>`; }
@@ -237,6 +333,8 @@ function renderHome() {
     <div class="lt">${esc(L.zh)}</div>${pyHTML(L.py)}<div class="en">${esc(L.en)}</div>
     <div class="bar"><i style="width:${lessonProgress(L.id)}%"></i></div><div class="muted small">${lessonProgress(L.id)}% learned · next lesson unlocks at 70%</div>
   </section>
+  <h3>🎧 Listening Lab 聽力練習</h3>
+  <div class="grid2 lab">${LISTEN_GAMES.map(g => `<button class="tile" data-game="${g.id}">${g.icon}<b>${g.name}</b><span>${g.desc}</span></button>`).join("")}</div>
   <h3>🎮 Games — pick one</h3>
   <div class="grid2">${GAMES.map(g => `<button class="tile" data-game="${g.id}">${g.icon}<b>${g.name}</b><span>${g.desc}</span></button>`).join("")}
     <button class="tile" data-go="talk">🗣️<b>Talk</b><span>Role-play a real chat</span></button>
@@ -265,7 +363,8 @@ function renderLesson(id) {
   <button class="back" id="back">‹ Lessons</button>
   <div class="tag">${L.label}</div><h2 class="zh-h">${esc(L.zh)}</h2>${pyHTML(L.py)}<p class="en">${esc(L.en)} — <i>${esc(L.goal)}</i></p>
   ${id > S.lesson ? `<div class="note">🔒 This lesson unlocks when the previous one reaches 70%. You can still look and practise.</div>` : ""}
-  <div class="row gap"><button class="btn" id="pl">Practise this lesson</button><button class="btn ghost" id="rp">🗣️ Role-play</button></div>
+  <div class="row gap wrap"><button class="btn" id="pl">Practise this lesson</button><button class="btn ghost" id="rp">🗣️ Role-play</button></div>
+  <div class="row gap wrap"><button class="btn ghost" id="lp">🎧 Listening practice</button><button class="btn ghost" id="ra">🎙️ Read-along</button></div>
   <h3>Dialogue <button class="mini" id="playAll">▶ Play all</button></h3>
   <div class="dlg">${L.dialogue.map(([who, zh, py, en]) => `<div class="line"><div class="who">${esc(who)}</div><div class="lmain"><div class="zh">${esc(zh)} ${spk(zh)}</div>${pyHTML(py)}${enHTML(en)}</div></div>`).join("")}</div>
   <h3>Words</h3>
@@ -277,10 +376,12 @@ function renderLesson(id) {
   $("#back").onclick = renderLessons;
   $("#pl").onclick = () => startSession(buildSession({ lesson: id, n: Math.min(30, BY_LESSON[id].length) }));
   $("#rp").onclick = () => renderTalk(id);
+  $("#lp").onclick = () => startSession(buildSession({ lesson: id, listen: true }));
+  $("#ra").onclick = () => renderReadAlong(id);
   $("#playAll").onclick = async () => { for (const [, zh] of L.dialogue) await speak(zh); };
 }
 function wordRow(w) {
-  return `<div class="wrow"><div class="lmain"><span class="zh">${esc(w.zh)}</span> <span class="pyi">${S.pinyin ? esc(w.py) : ""}</span><div class="en">${esc(w.en)}</div>${w.note ? `<div class="muted small">${esc(w.note)}</div>` : ""}</div>${spk(w.zh)}</div>`;
+  return `<div class="wrow"><div class="lmain"><span class="zh">${esc(w.zh)}</span> <span class="pyi ph">${phonSpans(w.py)}</span><div class="en">${esc(w.en)}</div>${w.note ? `<div class="muted small">${esc(w.note)}</div>` : ""}</div>${spk(w.zh)}</div>`;
 }
 
 /* ========== PRACTICE SESSION ========== */
@@ -312,11 +413,12 @@ function nextQ() {
   const s = SESSION;
   if (s.i >= s.qs.length) return endSession();
   const { it, type } = s.qs[s.i];
-  const head = `<div class="qhead"><button class="x" id="quit" aria-label="Quit">✕</button><div class="bar qbar"><i style="width:${(s.i / s.qs.length) * 100}%"></i></div><span class="muted small">${s.i + 1}/${s.qs.length}</span></div>`;
+  const head = `<div class="qhead"><button class="x" id="quit" aria-label="Quit">✕</button><div class="bar qbar"><i style="width:${(s.i / s.qs.length) * 100}%"></i></div><span class="muted small">${s.i + 1}/${s.qs.length}</span><button class="mini phon-btn" data-phon></button></div>`;
   view.innerHTML = head + `<div id="q" class="q"></div><div id="fb"></div>`;
   $("#quit").onclick = () => { document.body.classList.remove("in-session"); SESSION = null; renderHome(); toast("Saved — see you soon!"); };
+  applyPhon();
   const Q = $("#q");
-  (it.kind === "sent" && type === "listen" ? qListenMean : { flash: qFlash, meaning: qMeaning, listen: qListen, reverse: qReverse, speakword: qSpeak, speak: qSpeak, build: qBuild, fill: qFill, listenmean: qListenMean, reply: qReply, replyspeak: qReplySpeak }[type] || qMeaning)(Q, it);
+  (it.kind === "sent" && type === "listen" ? qListenMean : { flash: qFlash, meaning: qMeaning, listen: qListen, reverse: qReverse, speakword: qSpeak, speak: qSpeak, listenword: qListenWord, listenpick: qListenPick, dialog: qDialog, build: qBuild, fill: qFill, listenmean: qListenMean, reply: qReply, replyspeak: qReplySpeak }[type] || qMeaning)(Q, it);
   window.scrollTo(0, 0);
 }
 function answered(it, correct, extra = "") {
@@ -326,12 +428,13 @@ function answered(it, correct, extra = "") {
   if (correct) s.right++; else s.wrongIds.push(it.id);
   const expl = explainHTML(it);
   $("#fb").innerHTML = `<div class="fb ${correct ? "ok" : "no"}"><div class="fbh">${correct ? "✅ 對了！duì le! Correct" : "❌ Not quite — added to Mistakes"}</div>${extra}
-    <div class="ans"><span class="zh">${esc(it.kind === "reply" ? it.ans : it.zh)}</span> ${spk(it.kind === "reply" ? it.ans : it.zh)}${pyHTML(it.kind === "reply" ? it.ansPy : it.py)}<div class="en">${esc(it.kind === "reply" ? it.ansEn : it.en)}</div></div>
+    ${isPair(it) ? `<div class="ans"><div class="muted small">They said</div><span class="zh">${esc(it.zh)}</span> ${spk(it.zh)}${pyHTML(it.py)}<div class="en">${esc(it.en)}</div></div><div class="muted small">A good reply</div>` : ""}
+    <div class="ans"><span class="zh">${esc(isPair(it) ? it.ans : it.zh)}</span> ${spk(isPair(it) ? it.ans : it.zh)}${pyHTML(isPair(it) ? it.ansPy : it.py)}<div class="en">${esc(isPair(it) ? it.ansEn : it.en)}</div></div>
     ${expl ? `<details class="why"><summary>💡 Explain</summary>${expl}</details>` : ""}
     <button class="btn big" id="next">Continue →</button></div>`;
   $("#next").onclick = () => { s.locked = false; s.i++; nextQ(); };
   $("#fb").scrollIntoView({ behavior: "smooth", block: "nearest" });
-  if (!correct) speak(it.kind === "reply" ? it.ans : it.zh);
+  if (!correct) speak(isPair(it) ? it.ans : it.zh);
 }
 function explainHTML(it) {
   const L = lessonOf(it.lesson); let h = "";
@@ -379,17 +482,60 @@ function qMeaning(Q, it) {
 }
 function qListen(Q, it) {
   const opts = shuffle([it, ...distractWords(it, 3, "zh")]);
-  mcq(Q, it, `<div class="qtype">🎧 Listen and choose</div><div class="prompt">${spk(it.zh, "huge-btn")} ${slowSpk(it.zh)}</div>`, opts, opts.indexOf(it), o => `<span class="zh">${esc(o.zh)}</span>${S.pinyin ? `<small>${esc(o.py)}</small>` : ""}`);
+  mcq(Q, it, `<div class="qtype">🎧 Listen and choose</div><div class="prompt">${spk(it.zh, "huge-btn")} ${slowSpk(it.zh)}</div>`, opts, opts.indexOf(it), o => `<span class="zh">${esc(o.zh)}</span>${phSmall(o.py)}`);
   setTimeout(() => speak(it.zh), 300);
 }
 function qReverse(Q, it) {
   const opts = shuffle([it, ...distractWords(it, 3, "zh")]);
-  mcq(Q, it, `<div class="qtype">How do you say this in Chinese?</div><div class="prompt"><div class="en big-en">${esc(it.en)}</div></div>`, opts, opts.indexOf(it), o => `<span class="zh">${esc(o.zh)}</span>${S.pinyin ? `<small>${esc(o.py)}</small>` : ""}`);
+  mcq(Q, it, `<div class="qtype">How do you say this in Chinese?</div><div class="prompt"><div class="en big-en">${esc(it.en)}</div></div>`, opts, opts.indexOf(it), o => `<span class="zh">${esc(o.zh)}</span>${phSmall(o.py)}`);
 }
 function qListenMean(Q, it) {
   const pool = Object.values(ITEMS).filter(i => i.kind === "sent" && i.id !== it.id && i.lesson <= Math.max(S.lesson, it.lesson));
   const opts = shuffle([it, ...pick(pool.filter(i => i.lesson === it.lesson).length >= 3 ? pool.filter(i => i.lesson === it.lesson) : pool, 3)]);
   mcq(Q, it, `<div class="qtype">🎧 Listen — what does it mean?</div><div class="prompt">${spk(it.zh, "huge-btn")} ${slowSpk(it.zh)}</div>`, opts, opts.indexOf(it), o => esc(o.en));
+  setTimeout(() => speak(it.zh), 300);
+}
+function qListenWord(Q, it) {
+  const opts = shuffle([it, ...distractWords(it, 3, "en")]);
+  mcq(Q, it, `<div class="qtype">🎧 Listen — what does this word mean?</div><div class="prompt">${spk(it.zh, "huge-btn")} ${slowSpk(it.zh)}</div>`, opts, opts.indexOf(it), o => esc(o.en));
+  setTimeout(() => speak(it.zh), 300);
+}
+function qListenPick(Q, it) {
+  const pool = Object.values(ITEMS).filter(i => i.kind === "sent" && i.id !== it.id && i.zh !== it.zh && i.lesson <= Math.max(S.lesson, it.lesson));
+  const same = pool.filter(i => i.lesson === it.lesson);
+  const opts = shuffle([it, ...pick(same.length >= 3 ? same : pool, 3)]);
+  mcq(Q, it, `<div class="qtype">👂 Listen — which sentence did you hear?</div><div class="prompt">${spk(it.zh, "huge-btn")} ${slowSpk(it.zh)}</div>`, opts, opts.indexOf(it), o => `<span class="zh">${esc(o.zh)}</span>${phSmall(o.py)}`);
+  setTimeout(() => speak(it.zh), 300);
+}
+function qDialog(Q, it) {
+  const pool = Object.values(ITEMS).filter(i => isPair(i) && i.id !== it.id && i.lesson <= Math.max(S.lesson, it.lesson));
+  const uniq = (arr, key) => { const seen = new Set([it[key]]); return arr.filter(i => !seen.has(i[key]) && seen.add(i[key])); };
+  const sameEn = uniq(shuffle(pool.filter(i => i.lesson === it.lesson)), "en");
+  const mOpts = shuffle([it, ...(sameEn.length >= 3 ? sameEn : sameEn.concat(uniq(shuffle(pool), "en").filter(i => !sameEn.includes(i)))).slice(0, 3)]);
+  const otherAns = uniq(shuffle(pool.filter(i => i.lesson !== it.lesson)), "ans").slice(0, 2);
+  const rOpts = shuffle([{ zh: it.ans, py: it.ansPy, en: it.ansEn, ok: true }, ...otherAns.map(p => ({ zh: p.ans, py: p.ansPy, en: p.ansEn, ok: false }))]);
+  Q.innerHTML = `<div class="qtype">📞 Conversation — listen, understand, reply</div>
+  <div class="prompt">${spk(it.zh, "huge-btn")} ${slowSpk(it.zh)}<div class="muted small">${it.who ? esc(it.who) + " says something to " + esc(it.ansWho) + " — you answer as " + esc(it.ansWho) : "Someone says this to you"}</div></div>
+  <div class="step"><b>Step 1 of 2 · What does it mean?</b></div>
+  <div class="opts" id="o1">${mOpts.map((o, k) => `<button class="opt" data-k="${k}">${esc(o.en)}</button>`).join("")}</div><div id="o2"></div>`;
+  let ok1 = false;
+  Q.querySelectorAll("#o1 .opt").forEach(b => b.onclick = () => {
+    if (SESSION.locked || $("#o2").innerHTML) return;
+    const k = +b.dataset.k, right = mOpts.indexOf(it); ok1 = k === right;
+    Q.querySelectorAll("#o1 .opt").forEach((x, j) => { x.disabled = true; if (j === right) x.classList.add("right"); });
+    if (!ok1) b.classList.add("bad");
+    $("#o2").innerHTML = `<div class="heard"><span class="zh big-zh">${esc(it.zh)}</span>${pyHTML(it.py)}</div>
+    <div class="step"><b>Step 2 of 2 · How would you reply?</b></div>
+    <div class="opts">${rOpts.map((o, k) => `<button class="opt" data-r="${k}"><span class="zh">${esc(o.zh)}</span>${phSmall(o.py)}</button>`).join("")}</div>`;
+    $("#o2").querySelectorAll(".opt").forEach(c => c.onclick = () => {
+      if (SESSION.locked) return;
+      const r = +c.dataset.r, okR = rOpts.findIndex(o => o.ok);
+      $("#o2").querySelectorAll(".opt").forEach((x, j) => { x.disabled = true; if (j === okR) x.classList.add("right"); });
+      if (r !== okR) c.classList.add("bad");
+      answered(it, ok1 && r === okR, `<div class="muted small">Meaning ${ok1 ? "✅" : "❌"} · Reply ${r === okR ? "✅" : "❌"}</div>`);
+    });
+    $("#o2").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
   setTimeout(() => speak(it.zh), 300);
 }
 function qBuild(Q, it) {
@@ -401,7 +547,7 @@ function qBuild(Q, it) {
   const pool = shuffle(tiles);
   function draw() {
     $("#slots").innerHTML = picked.length ? picked.map((x, i) => `<button class="tile-w in" data-i="${i}">${esc(x.t)}</button>`).join("") : `<span class="muted">Tap the words in order</span>`;
-    $("#tiles").innerHTML = pool.map((x, i) => `<button class="tile-w ${picked.includes(x) ? "used" : ""}" data-p="${i}">${esc(x.t)}${S.pinyin ? `<small>${esc(pyOf(x.t))}</small>` : ""}</button>`).join("");
+    $("#tiles").innerHTML = pool.map((x, i) => `<button class="tile-w ${picked.includes(x) ? "used" : ""}" data-p="${i}">${esc(x.t)}${phSmall(pyOf(x.t))}</button>`).join("");
     $("#chk").disabled = picked.length !== pool.length;
     Q.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { const x = pool[+b.dataset.p]; if (!picked.includes(x)) { picked.push(x); speak(x.t, 1); draw(); } });
     Q.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { picked.splice(+b.dataset.i, 1); draw(); });
@@ -422,7 +568,7 @@ function qFill(Q, it) {
   const others = pick(allWords().filter(w => w.zh !== c.t && w.lesson <= Math.max(S.lesson, it.lesson) && !it.tokens.includes(w.zh) && (w.lesson === it.lesson)), 3);
   const opts = shuffle([c.w, ...others]);
   const shown = it.tokens.map((t, k) => k === c.k ? `<span class="blank">＿＿</span>` : esc(t)).join("");
-  mcq(Q, it, `<div class="qtype">✏️ Fill in the blank</div><div class="prompt"><div class="zh big-zh">${shown}</div>${enHTML(it.en)}</div>`, opts, opts.indexOf(c.w), o => `<span class="zh">${esc(o.zh)}</span>${S.pinyin ? `<small>${esc(o.py)}</small>` : ""}`);
+  mcq(Q, it, `<div class="qtype">✏️ Fill in the blank</div><div class="prompt"><div class="zh big-zh">${shown}</div>${enHTML(it.en)}</div>`, opts, opts.indexOf(c.w), o => `<span class="zh">${esc(o.zh)}</span>${phSmall(o.py)}`);
 }
 function micUI(id = "mic") {
   return SR ? `<button class="mic" id="${id}" aria-label="Speak">🎤</button><div class="muted small center" id="micMsg">Tap the mic and speak</div>`
@@ -460,7 +606,7 @@ function replyOptions(it) {
 }
 function qReply(Q, it) {
   const opts = replyOptions(it);
-  mcq(Q, it, `<div class="qtype">💬 Someone says this to you. Best reply?</div><div class="prompt bubble"><div class="zh big-zh">${esc(it.zh)}</div>${spk(it.zh)}${pyHTML(it.py)}${enHTML(it.en)}</div>`, opts, opts.findIndex(o => o.ok), o => `<span class="zh">${esc(o.zh)}</span>${S.pinyin ? `<small>${esc(o.py)}</small>` : ""}`);
+  mcq(Q, it, `<div class="qtype">💬 Someone says this to you. Best reply?</div><div class="prompt bubble"><div class="zh big-zh">${esc(it.zh)}</div>${spk(it.zh)}${pyHTML(it.py)}${enHTML(it.en)}</div>`, opts, opts.findIndex(o => o.ok), o => `<span class="zh">${esc(o.zh)}</span>${phSmall(o.py)}`);
   setTimeout(() => speak(it.zh), 300);
 }
 function qReplySpeak(Q, it) {
@@ -565,7 +711,7 @@ function renderMistakes() {
   const ids = Object.keys(S.wrong).sort((a, b) => (S.wrong[b].at || 0) - (S.wrong[a].at || 0));
   view.innerHTML = `<h2>Mistakes book 📕</h2><p class="muted">Items leave this book after you get them right twice in a row.</p>
   ${ids.length ? `<button class="btn big" id="pm">Practise my ${ids.length} mistake${ids.length > 1 ? "s" : ""}</button>` : `<div class="card center">No mistakes right now. 太棒了！🎉</div>`}
-  <div class="wlist">${ids.map(id => { const it = ITEMS[id]; if (!it) return ""; const z = it.kind === "reply" ? it.zh + " → " + it.ans : it.zh; return `<div class="wrow"><div class="lmain"><span class="zh">${esc(z)}</span>${pyHTML(it.kind === "reply" ? it.ansPy : it.py)}<div class="en">${esc(it.kind === "reply" ? it.ansEn : it.en)}</div><div class="muted small">Missed ${S.wrong[id].n}× · right in a row: ${S.wrong[id].streak}/2 · ${lessonOf(it.lesson).label}</div></div>${spk(it.kind === "reply" ? it.ans : it.zh)}</div>`; }).join("")}</div>`;
+  <div class="wlist">${ids.map(id => { const it = ITEMS[id]; if (!it) return ""; const z = isPair(it) ? it.zh + " → " + it.ans : it.zh; return `<div class="wrow"><div class="lmain"><span class="zh">${esc(z)}</span>${pyHTML(isPair(it) ? it.ansPy : it.py)}<div class="en">${esc(isPair(it) ? it.ansEn : it.en)}</div><div class="muted small">Missed ${S.wrong[id].n}× · right in a row: ${S.wrong[id].streak}/2 · ${lessonOf(it.lesson).label}</div></div>${spk(isPair(it) ? it.ans : it.zh)}</div>`; }).join("")}</div>`;
   const pm = $("#pm"); if (pm) pm.onclick = () => startSession(buildSession({ mistakes: true }));
 }
 
@@ -580,7 +726,7 @@ function renderAsk() {
   $("#sq").oninput = e => {
     const q = e.target.value.trim(); if (!q) { $("#sr").innerHTML = ""; return; }
     const qs = strip(q);
-    const hits = Object.values(ITEMS).filter(i => i.kind !== "reply" && (i.zh.includes(q) || strip(i.py || "").includes(qs) || (i.en || "").toLowerCase().includes(q.toLowerCase()))).slice(0, 25);
+    const hits = Object.values(ITEMS).filter(i => (i.kind === "word" || i.kind === "sent") && (i.zh.includes(q) || strip(i.py || "").includes(qs) || (i.en || "").toLowerCase().includes(q.toLowerCase()))).slice(0, 25);
     $("#sr").innerHTML = hits.length ? `<div class="wlist">${hits.map(h => `<div class="wrow"><div class="lmain"><span class="zh">${esc(h.zh)}</span>${pyHTML(h.py)}<div class="en">${esc(h.en)}</div>${h.note ? `<div class="muted small">${esc(h.note)}</div>` : ""}<div class="muted small">${lessonOf(h.lesson).label}${h.tw ? " · 🇹🇼" : ""}</div></div>${spk(h.zh)}</div>`).join("")}</div>`
       : `<div class="card muted">Not in your lessons yet. Try another word, or ask your Chinese-speaking friend 😊</div>`;
   };
@@ -592,7 +738,7 @@ function renderSettings() {
   view.innerHTML = `<button class="back" id="back">‹ Back</button><h2>Settings ⚙️</h2>
   <div class="card set"><label>Your name <input id="nm" value="${esc(S.name)}" placeholder="optional"></label>
   <label>Questions per day <select id="gl">${[20, 25, 30].map(n => `<option ${S.goal === n ? "selected" : ""}>${n}</option>`).join("")}</select></label>
-  <label class="chk"><input type="checkbox" id="py" ${S.pinyin ? "checked" : ""}> Show pinyin</label>
+  <label>Pronunciation guide <select id="ph">${PHON.map(p => `<option value="${p}" ${S.phon === p ? "selected" : ""}>${{ pinyin: "Pinyin", zhuyin: "Zhuyin 注音符號", both: "Pinyin + Zhuyin", none: "None" }[p]}</option>`).join("")}</select></label>
   <label class="chk"><input type="checkbox" id="en" ${S.english ? "checked" : ""}> Show English translations</label>
   <label>Speech speed <input type="range" id="rt" min="0.5" max="1.2" step="0.05" value="${S.rate}"></label>
   <label>Voice <select id="vc">${VOICES.length ? VOICES.map(v => `<option value="${esc(v.name)}" ${S.voice === v.name ? "selected" : ""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("") : `<option>Default</option>`}</select></label>
@@ -608,7 +754,7 @@ function renderSettings() {
   $("#back").onclick = renderHome;
   $("#nm").onchange = e => { S.name = e.target.value.trim(); save(); };
   $("#gl").onchange = e => { S.goal = +e.target.value; save(); };
-  $("#py").onchange = e => { S.pinyin = e.target.checked; save(); };
+  $("#ph").onchange = e => { S.phon = e.target.value; save(); applyPhon(); };
   $("#en").onchange = e => { S.english = e.target.checked; save(); };
   $("#rt").onchange = e => { S.rate = +e.target.value; save(); };
   $("#vc").onchange = e => { S.voice = e.target.value; save(); };
@@ -625,6 +771,78 @@ function renderSettings() {
   $("#rs").onclick = e => { const b = e.target; if (b.dataset.sure) { S = defaultState(); save(); renderHome(); toast("Progress reset"); } else { b.dataset.sure = 1; b.textContent = "Tap again to confirm reset"; } };
 }
 
+/* ========== READ-ALONG 課文朗讀 ========== */
+function renderReadAlong(id, role = "") {
+  setTab("lessons");
+  const L = lessonOf(id);
+  const who = [...new Set(L.dialogue.map(d => d[0]))];
+  const mine = i => !role || L.dialogue[i][0] === role;
+  const scores = {};
+  let cur = -1, running = false;
+  view.innerHTML = `<button class="back" id="back">‹ ${esc(L.zh)}</button>
+  <h2>🎙️ Read-along 課文朗讀</h2>
+  <p class="muted">Listen to each line, then tap 🎤 and read it aloud. Characters turn <span class="g">green</span> when heard correctly and <span class="r">red</span> when missed.${role ? "" : " Pick a character to act out a part — 小美's voice reads the other lines for you."}</p>
+  ${SR ? "" : `<div class="note">Speech checking isn't supported in this browser (try Chrome or Safari). You can still listen and read along, then tap ✓.</div>`}
+  <div class="chips">${["", ...who].map(w => `<button class="chip ${w === role ? "on" : ""}" data-role="${esc(w)}">${w ? "I'm " + esc(w) : "All lines"}</button>`).join("")}</div>
+  <div class="row gap"><button class="btn" id="start">▶ ${role ? "Start the scene" : "Start from the top"}</button></div>
+  <div class="dlg ra">${L.dialogue.map(([w, zh, py, en], i) => `<div class="line ra-line ${mine(i) ? "mine" : "theirs"}" id="ra${i}"><div class="who">${esc(w)}</div><div class="lmain">
+    <div class="zh ra-zh" id="raz${i}">${esc(zh)}</div>${pyHTML(py)}${enHTML(en)}
+    <div class="row gap ra-btns">${spk(zh)} ${slowSpk(zh)}${mine(i) ? (SR ? `<button class="mic small-mic" data-mic="${i}" aria-label="Read aloud">🎤</button>` : `<button class="mini" data-self="${i}">✓ I read it</button>`) : ""}<span class="badge" id="rab${i}"></span></div>
+    <div class="muted small" id="rah${i}"></div></div></div>`).join("")}</div>
+  <div id="raSum"></div>`;
+  const root = view.firstElementChild;
+  $("#back").onclick = () => { running = false; renderLesson(id); };
+  view.querySelectorAll("[data-role]").forEach(b => b.onclick = () => { speechSynthesis && speechSynthesis.cancel(); renderReadAlong(id, b.dataset.role); });
+  const mark = i => { view.querySelectorAll(".ra-line").forEach(x => x.classList.remove("cur")); const el = $("#ra" + i); if (el) { el.classList.add("cur"); el.scrollIntoView({ behavior: "smooth", block: "center" }); } };
+  function summary() {
+    const ks = Object.keys(scores).map(Number), need = L.dialogue.map((_, i) => i).filter(mine);
+    if (!ks.length) return;
+    const avg = Math.round(ks.reduce((s, k) => s + scores[k], 0) / ks.length);
+    const weak = ks.filter(k => scores[k] < 80).sort((a, b) => a - b);
+    $("#raSum").innerHTML = `<div class="card center"><b>${ks.length}/${need.length} lines read · average ${avg}%</b><br>${ks.length >= need.length ? (avg >= 85 ? "太棒了！tài bàng le! — Lovely reading!" : "加油！Try the red characters again.") : ""}
+      ${weak.length ? `<div class="muted small">Worth another go: ${weak.map(k => "line " + (k + 1)).join(", ")}</div>` : ""}</div>`;
+  }
+  async function playFrom(i) {
+    running = true;
+    for (; i < L.dialogue.length && running; i++) {
+      if (!document.contains(root)) { running = false; return; }
+      cur = i; mark(i);
+      if (mine(i) && role) { $("#rah" + i).textContent = SR ? "Your line — tap 🎤 and read it" : "Your line — read it aloud, then tap ✓"; return; }
+      await speak(L.dialogue[i][1]);
+      if (!role) { $("#rah" + i).textContent = SR ? "Now you — tap 🎤 and read it" : "Now you — read it aloud, then tap ✓"; return; }
+    }
+    running = false; cur = -1; summary();
+  }
+  function done(i, score, heard) {
+    scores[i] = score; const d = today(); S.days[d] = (S.days[d] || 0) + 1; save();
+    $("#rab" + i).textContent = score + "%"; $("#rab" + i).className = "badge " + (score >= 80 ? "good" : "low");
+    summary();
+    if (running && cur === i) setTimeout(() => { if (document.contains(root)) playFrom(i + 1); }, score >= 80 ? 900 : 2200);
+  }
+  $("#start").onclick = () => { Object.keys(scores).forEach(k => delete scores[k]); playFrom(0); };
+  view.querySelectorAll("[data-self]").forEach(b => b.onclick = () => { const i = +b.dataset.self; $("#rah" + i).textContent = ""; done(i, 100); });
+  view.querySelectorAll("[data-mic]").forEach(mic => mic.onclick = async () => {
+    const i = +mic.dataset.mic; const zh = L.dialogue[i][1];
+    if (mic.classList.contains("rec")) { try { listen.current.stop(); } catch (e) {} return; }
+    if (!running) { cur = i; mark(i); }
+    mic.classList.add("rec"); $("#rah" + i).textContent = "Listening… read the line now";
+    try {
+      const alts = await listen(); mic.classList.remove("rec");
+      if (!alts.length) { $("#rah" + i).textContent = "Didn't catch that — tap 🎤 and try again"; return; }
+      const m = bestMatch(zh, alts);
+      // colour each character of the original line (punctuation stays neutral)
+      let k = 0;
+      $("#raz" + i).innerHTML = /\d/.test(zh) ? m.chars.map((c, j) => `<span class="${m.ok[j] ? "g" : "r"}">${esc(c)}</span>`).join("") : zh.split("").map(c => norm(c) ? `<span class="${m.ok[k++] ? "g" : "r"}">${esc(c)}</span>` : esc(c)).join("");
+      const sc = Math.round(m.score * 100);
+      $("#rah" + i).textContent = `I heard: “${m.heard}”` + (sc < 80 ? " — listen 🔊 and try again" : "");
+      done(i, sc, m.heard);
+    } catch (err) {
+      mic.classList.remove("rec");
+      $("#rah" + i).textContent = err.message === "not-allowed" ? "Microphone blocked — allow it in your browser settings" : "Mic problem (" + err.message + "). Try again.";
+    }
+  });
+}
+
 /* ========== Router ========== */
 function route(name) {
   SESSION = null; document.body.classList.remove("in-session");
@@ -632,4 +850,5 @@ function route(name) {
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => route(b.dataset.tab));
 $("#gear").onclick = () => route("settings");
+applyPhon();
 renderHome();
