@@ -61,7 +61,7 @@ const ZY = (() => {
   return py => {
     if (!py) return "";
     if (cache[py]) return cache[py];
-    const r = py.replace(/[A-Za-zÀ-ɏüÜ]+/g, w => (/^[A-Z]{2,}$/.test(w) ? w : word(w)))
+    const r = py.replace(/[A-Za-zÀ-ɏüÜ]+/g, w => (/^[A-Z]{2,}$|[a-z][A-Z]|^(app|code)$/.test(w) ? w : word(w)))
       .replace(/,\s*/g, "，").replace(/\.\s*/g, "。").replace(/\?\s*/g, "？").replace(/!\s*/g, "！").replace(/[“”"]/g, m => (m === "”" ? "」" : "「"))
       .replace(/['’]/g, " ").replace(/\s+/g, " ").trim();
     return (cache[py] = r);
@@ -69,10 +69,22 @@ const ZY = (() => {
 })();
 
 /* ========== Build item bank ========== */
+if (typeof EXTRAS === "undefined") window.EXTRAS = [];
+const TRACKS = {
+  tw: { icon: "🇹🇼", name: "Taiwan Life", zh: "臺灣生活會話", desc: "Real situations: shops, bubble tea, the MRT, clinics, taxis…" },
+  news: { icon: "📰", name: "Easy News", zh: "簡易新聞", desc: "Short news reports — listen first, check you understood, then read aloud." }
+};
+EXTRAS.sort((a, b) => (a.track === b.track ? (a.weekly ? 1 : 0) - (b.weekly ? 1 : 0) || a.id - b.id : a.track === "tw" ? -1 : 1));
+EXTRAS.filter(L => L.track === "news").forEach((L, i) => { L.num = i + 1; });
+EXTRAS.forEach(L => { L.label = L.track === "tw" ? `Taiwan Life · ${L.num}` : L.weekly ? `This week's news · ${L.date}` : `Easy News · ${L.num}`; });
+LESSONS.forEach(L => { L.tag = `B${L.book}·L${L.num}`; });
+EXTRAS.forEach(L => { L.tag = L.track === "tw" ? `TW·${L.num}` : `News·${L.num}`; });
+const ALL = LESSONS.concat(EXTRAS);
+const isExtra = lid => lid > 1000;
 const ITEMS = {};
 const BY_LESSON = {};
 const DLG_BY_LESSON = {};
-LESSONS.forEach(L => {
+ALL.forEach(L => {
   const list = BY_LESSON[L.id] = [];
   const addV = (s, i, tw) => {
     const [zh, py, en, note] = s.split("|");
@@ -106,7 +118,9 @@ LESSONS.forEach(L => {
 });
 const isPair = it => it && (it.kind === "reply" || it.kind === "dlg");
 const allWords = () => Object.values(ITEMS).filter(i => i.kind === "word");
-const lessonOf = id => LESSONS.find(L => L.id === id);
+const lessonOf = id => ALL.find(L => L.id === id);
+// what a learner can be quizzed on: unlocked textbook lessons, plus extra (Taiwan Life / news) items they've already met
+const avail = i => i.lesson <= S.lesson || (isExtra(i.lesson) && !!S.srs[i.id]);
 
 /* ========== State ========== */
 const KEY = "huayu-forward-v1";
@@ -252,7 +266,7 @@ function buildSession(opts = {}) {
   const add = (it, type) => { if (!it || used.has(it.id) || out.length >= N) return; used.add(it.id); out.push({ it, type: type || questionFor(it) }); };
   if (opts.game) {
     const g = GAMES.concat(LISTEN_GAMES).find(g => g.id === opts.game);
-    const pool = Object.values(ITEMS).filter(i => i.lesson <= S.lesson && g.kinds.includes(i.kind));
+    const pool = Object.values(ITEMS).filter(i => avail(i) && g.kinds.includes(i.kind));
     const seenFirst = pool.filter(i => S.srs[i.id]), fresh = pool.filter(i => !S.srs[i.id]);
     shuffle(seenFirst).concat(shuffle(fresh)).slice(0, opts.n || 12).forEach(i => add(i, pick(g.types, 1)[0]));
     return shuffle(out);
@@ -277,7 +291,7 @@ function buildSession(opts = {}) {
   // 1) mistakes (up to ~30%)
   shuffle(Object.keys(S.wrong)).slice(0, Math.round(N * 0.3)).forEach(id => add(ITEMS[id]));
   // 2) due reviews from unlocked lessons
-  const unlocked = Object.values(ITEMS).filter(i => i.lesson <= S.lesson);
+  const unlocked = Object.values(ITEMS).filter(avail);
   shuffle(unlocked.filter(i => S.srs[i.id] && S.srs[i.id].due <= d)).slice(0, Math.round(N * 0.35)).forEach(i => add(i));
   // 3) new items from current lesson (words first, then sentences, then replies)
   const cur = BY_LESSON[S.lesson];
@@ -335,6 +349,9 @@ function renderHome() {
   </section>
   <h3>🎧 Listening Lab 聽力練習</h3>
   <div class="grid2 lab">${LISTEN_GAMES.map(g => `<button class="tile" data-game="${g.id}">${g.icon}<b>${g.name}</b><span>${g.desc}</span></button>`).join("")}</div>
+  <h3>🇹🇼 Real-life Taiwan</h3>
+  ${(() => { const wk = EXTRAS.filter(L => L.weekly).slice(-1)[0]; return wk ? `<button class="card news-hl" data-l="${wk.id}"><div class="tag">🗞️ This week's news · ${esc(wk.date)}</div><div class="lt2">${esc(wk.zh)}</div><div class="muted small">${esc(wk.en)}</div></button>` : ""; })()}
+  <div class="grid2">${Object.entries(TRACKS).map(([k, t]) => `<button class="tile" data-track="${k}">${t.icon}<b>${t.name}</b><span>${t.zh} · ${EXTRAS.filter(L => L.track === k).length} ${k === "news" ? "reports" : "conversations"}</span></button>`).join("")}</div>
   <h3>🎮 Games — pick one</h3>
   <div class="grid2">${GAMES.map(g => `<button class="tile" data-game="${g.id}">${g.icon}<b>${g.name}</b><span>${g.desc}</span></button>`).join("")}
     <button class="tile" data-go="talk">🗣️<b>Talk</b><span>Role-play a real chat</span></button>
@@ -344,16 +361,33 @@ function renderHome() {
   $("#curLesson").onclick = () => renderLesson(L.id);
   view.querySelectorAll("[data-go]").forEach(b => b.onclick = () => route(b.dataset.go));
   view.querySelectorAll("[data-game]").forEach(b => b.onclick = () => startSession(buildSession({ game: b.dataset.game })));
+  view.querySelectorAll("[data-track]").forEach(b => b.onclick = () => renderLessons(b.dataset.track));
+  view.querySelectorAll(".news-hl[data-l]").forEach(b => b.onclick = () => renderLesson(+b.dataset.l));
 }
 
 /* ========== LESSONS ========== */
-function renderLessons() {
+let LESSON_TAB = "book";
+function trackRows(list) {
+  return list.map(L => `<button class="card lrow" data-l="${L.id}"><div class="num ${L.track}">${L.weekly ? "🗞️" : L.num}</div><div class="lmain"><div class="lt2">${esc(L.zh)}</div><div class="muted small">${esc(L.en)}</div>
+    <div class="bar sm"><i style="width:${lessonProgress(L.id)}%"></i></div></div><div class="chev">›</div></button>`).join("");
+}
+function renderLessons(tab) {
   setTab("lessons");
-  view.innerHTML = `<h2>Lessons</h2><p class="muted">From 《學華語向前走》Books 1–${Math.max(...LESSONS.map(L => L.book))} (${LESSONS.length} lessons), with 🇹🇼 everyday Taiwan extras for adults.</p>` +
+  if (tab) LESSON_TAB = tab;
+  const segs = `<div class="seg">${[["book", "📘 Textbook"], ["tw", "🇹🇼 Taiwan Life"], ["news", "📰 News"]].map(([k, n]) => `<button data-seg="${k}" class="${LESSON_TAB === k ? "on" : ""}">${n}</button>`).join("")}</div>`;
+  if (LESSON_TAB !== "book") {
+    const t = TRACKS[LESSON_TAB], list = EXTRAS.filter(L => L.track === LESSON_TAB);
+    const weekly = list.filter(L => L.weekly).reverse(), base = list.filter(L => !L.weekly);
+    view.innerHTML = `<h2>${t.icon} ${t.name} <span class="zh">${t.zh}</span></h2>${segs}<p class="muted">${t.desc} A step up from the textbook — always open, no unlocking needed.</p>` +
+      (weekly.length ? `<h3>🗞️ This week's news 每週時事</h3>` + trackRows(weekly) + `<h3>📰 Everyday Taiwan reports</h3>` : "") + trackRows(base);
+  } else {
+  view.innerHTML = `<h2>Lessons</h2>${segs}<p class="muted">From 《學華語向前走》Books 1–${Math.max(...LESSONS.map(L => L.book))} (${LESSONS.length} lessons), with 🇹🇼 everyday Taiwan extras for adults.</p>` +
     LESSONS.map(L => `${L.num === 1 ? `<h3>📘 Book ${L.book} 第${"一二三四五六七八九十"[L.book - 1] || L.book}冊</h3>` : ""}<button class="card lrow ${L.id > S.lesson ? "locked" : ""}" data-l="${L.id}">
       <div class="num">${L.num}</div><div class="lmain"><div class="lt2">${esc(L.zh)}</div><div class="muted small">${esc(L.en)}</div>
       <div class="bar sm"><i style="width:${lessonProgress(L.id)}%"></i></div></div><div class="chev">${L.id > S.lesson ? "🔒" : "›"}</div></button>`).join("");
+  }
   view.querySelectorAll("[data-l]").forEach(b => b.onclick = () => renderLesson(+b.dataset.l));
+  view.querySelectorAll("[data-seg]").forEach(b => b.onclick = () => renderLessons(b.dataset.seg));
 }
 function renderLesson(id) {
   setTab("lessons");
@@ -362,11 +396,12 @@ function renderLesson(id) {
   view.innerHTML = `
   <button class="back" id="back">‹ Lessons</button>
   <div class="tag">${L.label}</div><h2 class="zh-h">${esc(L.zh)}</h2>${pyHTML(L.py)}<p class="en">${esc(L.en)} — <i>${esc(L.goal)}</i></p>
-  ${id > S.lesson ? `<div class="note">🔒 This lesson unlocks when the previous one reaches 70%. You can still look and practise.</div>` : ""}
+  ${!isExtra(id) && id > S.lesson ? `<div class="note">🔒 This lesson unlocks when the previous one reaches 70%. You can still look and practise.</div>` : ""}
   <div class="row gap wrap"><button class="btn" id="pl">Practise this lesson</button><button class="btn ghost" id="rp">🗣️ Role-play</button></div>
   <div class="row gap wrap"><button class="btn ghost" id="lp">🎧 Listening practice</button><button class="btn ghost" id="ra">🎙️ Read-along</button></div>
-  <h3>Dialogue <button class="mini" id="playAll">▶ Play all</button></h3>
-  <div class="dlg">${L.dialogue.map(([who, zh, py, en]) => `<div class="line"><div class="who">${esc(who)}</div><div class="lmain"><div class="zh">${esc(zh)} ${spk(zh)}</div>${pyHTML(py)}${enHTML(en)}</div></div>`).join("")}</div>
+  ${L.track === "news" ? newsTop(L) : ""}
+  <h3>${L.track === "news" ? "News report 新聞稿" : "Dialogue"} <button class="mini" id="playAll">▶ Play all</button></h3>
+  <div class="dlg ${L.track === "news" ? "newsdlg" : ""}" id="dlgBox">${L.dialogue.map(([who, zh, py, en]) => `<div class="line"><div class="who">${esc(who)}</div><div class="lmain"><div class="zh">${esc(zh)} ${spk(zh)}</div>${pyHTML(py)}${enHTML(en)}</div></div>`).join("")}</div>
   <h3>Words</h3>
   <div class="wlist">${words.filter(w => !w.tw).map(wordRow).join("")}</div>
   <h3>🇹🇼 How people really say it in Taiwan</h3>
@@ -379,6 +414,31 @@ function renderLesson(id) {
   $("#lp").onclick = () => startSession(buildSession({ lesson: id, listen: true }));
   $("#ra").onclick = () => renderReadAlong(id);
   $("#playAll").onclick = async () => { for (const [, zh] of L.dialogue) await speak(zh); };
+  if (L.track === "news") wireNews(L);
+}
+function newsTop(L) {
+  const src = (L.sources || []).map(s => `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join(" · ");
+  return `<div class="note">${L.weekly ? `🗞️ Real news from ${esc(L.date)}, rewritten in simpler Chinese.${src ? `<br><span class="small">Sources: ${src}</span>` : ""}` : "📰 A practice news report written for learners, about everyday life in Taiwan."}</div>
+  <div class="card listen-first"><b>Step 1 · Listen first, no peeking 👂</b><p class="muted small">Play the report (slow version too) and see how much you catch before reading.</p>
+    <div class="row gap"><button class="btn" id="nPlay">▶ Play</button><button class="btn ghost" id="nSlow">🐢 Slow</button><button class="btn ghost" id="nShow">👀 Show text</button></div></div>
+  <div class="card"><b>Step 2 · Did you understand? 聽懂了嗎？</b><div id="quiz">${(L.quiz || []).map((q, k) => { const [qz, qe] = q.q.split(";"); return `<div class="qz" data-q="${k}"><div class="zh qzq">${k + 1}. ${esc(qz)} ${spk(qz)}</div>${enHTML(qe)}<div class="opts">${shuffle(q.opts.map((o, j) => ({ o, j }))).map(({ o, j }) => { const [oz, oe] = o.split(";"); return `<button class="opt" data-a="${j}"><span class="zh">${esc(oz)}</span>${S.english ? `<small>${esc(oe)}</small>` : ""}</button>`; }).join("")}</div></div>`; }).join("")}</div><div id="qzScore" class="muted small"></div></div>
+  <p class="muted small">Step 3 · Read the report below, then try 🎙️ Read-along to read it like a newsreader.</p>`;
+}
+function wireNews(L) {
+  const box = $("#dlgBox"); box.classList.add("hide-text");
+  const play = async rate => { for (const [, zh] of L.dialogue) { if (!document.contains(box)) return; await speak(zh, rate); } };
+  $("#nPlay").onclick = () => play();
+  $("#nSlow").onclick = () => play(0.6);
+  $("#nShow").onclick = () => { box.classList.toggle("hide-text"); $("#nShow").textContent = box.classList.contains("hide-text") ? "👀 Show text" : "🙈 Hide text"; };
+  let right = 0, done = 0;
+  view.querySelectorAll(".qz").forEach(q => q.querySelectorAll(".opt").forEach(b => b.onclick = e => {
+    if (e.target.closest("[data-say]") || q.dataset.done) return;
+    q.dataset.done = 1; done++;
+    const ans = L.quiz[+q.dataset.q].a, ok = +b.dataset.a === ans; if (ok) right++;
+    q.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (+x.dataset.a === ans) x.classList.add("right"); });
+    if (!ok) b.classList.add("bad");
+    if (done === L.quiz.length) $("#qzScore").innerHTML = `<b>${right} / ${L.quiz.length}</b> ${right === L.quiz.length ? "— 全對！Spot on!" : "— tap 👀 Show text and listen again to check."}`;
+  }));
 }
 function wordRow(w) {
   return `<div class="wrow"><div class="lmain"><span class="zh">${esc(w.zh)}</span> <span class="pyi ph">${phonSpans(w.py)}</span><div class="en">${esc(w.en)}</div>${w.note ? `<div class="muted small">${esc(w.note)}</div>` : ""}</div>${spk(w.zh)}</div>`;
@@ -638,7 +698,7 @@ function renderTalk(lid) {
   setTab("talk");
   if (!lid) {
     view.innerHTML = `<h2>Talk 🗣️</h2><p class="muted">Have a short conversation with 小美 Xiaomei. She speaks, you answer out loud (or type). She'll understand any answer that fits — it doesn't have to match the hint exactly.</p>` +
-      LESSONS.map(L => `${L.num === 1 ? `<h3>📘 Book ${L.book}</h3>` : ""}<button class="card lrow" data-t="${L.id}"><div class="num">${L.num}</div><div class="lmain"><div class="lt2">${esc(L.zh)}</div><div class="muted small">${esc(L.roleplay.map(r => r.npc.split(";")[2]).filter(Boolean)[0] || L.en)}</div></div><div class="chev">›</div></button>`).join("");
+      ALL.map(L => `${L.num === 1 && !L.track ? `<h3>📘 Book ${L.book}</h3>` : ""}${L.track && (L.num === 1) ? `<h3>${TRACKS[L.track].icon} ${TRACKS[L.track].name}</h3>` : ""}<button class="card lrow" data-t="${L.id}"><div class="num">${L.num}</div><div class="lmain"><div class="lt2">${esc(L.zh)}</div><div class="muted small">${esc(L.roleplay.map(r => r.npc.split(";")[2]).filter(Boolean)[0] || L.en)}</div></div><div class="chev">›</div></button>`).join("");
     view.querySelectorAll("[data-t]").forEach(b => b.onclick = () => renderTalk(+b.dataset.t));
     return;
   }
@@ -721,7 +781,7 @@ function renderAsk() {
   view.innerHTML = `<h2>Ask ❓</h2><p class="muted">Look up any word or sentence from your lessons (English, pinyin or Chinese), or read the explanations below.</p>
   <input class="search" id="sq" placeholder="e.g. birthday, xihuan, 喜歡, how many…" autocomplete="off"><div id="sr"></div>
   <h3>Common questions</h3>${FAQ.map(([q, a]) => `<details class="card faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
-  <h3>All grammar points</h3>${LESSONS.map(L => L.grammar.map(g => `<details class="card faq"><summary><span class="tag">B${L.book}·L${L.num}</span> ${esc(g.t)}</summary><p>${esc(g.en)}</p>${g.ex.map(x => `<div class="ex">${esc(x)} ${spk(x)}</div>`).join("")}</details>`).join("")).join("")}`;
+  <h3>All grammar points</h3>${ALL.map(L => L.grammar.map(g => `<details class="card faq"><summary><span class="tag">${L.tag}</span> ${esc(g.t)}</summary><p>${esc(g.en)}</p>${g.ex.map(x => `<div class="ex">${esc(x)} ${spk(x)}</div>`).join("")}</details>`).join("")).join("")}`;
   const strip = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, "").toLowerCase();
   $("#sq").oninput = e => {
     const q = e.target.value.trim(); if (!q) { $("#sr").innerHTML = ""; return; }
@@ -780,10 +840,10 @@ function renderReadAlong(id, role = "") {
   const scores = {};
   let cur = -1, running = false;
   view.innerHTML = `<button class="back" id="back">‹ ${esc(L.zh)}</button>
-  <h2>🎙️ Read-along 課文朗讀</h2>
+  <h2>🎙️ Read-along ${L.track === "news" ? "新聞朗讀" : "課文朗讀"}</h2>
   <p class="muted">Listen to each line, then tap 🎤 and read it aloud. Characters turn <span class="g">green</span> when heard correctly and <span class="r">red</span> when missed.${role ? "" : " Pick a character to act out a part — 小美's voice reads the other lines for you."}</p>
   ${SR ? "" : `<div class="note">Speech checking isn't supported in this browser (try Chrome or Safari). You can still listen and read along, then tap ✓.</div>`}
-  <div class="chips">${["", ...who].map(w => `<button class="chip ${w === role ? "on" : ""}" data-role="${esc(w)}">${w ? "I'm " + esc(w) : "All lines"}</button>`).join("")}</div>
+  <div class="chips">${["", ...who].map(w => `<button class="chip ${w === role ? "on" : ""}" data-role="${esc(w)}">${w ? (w === "主播" ? "I'm the newsreader 主播" : "I'm " + esc(w)) : "All lines"}</button>`).join("")}</div>
   <div class="row gap"><button class="btn" id="start">▶ ${role ? "Start the scene" : "Start from the top"}</button></div>
   <div class="dlg ra">${L.dialogue.map(([w, zh, py, en], i) => `<div class="line ra-line ${mine(i) ? "mine" : "theirs"}" id="ra${i}"><div class="who">${esc(w)}</div><div class="lmain">
     <div class="zh ra-zh" id="raz${i}">${esc(zh)}</div>${pyHTML(py)}${enHTML(en)}

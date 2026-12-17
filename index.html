@@ -139,6 +139,18 @@ body.phon-both .ph-zy{display:block}
 .ra-btns{align-items:center;margin-top:6px}
 .small-mic{width:44px;height:44px;font-size:20px}
 .badge{font-weight:700;font-size:14px;margin-left:4px}.badge.good{color:var(--ok)}.badge.low{color:var(--bad)}
+
+/* textbook / Taiwan Life / news tabs */
+.seg{display:flex;background:#efe6d8;border-radius:999px;padding:4px;margin:8px 0 4px;gap:4px}
+.seg button{flex:1;border:0;background:none;border-radius:999px;padding:8px 4px;font:600 13px/1.2 inherit;font-family:inherit;color:var(--muted);cursor:pointer}
+.seg button.on{background:#fff;color:var(--teal);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.num.tw{background:var(--red)}.num.news{background:#3b5b8c}
+.news-hl{border-left:5px solid #3b5b8c}
+.listen-first{border:2px dashed var(--teal2)}
+.qz{padding:10px 0;border-bottom:1px dashed var(--line)}.qz:last-child{border:0}
+.qzq{font-size:17px;font-weight:600}
+.dlg.hide-text .lmain>.zh,.dlg.hide-text .lmain>.py,.dlg.hide-text .lmain>.en{filter:blur(7px);user-select:none}
+.newsdlg .who{color:#3b5b8c}
 </style>
 </head>
 <body>
@@ -2351,6 +2363,1029 @@ LESSONS.push(
 );
 LESSONS.forEach(L => { if (!L.book) { L.book = 1; L.num = L.id; } L.label = `Book ${L.book} · L${L.num}`; });
 
+// Taiwan Life conversations (臺灣生活會話) — original content written for this site, a step above the textbook.
+// Same format as LESSONS. track: "tw", ids from 1001. 大衛 (David) is a British visitor; 小美 is his Taiwanese friend.
+const EXTRAS = [];
+EXTRAS.push(
+{
+  id: 1001, track: "tw", num: 1, zh: "在超商", py: "zài chāoshāng", en: "At the convenience store",
+  goal: "Get food heated, pay by EasyCard, and cope with the famous “載具” question.",
+  dialogue: [
+    ["店員", "歡迎光臨！", "huānyíng guānglín!", "Welcome!"],
+    ["大衛", "你好，這個便當可以幫我加熱嗎？", "nǐ hǎo, zhège biàndāng kěyǐ bāng wǒ jiārè ma?", "Hi, could you heat up this lunch box for me?"],
+    ["店員", "可以，大概要等兩分鐘。還需要什麼嗎？", "kěyǐ, dàgài yào děng liǎng fēnzhōng. hái xūyào shénme ma?", "Sure, it'll take about two minutes. Anything else?"],
+    ["大衛", "再一杯熱美式，中杯。", "zài yì bēi rè měishì, zhōng bēi.", "And a hot Americano, medium."],
+    ["店員", "好的。需要袋子嗎？袋子要另外付錢喔。", "hǎo de. xūyào dàizi ma? dàizi yào lìngwài fù qián o.", "OK. Do you need a bag? Bags cost extra."],
+    ["大衛", "不用，謝謝。我可以用悠遊卡付嗎？", "bú yòng, xièxie. wǒ kěyǐ yòng yōuyóukǎ fù ma?", "No thanks. Can I pay with my EasyCard?"],
+    ["店員", "可以，請在這裡感應。有載具嗎？", "kěyǐ, qǐng zài zhèlǐ gǎnyìng. yǒu zàijù ma?", "Yes, please tap it here. Do you have an e-receipt barcode?"],
+    ["大衛", "載具？那是什麼？", "zàijù? nà shì shénme?", "A “zàijù”? What's that?"],
+    ["店員", "就是手機條碼，可以把發票存在手機裡。沒有的話，我給你紙本發票。", "jiù shì shǒujī tiáomǎ, kěyǐ bǎ fāpiào cún zài shǒujī lǐ. méiyǒu de huà, wǒ gěi nǐ zhǐběn fāpiào.", "It's a barcode on your phone that stores your receipts. If you haven't got one, I'll give you a paper receipt."],
+    ["大衛", "那給我紙本的就好。", "nà gěi wǒ zhǐběn de jiù hǎo.", "A paper one's fine, then."],
+    ["店員", "好，便當熱好了，小心燙！", "hǎo, biàndāng rè hǎo le, xiǎoxīn tàng!", "Right — your lunch box is ready. Careful, it's hot!"]
+  ],
+  vocab: [
+    "歡迎光臨|huānyíng guānglín|welcome (shop greeting)|You'll hear it every time a shop door opens.",
+    "便當|biàndāng|lunch box (boxed meal)|",
+    "加熱|jiārè|to heat up|",
+    "需要|xūyào|to need|",
+    "美式|měishì|Americano|",
+    "中杯|zhōng bēi|medium (cup)|",
+    "袋子|dàizi|bag|",
+    "另外|lìngwài|separately, extra|",
+    "付|fù|to pay|",
+    "感應|gǎnyìng|to tap (a card)|",
+    "載具|zàijù|e-receipt barcode|A Taiwan-only word: a barcode on your phone that stores your receipts.",
+    "手機條碼|shǒujī tiáomǎ|mobile barcode|",
+    "發票|fāpiào|receipt|Taiwanese receipts double as lottery tickets, drawn every two months.",
+    "紙本|zhǐběn|paper copy|",
+    "燙|tàng|(scalding) hot|"
+  ],
+  tw: [
+    "小七|xiǎoqī|7-Eleven|",
+    "全家|Quánjiā|FamilyMart|",
+    "集點|jí diǎn|collect points|",
+    "對發票|duì fāpiào|check your receipt lottery numbers|A Taiwanese pastime every other month.",
+    "第二件六折|dì èr jiàn liù zhé|second item 40% off|六折 means you pay 60%.",
+    "繳費|jiǎofèi|pay bills|You can pay phone and utility bills at convenience stores."
+  ],
+  sentences: [
+    "這個|便當|可以|幫|我|加熱|嗎|？;zhège biàndāng kěyǐ bāng wǒ jiārè ma?;Could you heat up this lunch box for me?",
+    "還|需要|什麼|嗎|？;hái xūyào shénme ma?;Anything else?",
+    "需要|袋子|嗎|？;xūyào dàizi ma?;Do you need a bag?",
+    "我|可以|用|悠遊卡|付|嗎|？;wǒ kěyǐ yòng yōuyóukǎ fù ma?;Can I pay with my EasyCard?",
+    "請|在|這裡|感應|。;qǐng zài zhèlǐ gǎnyìng.;Please tap it here.",
+    "有|載具|嗎|？;yǒu zàijù ma?;Do you have an e-receipt barcode?",
+    "給|我|紙本|的|就好|。;gěi wǒ zhǐběn de jiù hǎo.;A paper one is fine.",
+    "*小心|燙|！;xiǎoxīn tàng!;Careful, it's hot!",
+    "*這個|有|第二件|六折|嗎|？;zhège yǒu dì èr jiàn liù zhé ma?;Is this one second-item 40% off?"
+  ],
+  grammar: [
+    { t: "幫 + person + verb", en: "Do something for someone: 幫我加熱 = heat it up for me.", ex: ["這個便當可以幫我加熱嗎？"] },
+    { t: "用 + tool + verb", en: "Say what you use to do something.", ex: ["我可以用悠遊卡付嗎？"] },
+    { t: "把 + object + verb + 在 + place", en: "把 brings the object before the verb when you put something somewhere.", ex: ["可以把發票存在手機裡。"] },
+    { t: "…的話", en: "“If …”, added after the condition: 沒有的話 = if you haven't got one.", ex: ["沒有的話，我給你紙本發票。"] }
+  ],
+  roleplay: [
+    { npc: "歡迎光臨！需要加熱嗎？;huānyíng guānglín! xūyào jiārè ma?;Welcome! Shall I heat that up?", expect: [["要"], ["加熱"], ["不用"], ["好"], ["麻煩"]], hint: "要，麻煩你。;yào, máfan nǐ.;Yes, please.", ok: "好，請稍等。;hǎo, qǐng shāo děng.;OK, just a moment." },
+    { npc: "需要袋子嗎？;xūyào dàizi ma?;Do you need a bag?", expect: [["不用"], ["要"], ["需要"]], hint: "不用，謝謝。;bú yòng, xièxie.;No thanks.", ok: "好的。;hǎo de.;OK." },
+    { npc: "有載具嗎？;yǒu zàijù ma?;Do you have an e-receipt barcode?", expect: [["沒有"], ["有"], ["紙本"]], hint: "沒有，給我紙本發票就好。;méiyǒu, gěi wǒ zhǐběn fāpiào jiù hǎo.;No — a paper receipt is fine.", ok: "好，發票給你。;hǎo, fāpiào gěi nǐ.;OK, here's your receipt." },
+    { npc: "要怎麼付？;yào zěnme fù?;How would you like to pay?", expect: [["悠遊卡"], ["現金"], ["刷卡"], ["付"], ["手機"]], hint: "用悠遊卡。;yòng yōuyóukǎ.;By EasyCard.", ok: "請在這裡感應。謝謝光臨！;qǐng zài zhèlǐ gǎnyìng. xièxie guānglín!;Please tap here. Thanks for coming!" }
+  ]
+},
+{
+  id: 1002, track: "tw", num: 2, zh: "點飲料", py: "diǎn yǐnliào", en: "Ordering bubble tea",
+  goal: "Order a drink the Taiwanese way: size, sugar level, ice level, here or takeaway.",
+  dialogue: [
+    ["店員", "你好，要點什麼？", "nǐ hǎo, yào diǎn shénme?", "Hi, what can I get you?"],
+    ["大衛", "我要一杯珍珠奶茶，大杯。", "wǒ yào yì bēi zhēnzhū nǎichá, dà bēi.", "A bubble milk tea, large please."],
+    ["店員", "甜度冰塊呢？", "tiándù bīngkuài ne?", "Sugar and ice?"],
+    ["大衛", "嗯……甜度冰塊是什麼意思？", "ǹg…… tiándù bīngkuài shì shénme yìsi?", "Er… what do you mean, sugar and ice?"],
+    ["店員", "甜度有全糖、少糖、半糖、微糖和無糖，冰塊有正常冰、少冰、微冰和去冰。", "tiándù yǒu quán táng, shǎo táng, bàn táng, wéi táng hé wú táng, bīngkuài yǒu zhèngcháng bīng, shǎo bīng, wéi bīng hé qù bīng.", "For sugar there's full, less, half, a little and none. For ice there's normal, less, a little and no ice."],
+    ["大衛", "那我要半糖少冰。", "nà wǒ yào bàn táng shǎo bīng.", "Then half sugar, less ice."],
+    ["店員", "內用還是外帶？", "nèiyòng háishì wàidài?", "For here or to take away?"],
+    ["大衛", "外帶，謝謝。一共多少錢？", "wàidài, xièxie. yígòng duōshǎo qián?", "Takeaway, thanks. How much is that?"],
+    ["店員", "六十五元。要不要加入會員？可以集點。", "liùshíwǔ yuán. yào bú yào jiārù huìyuán? kěyǐ jí diǎn.", "Sixty-five dollars. Would you like to join our membership? You can collect points."],
+    ["大衛", "不用了，謝謝。", "bú yòng le, xièxie.", "No thanks."],
+    ["店員", "好，請拿號碼牌，好了會叫你。", "hǎo, qǐng ná hàomǎpái, hǎo le huì jiào nǐ.", "OK, please take a number — we'll call you when it's ready."]
+  ],
+  vocab: [
+    "點|diǎn|to order|",
+    "杯|bēi|cup (measure word)|",
+    "甜度|tiándù|sweetness level|",
+    "冰塊|bīngkuài|ice (cubes)|",
+    "意思|yìsi|meaning|",
+    "全糖|quán táng|full sugar|",
+    "半糖|bàn táng|half sugar|",
+    "微糖|wéi táng|a little sugar|Taiwan reads 微 as wéi.",
+    "無糖|wú táng|no sugar|",
+    "少冰|shǎo bīng|less ice|",
+    "去冰|qù bīng|no ice|",
+    "內用|nèiyòng|for here (eat in)|",
+    "外帶|wàidài|takeaway|",
+    "元|yuán|dollar (written / formal)|塊 in speech, 元 on price tags.",
+    "會員|huìyuán|member|",
+    "號碼牌|hàomǎpái|number ticket|"
+  ],
+  tw: [
+    "手搖飲|shǒuyáoyǐn|“hand-shaken” drinks|The Taiwanese word for bubble-tea-shop drinks.",
+    "大杯還是中杯？|dà bēi háishì zhōng bēi?|large or medium?|",
+    "常溫|chángwēn|room temperature|For a drink with no ice that isn't hot either.",
+    "加料|jiā liào|add toppings|Pearls, pudding, grass jelly…",
+    "波霸|bōbà|large tapioca pearls|",
+    "好喝|hǎohē|tasty (drinks)|好吃 is for food, 好喝 for drinks."
+  ],
+  sentences: [
+    "我|要|一|杯|珍珠奶茶|，|大杯|。;wǒ yào yì bēi zhēnzhū nǎichá, dà bēi.;A bubble milk tea, large please.",
+    "甜度|冰塊|呢|？;tiándù bīngkuài ne?;Sugar and ice?",
+    "這|是|什麼|意思|？;zhè shì shénme yìsi?;What does that mean?",
+    "我|要|半糖|少冰|。;wǒ yào bàn táng shǎo bīng.;Half sugar, less ice, please.",
+    "內用|還是|外帶|？;nèiyòng háishì wàidài?;For here or to take away?",
+    "外帶|，|謝謝|。;wàidài, xièxie.;Takeaway, thanks.",
+    "好|了|會|叫|你|。;hǎo le huì jiào nǐ.;We'll call you when it's ready.",
+    "*我|要|一|杯|綠茶|，|無糖|去冰|。;wǒ yào yì bēi lǜchá, wú táng qù bīng.;A green tea, no sugar, no ice.",
+    "*這|杯|好|好喝|喔|！;zhè bēi hǎo hǎohē o!;This is so good!"
+  ],
+  grammar: [
+    { t: "…呢？", en: "A short follow-up question: “And …?” — 甜度冰塊呢？ = and the sugar and ice?", ex: ["甜度冰塊呢？"] },
+    { t: "A 還是 B？", en: "An either/or question.", ex: ["內用還是外帶？"] },
+    { t: "…是什麼意思？", en: "Ask what something means — very useful!", ex: ["甜度冰塊是什麼意思？"] },
+    { t: "…了會…", en: "“Once … , (we) will …”: 好了會叫你 = we'll call you once it's ready.", ex: ["好了會叫你。"] }
+  ],
+  roleplay: [
+    { npc: "你好，要點什麼？;nǐ hǎo, yào diǎn shénme?;Hi, what can I get you?", expect: [["要"], ["杯"]], hint: "我要一杯珍珠奶茶。;wǒ yào yì bēi zhēnzhū nǎichá.;A bubble milk tea, please.", ok: "好的，大杯還是中杯？;hǎo de, dà bēi háishì zhōng bēi?;Sure — large or medium?" },
+    { npc: "甜度冰塊呢？;tiándù bīngkuài ne?;Sugar and ice?", expect: [["糖"], ["冰"]], hint: "半糖少冰。;bàn táng shǎo bīng.;Half sugar, less ice.", ok: "沒問題！;méi wèntí!;No problem!" },
+    { npc: "內用還是外帶？;nèiyòng háishì wàidài?;For here or to take away?", expect: [["內用"], ["外帶"]], hint: "外帶，謝謝。;wàidài, xièxie.;Takeaway, thanks.", ok: "好，五十五元。;hǎo, wǔshíwǔ yuán.;OK, that's 55 dollars." }
+  ]
+},
+{
+  id: 1003, track: "tw", num: 3, zh: "搭捷運", py: "dā jiéyùn", en: "Taking the MRT",
+  goal: "Ask which line and stop, whether to change, top up your card — and the no-eating rule.",
+  dialogue: [
+    ["大衛", "不好意思，請問去台北101要坐哪一條線？", "bù hǎoyìsi, qǐngwèn qù Táiběi yīlíngyī yào zuò nǎ yì tiáo xiàn?", "Excuse me, which line do I take to Taipei 101?"],
+    ["路人", "你可以坐紅線，在「台北101／世貿站」下車。", "nǐ kěyǐ zuò hóng xiàn, zài “Táiběi yīlíngyī / Shìmào zhàn” xià chē.", "Take the red line and get off at “Taipei 101/World Trade Center”."],
+    ["大衛", "要換車嗎？", "yào huàn chē ma?", "Do I need to change?"],
+    ["路人", "你現在在台北車站，紅線直達，不用換車。", "nǐ xiànzài zài Táiběi chēzhàn, hóng xiàn zhídá, bú yòng huàn chē.", "You're at Taipei Main Station — the red line goes straight there, no need to change."],
+    ["大衛", "大概要坐幾站？", "dàgài yào zuò jǐ zhàn?", "About how many stops?"],
+    ["路人", "七站，差不多十幾分鐘。", "qī zhàn, chàbuduō shí jǐ fēnzhōng.", "Seven stops — a bit over ten minutes."],
+    ["大衛", "我的悠遊卡好像沒錢了，在哪裡加值？", "wǒ de yōuyóukǎ hǎoxiàng méi qián le, zài nǎlǐ jiāzhí?", "I think my EasyCard's run out — where can I top it up?"],
+    ["路人", "那邊的機器就可以加值，便利商店也可以。", "nàbiān de jīqì jiù kěyǐ jiāzhí, biànlì shāngdiàn yě kěyǐ.", "The machines over there, or any convenience store."],
+    ["大衛", "謝謝！對了，車上可以喝水嗎？", "xièxie! duì le, chē shàng kěyǐ hē shuǐ ma?", "Thanks! Oh, by the way — can I drink water on the train?"],
+    ["路人", "不行喔，進站以後和車上都不能吃東西、喝東西。", "bù xíng o, jìn zhàn yǐhòu hé chē shàng dōu bù néng chī dōngxi, hē dōngxi.", "No — once you're through the gates, and on the train, you can't eat or drink."],
+    ["大衛", "好，我知道了。謝謝你！", "hǎo, wǒ zhīdào le. xièxie nǐ!", "OK, got it. Thank you!"],
+    ["路人", "不客氣，祝你玩得開心！", "bú kèqì, zhù nǐ wán de kāixīn!", "You're welcome — have fun!"]
+  ],
+  vocab: [
+    "不好意思|bù hǎoyìsi|excuse me; sorry|",
+    "請問|qǐngwèn|may I ask|",
+    "條|tiáo|(measure word for lines, roads)|",
+    "線|xiàn|(metro) line|",
+    "下車|xià chē|to get off|",
+    "換車|huàn chē|to change (trains)|",
+    "車站|chēzhàn|station|",
+    "直達|zhídá|to go direct|",
+    "站|zhàn|stop, station|",
+    "加值|jiāzhí|to top up|Taiwan word; mainland China says 充值.",
+    "機器|jīqì|machine|",
+    "便利商店|biànlì shāngdiàn|convenience store|",
+    "對了|duì le|oh, by the way|",
+    "不行|bù xíng|no; not allowed|",
+    "進站|jìn zhàn|to go through the gates|",
+    "祝|zhù|to wish|"
+  ],
+  tw: [
+    "博愛座|bó'àizuò|priority seat|Locals take these seriously — leave them for those who need them.",
+    "閘門|zhámén|ticket gates|",
+    "出口|chūkǒu|exit|Stations have numbered exits: 二號出口 = Exit 2.",
+    "轉乘|zhuǎnchéng|transfer (official word)|",
+    "末班車|mòbānchē|last train|",
+    "站在右邊|zhàn zài yòubiān|stand on the right|On Taipei escalators people stand on the right."
+  ],
+  sentences: [
+    "請問|去|台北101|要|坐|哪|一|條|線|？;qǐngwèn qù Táiběi yīlíngyī yào zuò nǎ yì tiáo xiàn?;Which line do I take to Taipei 101?",
+    "要|換車|嗎|？;yào huàn chē ma?;Do I need to change?",
+    "紅線|直達|，|不用|換車|。;hóng xiàn zhídá, bú yòng huàn chē.;The red line goes direct — no need to change.",
+    "大概|要|坐|幾|站|？;dàgài yào zuò jǐ zhàn?;About how many stops?",
+    "在|哪裡|加值|？;zài nǎlǐ jiāzhí?;Where can I top up?",
+    "車|上|可以|喝水|嗎|？;chē shàng kěyǐ hē shuǐ ma?;Can I drink water on the train?",
+    "進站|以後|不|能|吃|東西|。;jìn zhàn yǐhòu bù néng chī dōngxi.;You can't eat once you're through the gates.",
+    "*請|讓|座|給|需要|的|人|。;qǐng ràng zuò gěi xūyào de rén.;Please give your seat to those who need it.",
+    "*我|要|從|二號|出口|出去|。;wǒ yào cóng èr hào chūkǒu chūqù.;I want to go out of Exit 2."
+  ],
+  grammar: [
+    { t: "坐 + transport", en: "Take a means of transport: 坐紅線, 坐捷運, 坐公車.", ex: ["你可以坐紅線。"] },
+    { t: "在 + place + 下車", en: "Get off at …", ex: ["在「台北101／世貿站」下車。"] },
+    { t: "好像…了", en: "A guess about a change: 好像沒錢了 = seems to have run out.", ex: ["我的悠遊卡好像沒錢了。"] },
+    { t: "不行 / 不能", en: "不行 on its own = “no, you can't”. 不能 goes before a verb.", ex: ["不行喔，進站以後和車上都不能吃東西、喝東西。"] }
+  ],
+  roleplay: [
+    { npc: "你要去哪裡？;nǐ yào qù nǎlǐ?;Where are you heading?", expect: [["去"], ["要"]], hint: "我要去台北101。;wǒ yào qù Táiběi yīlíngyī.;I'm going to Taipei 101.", ok: "坐紅線就可以到了。;zuò hóng xiàn jiù kěyǐ dào le.;Just take the red line." },
+    { npc: "你有悠遊卡嗎？;nǐ yǒu yōuyóukǎ ma?;Have you got an EasyCard?", expect: [["有"], ["沒有"]], hint: "有，可是好像沒錢了。;yǒu, kěshì hǎoxiàng méi qián le.;Yes, but I think it's run out.", ok: "那邊可以加值。;nàbiān kěyǐ jiāzhí.;You can top up over there." },
+    { npc: "你知道捷運上不能吃東西嗎？;nǐ zhīdào jiéyùn shàng bù néng chī dōngxi ma?;Did you know you can't eat on the MRT?", expect: [["知道"], ["不能"]], hint: "知道，謝謝你提醒我。;zhīdào, xièxie nǐ tíxǐng wǒ.;Yes, thanks for reminding me.", ok: "不客氣！;bú kèqì!;You're welcome!" }
+  ]
+},
+{
+  id: 1004, track: "tw", num: 4, zh: "逛夜市", py: "guàng yèshì", en: "At the night market",
+  goal: "Order street food, say how spicy, eat on the go, and deal with cash-only stalls.",
+  dialogue: [
+    ["小美", "哇，人好多！我們先去吃什麼？", "wa, rén hǎo duō! wǒmen xiān qù chī shénme?", "Wow, it's packed! What shall we eat first?"],
+    ["大衛", "我想試試看臭豆腐，可是聽說味道很重。", "wǒ xiǎng shìshi kàn chòudòufu, kěshì tīngshuō wèidào hěn zhòng.", "I want to try stinky tofu, but I've heard the smell is really strong."],
+    ["小美", "聞起來臭，吃起來很香！走，那攤排隊的人最多。", "wén qǐlái chòu, chī qǐlái hěn xiāng! zǒu, nà tān páiduì de rén zuì duō.", "It smells bad but tastes great! Come on — that stall's got the longest queue."],
+    ["老闆", "要幾份？要不要辣？", "yào jǐ fèn? yào bú yào là?", "How many portions? Spicy?"],
+    ["大衛", "一份，小辣就好。", "yí fèn, xiǎo là jiù hǎo.", "One portion, just a little spicy."],
+    ["老闆", "內用還是帶走？", "nèiyòng háishì dàizǒu?", "Eat here or take away?"],
+    ["小美", "帶走，我們邊走邊吃。", "dàizǒu, wǒmen biān zǒu biān chī.", "Take away — we'll eat as we walk."],
+    ["老闆", "一份六十塊。", "yí fèn liùshí kuài.", "Sixty dollars a portion."],
+    ["大衛", "老闆，可以用手機付嗎？", "lǎobǎn, kěyǐ yòng shǒujī fù ma?", "Can I pay by phone?"],
+    ["老闆", "不好意思，我們只收現金。", "bù hǎoyìsi, wǒmen zhǐ shōu xiànjīn.", "Sorry, cash only."],
+    ["小美", "沒關係，我有零錢。", "méi guānxi, wǒ yǒu língqián.", "No worries, I've got change."],
+    ["大衛", "嗯，真的很好吃！外酥內軟。", "ǹg, zhēn de hěn hǎochī! wài sū nèi ruǎn.", "Mmm, it really is good! Crispy outside, soft inside."]
+  ],
+  vocab: [
+    "逛|guàng|to stroll, browse|",
+    "試試看|shìshi kàn|to give it a try|",
+    "臭豆腐|chòudòufu|stinky tofu|",
+    "味道|wèidào|smell, flavour|",
+    "重|zhòng|strong (of flavours)|",
+    "聞起來|wén qǐlái|to smell (+ adjective)|",
+    "香|xiāng|fragrant; tasty|",
+    "攤|tān|stall|",
+    "份|fèn|portion|",
+    "辣|là|spicy|",
+    "帶走|dàizǒu|to take away|",
+    "邊…邊…|biān… biān…|while … (two things at once)|",
+    "老闆|lǎobǎn|boss|How you address any stallholder.",
+    "現金|xiànjīn|cash|",
+    "零錢|língqián|small change|",
+    "酥|sū|crispy|",
+    "軟|ruǎn|soft|"
+  ],
+  tw: [
+    "算便宜一點啦！|suàn piányí yìdiǎn la!|give me a better price!|Fine at clothes stalls, not for food.",
+    "試吃|shìchī|free tasting|",
+    "銅板美食|tóngbǎn měishí|cheap eats (“coin food”)|",
+    "雞排|jīpái|fried chicken cutlet|",
+    "大腸包小腸|dàcháng bāo xiǎocháng|sausage in a sticky-rice sausage|A night-market classic.",
+    "不要香菜|bú yào xiāngcài|no coriander|"
+  ],
+  sentences: [
+    "我|想|試試看|臭豆腐|。;wǒ xiǎng shìshi kàn chòudòufu.;I want to try stinky tofu.",
+    "聞起來|臭|，|吃起來|很|香|。;wén qǐlái chòu, chī qǐlái hěn xiāng.;It smells bad but tastes great.",
+    "要|幾|份|？;yào jǐ fèn?;How many portions?",
+    "一|份|，|小辣|就好|。;yí fèn, xiǎo là jiù hǎo.;One portion, just a little spicy.",
+    "我們|邊|走|邊|吃|。;wǒmen biān zǒu biān chī.;We'll eat as we walk.",
+    "可以|用|手機|付|嗎|？;kěyǐ yòng shǒujī fù ma?;Can I pay by phone?",
+    "我們|只|收|現金|。;wǒmen zhǐ shōu xiànjīn.;We only take cash.",
+    "*老闆|，|不要|香菜|，|謝謝|！;lǎobǎn, bú yào xiāngcài, xièxie!;No coriander, please!",
+    "*這|攤|的|雞排|很|有名|。;zhè tān de jīpái hěn yǒumíng.;This stall's fried chicken is famous."
+  ],
+  grammar: [
+    { t: "Verb + 起來 + adjective", en: "How something seems when you … it: 聞起來臭 = smells bad, 吃起來香 = tastes good.", ex: ["聞起來臭，吃起來很香！"] },
+    { t: "邊…邊…", en: "Doing two things at the same time.", ex: ["我們邊走邊吃。"] },
+    { t: "試試看", en: "Verb doubled + 看 = give it a try.", ex: ["我想試試看臭豆腐。"] },
+    { t: "只 + verb", en: "“Only …”.", ex: ["我們只收現金。"] }
+  ],
+  roleplay: [
+    { npc: "要吃什麼？;yào chī shénme?;What would you like?", expect: [["要"], ["份"], ["臭豆腐"], ["雞排"]], hint: "我要一份臭豆腐。;wǒ yào yí fèn chòudòufu.;One stinky tofu, please.", ok: "好！;hǎo!;OK!" },
+    { npc: "要不要辣？;yào bú yào là?;Spicy?", expect: [["辣"], ["不要"], ["要"]], hint: "小辣就好。;xiǎo là jiù hǎo.;Just a little spicy.", ok: "沒問題。;méi wèntí.;No problem." },
+    { npc: "內用還是帶走？;nèiyòng háishì dàizǒu?;Eat here or take away?", expect: [["內用"], ["帶走"], ["外帶"]], hint: "帶走，謝謝。;dàizǒu, xièxie.;Take away, thanks.", ok: "好，六十塊。;hǎo, liùshí kuài.;OK, sixty dollars." }
+  ]
+},
+{
+  id: 1005, track: "tw", num: 5, zh: "在餐廳", py: "zài cāntīng", en: "Eating out",
+  goal: "Get a table, ask for recommendations, order, and pay separately.",
+  dialogue: [
+    ["服務生", "歡迎光臨，請問幾位？", "huānyíng guānglín, qǐngwèn jǐ wèi?", "Welcome — how many?"],
+    ["大衛", "兩位。我們沒有訂位，還有位子嗎？", "liǎng wèi. wǒmen méiyǒu dìngwèi, hái yǒu wèizi ma?", "Two. We haven't booked — have you got a table?"],
+    ["服務生", "有，這邊請。這是菜單，點好了再叫我。", "yǒu, zhèbiān qǐng. zhè shì càidān, diǎn hǎo le zài jiào wǒ.", "Yes, this way please. Here's the menu — call me when you're ready."],
+    ["小美", "你有沒有不吃的東西？", "nǐ yǒu méiyǒu bù chī de dōngxi?", "Is there anything you don't eat?"],
+    ["大衛", "我什麼都吃，只是不太能吃辣。你有推薦的菜嗎？", "wǒ shénme dōu chī, zhǐshì bú tài néng chī là. nǐ yǒu tuījiàn de cài ma?", "I eat everything — I just can't handle very spicy food. Any dishes you'd recommend?"],
+    ["小美", "這家的三杯雞和炒青菜都很不錯。", "zhè jiā de sānbēijī hé chǎo qīngcài dōu hěn búcuò.", "The three-cup chicken and stir-fried greens here are both very good."],
+    ["大衛", "好，那就點這兩個，再加兩碗白飯。", "hǎo, nà jiù diǎn zhè liǎng ge, zài jiā liǎng wǎn báifàn.", "OK, let's order those two, plus two bowls of rice."],
+    ["服務生", "好的。飲料要不要？我們的冬瓜茶是自己煮的。", "hǎo de. yǐnliào yào bú yào? wǒmen de dōngguāchá shì zìjǐ zhǔ de.", "Sure. Any drinks? Our winter melon tea is homemade."],
+    ["小美", "那來兩杯冬瓜茶。", "nà lái liǎng bēi dōngguāchá.", "Two winter melon teas, then."],
+    ["大衛", "不好意思，我們要買單。可以分開付嗎？", "bù hǎoyìsi, wǒmen yào mǎidān. kěyǐ fēnkāi fù ma?", "Excuse me, could we have the bill? Can we pay separately?"],
+    ["服務生", "可以，請到櫃檯結帳。", "kěyǐ, qǐng dào guìtái jiézhàng.", "Yes, please pay at the counter."]
+  ],
+  vocab: [
+    "服務生|fúwùshēng|waiter, waitress|",
+    "位|wèi|(polite measure word for people)|",
+    "訂位|dìngwèi|to book a table|",
+    "位子|wèizi|seat, table|",
+    "這邊請|zhèbiān qǐng|this way, please|",
+    "菜單|càidān|menu|",
+    "推薦|tuījiàn|to recommend|",
+    "菜|cài|dish|",
+    "家|jiā|(measure word for restaurants, shops)|",
+    "三杯雞|sānbēijī|three-cup chicken|Named after a cup each of sesame oil, rice wine and soy sauce.",
+    "青菜|qīngcài|green vegetables|",
+    "碗|wǎn|bowl|",
+    "白飯|báifàn|plain rice|",
+    "冬瓜茶|dōngguāchá|winter melon tea|",
+    "來|lái|to have (when ordering)|那來兩杯 = we'll have two.",
+    "買單|mǎidān|to get the bill|",
+    "分開付|fēnkāi fù|to pay separately|",
+    "櫃檯|guìtái|counter|",
+    "結帳|jiézhàng|to pay the bill|"
+  ],
+  tw: [
+    "白飯吃到飽|báifàn chī dào bǎo|free rice refills|Many small restaurants let you help yourself to rice.",
+    "吃到飽|chī dào bǎo|all-you-can-eat|",
+    "服務費|fúwùfèi|service charge|Tipping isn't expected; some restaurants add 10%.",
+    "外送|wàisòng|food delivery|",
+    "打包|dǎbāo|take leftovers home|",
+    "請客|qǐngkè|to treat someone|今天我請客！ = It's on me today!"
+  ],
+  sentences: [
+    "請問|幾|位|？;qǐngwèn jǐ wèi?;How many of you?",
+    "我們|沒有|訂位|。;wǒmen méiyǒu dìngwèi.;We haven't booked.",
+    "你|有|推薦|的|菜|嗎|？;nǐ yǒu tuījiàn de cài ma?;Are there any dishes you'd recommend?",
+    "我|不|太|能|吃|辣|。;wǒ bú tài néng chī là.;I can't handle very spicy food.",
+    "再|加|兩|碗|白飯|。;zài jiā liǎng wǎn báifàn.;And two bowls of rice.",
+    "我們|要|買單|。;wǒmen yào mǎidān.;We'd like the bill.",
+    "可以|分開|付|嗎|？;kěyǐ fēnkāi fù ma?;Can we pay separately?",
+    "*今天|我|請客|！;jīntiān wǒ qǐngkè!;It's on me today!",
+    "*剩下|的|可以|打包|嗎|？;shèngxià de kěyǐ dǎbāo ma?;Could we take the leftovers home?"
+  ],
+  grammar: [
+    { t: "…了再…", en: "“Once …, then …”: 點好了再叫我 = call me once you've decided.", ex: ["點好了再叫我。"] },
+    { t: "什麼都 + verb", en: "“… anything”: 我什麼都吃 = I eat anything.", ex: ["我什麼都吃。"] },
+    { t: "只是…", en: "“It's just that …” — softens a limitation.", ex: ["我什麼都吃，只是不太能吃辣。"] },
+    { t: "有沒有…？", en: "A yes/no question with 有沒有.", ex: ["你有沒有不吃的東西？"] }
+  ],
+  roleplay: [
+    { npc: "歡迎光臨，請問幾位？;huānyíng guānglín, qǐngwèn jǐ wèi?;Welcome — how many?", expect: [["位"], ["個"], ["人"]], hint: "兩位。;liǎng wèi.;Two.", ok: "這邊請。;zhèbiān qǐng.;This way, please." },
+    { npc: "有沒有不吃的東西？;yǒu méiyǒu bù chī de dōngxi?;Anything you don't eat?", expect: [["沒有"], ["不吃"], ["都吃"], ["辣"]], hint: "我什麼都吃，只是不太能吃辣。;wǒ shénme dōu chī, zhǐshì bú tài néng chī là.;I eat everything — just not very spicy food.", ok: "那我推薦三杯雞。;nà wǒ tuījiàn sānbēijī.;Then I'd recommend the three-cup chicken." },
+    { npc: "還需要什麼嗎？;hái xūyào shénme ma?;Anything else?", expect: [["不用"], ["買單"], ["要"], ["再"]], hint: "不用了，我們要買單。;bú yòng le, wǒmen yào mǎidān.;No thanks — could we have the bill?", ok: "好的，請到櫃檯結帳。;hǎo de, qǐng dào guìtái jiézhàng.;Sure, please pay at the counter." }
+  ]
+},
+{
+  id: 1006, track: "tw", num: 6, zh: "問路", py: "wèn lù", en: "Asking the way",
+  goal: "Ask for directions, check you've understood, and reply modestly to compliments.",
+  dialogue: [
+    ["大衛", "不好意思，請問附近有沒有藥局？", "bù hǎoyìsi, qǐngwèn fùjìn yǒu méiyǒu yàojú?", "Excuse me, is there a pharmacy near here?"],
+    ["阿姨", "有啊，你從這裡直走，過兩個紅綠燈，再右轉。", "yǒu a, nǐ cóng zhèlǐ zhí zǒu, guò liǎng ge hónglǜdēng, zài yòu zhuǎn.", "Yes — go straight on from here, past two sets of traffic lights, then turn right."],
+    ["大衛", "過兩個紅綠燈再右轉，對嗎？", "guò liǎng ge hónglǜdēng zài yòu zhuǎn, duì ma?", "Past two sets of lights, then right — is that right?"],
+    ["阿姨", "對，右轉以後，藥局就在左手邊，在銀行旁邊。", "duì, yòu zhuǎn yǐhòu, yàojú jiù zài zuǒshǒubiān, zài yínháng pángbiān.", "Yes. After you turn right, the pharmacy's on your left, next to the bank."],
+    ["大衛", "走路要多久？", "zǒulù yào duō jiǔ?", "How long does it take on foot?"],
+    ["阿姨", "不遠，大概五分鐘。你是外國人吧？中文說得很好耶！", "bù yuǎn, dàgài wǔ fēnzhōng. nǐ shì wàiguórén ba? zhōngwén shuō de hěn hǎo ye!", "Not far, about five minutes. You're not from here, are you? Your Chinese is really good!"],
+    ["大衛", "哪裡哪裡，我還在學。", "nǎlǐ nǎlǐ, wǒ hái zài xué.", "Oh, not really — I'm still learning."],
+    ["阿姨", "如果找不到，可以再問人，台灣人都很熱心。", "rúguǒ zhǎo bú dào, kěyǐ zài wèn rén, Táiwān rén dōu hěn rèxīn.", "If you can't find it, just ask someone else — people in Taiwan are very helpful."],
+    ["大衛", "好，謝謝您！", "hǎo, xièxie nín!", "OK, thank you!"]
+  ],
+  vocab: [
+    "藥局|yàojú|pharmacy|",
+    "直走|zhí zǒu|to go straight on|",
+    "過|guò|to go past|",
+    "紅綠燈|hónglǜdēng|traffic lights|",
+    "右轉|yòu zhuǎn|to turn right|",
+    "左轉|zuǒ zhuǎn|to turn left|",
+    "左手邊|zuǒshǒubiān|on the left-hand side|",
+    "銀行|yínháng|bank|",
+    "走路|zǒulù|to walk|",
+    "多久|duō jiǔ|how long|",
+    "外國人|wàiguórén|foreigner|",
+    "耶|ye|(particle showing surprise)|Very Taiwanese.",
+    "哪裡哪裡|nǎlǐ nǎlǐ|oh, not at all (modest reply)|",
+    "熱心|rèxīn|warm-hearted, helpful|"
+  ],
+  tw: [
+    "阿姨|āyí|auntie|A friendly way to address any woman a bit older than you.",
+    "路口|lùkǒu|junction|",
+    "巷子|xiàngzi|lane, alley|",
+    "對面|duìmiàn|opposite|",
+    "騎樓|qílóu|covered arcade walkway|Shopfronts have covered walkways — handy in the rain.",
+    "開導航|kāi dǎoháng|use the map app|"
+  ],
+  sentences: [
+    "請問|附近|有沒有|藥局|？;qǐngwèn fùjìn yǒu méiyǒu yàojú?;Is there a pharmacy near here?",
+    "從|這裡|直走|。;cóng zhèlǐ zhí zǒu.;Go straight on from here.",
+    "過|兩|個|紅綠燈|，|再|右轉|。;guò liǎng ge hónglǜdēng, zài yòu zhuǎn.;Go past two sets of lights, then turn right.",
+    "藥局|就|在|左手邊|。;yàojú jiù zài zuǒshǒubiān.;The pharmacy's right there on your left.",
+    "走路|要|多久|？;zǒulù yào duō jiǔ?;How long does it take on foot?",
+    "你|中文|說|得|很|好|耶|！;nǐ zhōngwén shuō de hěn hǎo ye!;Your Chinese is really good!",
+    "哪裡哪裡|，|我|還|在|學|。;nǎlǐ nǎlǐ, wǒ hái zài xué.;Oh, not really — I'm still learning.",
+    "*藥局|在|銀行|對面|。;yàojú zài yínháng duìmiàn.;The pharmacy is opposite the bank.",
+    "*我|開|導航|看看|。;wǒ kāi dǎoháng kànkan.;Let me check the map app."
+  ],
+  grammar: [
+    { t: "從 + place + 直走", en: "“From … go straight on”.", ex: ["你從這裡直走。"] },
+    { t: "…以後", en: "“After …”.", ex: ["右轉以後，藥局就在左手邊。"] },
+    { t: "…吧？", en: "A guess you want confirmed: “…, aren't you?”", ex: ["你是外國人吧？"] },
+    { t: "還在 + verb", en: "“Still …-ing”.", ex: ["我還在學。"] }
+  ],
+  roleplay: [
+    { npc: "你在找什麼嗎？;nǐ zài zhǎo shénme ma?;Are you looking for something?", expect: [["藥局"], ["找"], ["請問"], ["哪裡"]], hint: "請問附近有沒有藥局？;qǐngwèn fùjìn yǒu méiyǒu yàojú?;Is there a pharmacy near here?", ok: "有，從這裡直走，再右轉。;yǒu, cóng zhèlǐ zhí zǒu, zài yòu zhuǎn.;Yes — straight on from here, then turn right." },
+    { npc: "你聽懂了嗎？;nǐ tīng dǒng le ma?;Did you understand?", expect: [["懂"], ["再說"], ["對嗎"]], hint: "懂了，直走再右轉，對嗎？;dǒng le, zhí zǒu zài yòu zhuǎn, duì ma?;Yes — straight on, then right, is that right?", ok: "對！;duì!;That's right!" },
+    { npc: "你的中文說得很好！;nǐ de zhōngwén shuō de hěn hǎo!;Your Chinese is really good!", expect: [["哪裡"], ["謝謝"], ["學"]], hint: "哪裡哪裡，我還在學。;nǎlǐ nǎlǐ, wǒ hái zài xué.;Oh, not really — I'm still learning.", ok: "加油喔！;jiāyóu o!;Keep it up!" }
+  ]
+},
+{
+  id: 1007, track: "tw", num: 7, zh: "搭計程車", py: "dā jìchéngchē", en: "Taking a taxi",
+  goal: "Give a destination, chat with the driver, pay and ask for a receipt.",
+  dialogue: [
+    ["大衛", "你好，麻煩到松山機場。", "nǐ hǎo, máfan dào Sōngshān jīchǎng.", "Hello — Songshan Airport, please."],
+    ["司機", "好。請繫好安全帶喔。", "hǎo. qǐng jì hǎo ānquándài o.", "OK. Please fasten your seat belt."],
+    ["大衛", "請問從這裡過去大概要多久？", "qǐngwèn cóng zhèlǐ guòqù dàgài yào duō jiǔ?", "Roughly how long will it take from here?"],
+    ["司機", "現在是下班時間，比較塞車，可能要二十幾分鐘。", "xiànzài shì xiàbān shíjiān, bǐjiào sāichē, kěnéng yào èrshí jǐ fēnzhōng.", "It's rush hour, so the traffic's heavier — maybe twenty-odd minutes."],
+    ["大衛", "沒關係，我不趕時間。", "méi guānxi, wǒ bù gǎn shíjiān.", "That's fine, I'm not in a hurry."],
+    ["司機", "你從哪裡來的？來台灣玩嗎？", "nǐ cóng nǎlǐ lái de? lái Táiwān wán ma?", "Where are you from? Here on holiday?"],
+    ["大衛", "我從英國來，來看朋友，順便學中文。", "wǒ cóng Yīngguó lái, lái kàn péngyǒu, shùnbiàn xué zhōngwén.", "I'm from the UK — visiting friends, and learning Chinese while I'm here."],
+    ["司機", "歡迎歡迎！好，到了，一共兩百八十元。", "huānyíng huānyíng! hǎo, dào le, yígòng liǎngbǎi bāshí yuán.", "Welcome! Right, here we are — 280 dollars altogether."],
+    ["大衛", "給你三百，不用找了。可以給我收據嗎？", "gěi nǐ sānbǎi, bú yòng zhǎo le. kěyǐ gěi wǒ shōujù ma?", "Here's 300 — keep the change. Could I have a receipt?"],
+    ["司機", "好，收據給你，東西別忘了拿喔！", "hǎo, shōujù gěi nǐ, dōngxi bié wàng le ná o!", "Sure, here's your receipt — don't forget your things!"]
+  ],
+  vocab: [
+    "計程車|jìchéngchē|taxi|",
+    "麻煩|máfan|(polite) please; to trouble someone|",
+    "機場|jīchǎng|airport|",
+    "司機|sījī|driver|",
+    "繫|jì|to fasten|",
+    "安全帶|ānquándài|seat belt|",
+    "下班|xiàbān|to finish work|下班時間 = evening rush hour.",
+    "塞車|sāichē|traffic jam; heavy traffic|",
+    "趕時間|gǎn shíjiān|to be in a hurry|",
+    "順便|shùnbiàn|while you're at it|",
+    "到了|dào le|we've arrived|",
+    "找|zhǎo|to give change|不用找了 = keep the change.",
+    "收據|shōujù|receipt|",
+    "拿|ná|to take, pick up|"
+  ],
+  tw: [
+    "小黃|xiǎohuáng|taxi (“little yellow”)|Taiwanese taxis are yellow.",
+    "叫車|jiào chē|call a taxi (app or phone)|",
+    "跳錶|tiàobiǎo|run the meter|",
+    "靠邊停|kàobiān tíng|pull over|",
+    "前面停就好|qiánmiàn tíng jiù hǎo|just stop up ahead|",
+    "夜間加成|yèjiān jiāchéng|night surcharge|"
+  ],
+  sentences: [
+    "麻煩|到|松山|機場|。;máfan dào Sōngshān jīchǎng.;Songshan Airport, please.",
+    "請|繫好|安全帶|。;qǐng jì hǎo ānquándài.;Please fasten your seat belt.",
+    "大概|要|多久|？;dàgài yào duō jiǔ?;Roughly how long will it take?",
+    "現在|比較|塞車|。;xiànzài bǐjiào sāichē.;The traffic's heavier now.",
+    "我|不|趕|時間|。;wǒ bù gǎn shíjiān.;I'm not in a hurry.",
+    "不用|找|了|。;bú yòng zhǎo le.;Keep the change.",
+    "可以|給|我|收據|嗎|？;kěyǐ gěi wǒ shōujù ma?;Could I have a receipt?",
+    "*司機|大哥|，|前面|停|就好|。;sījī dàgē, qiánmiàn tíng jiù hǎo.;Just stop up ahead, thanks.",
+    "*我|叫|了|一|台|小黃|。;wǒ jiào le yì tái xiǎohuáng.;I've called a taxi."
+  ],
+  grammar: [
+    { t: "麻煩 + place / verb", en: "A polite way to ask for something: 麻煩到機場 = to the airport, please.", ex: ["麻煩到松山機場。"] },
+    { t: "從…來的", en: "Where someone comes from; 是…的 stresses the detail.", ex: ["你從哪裡來的？"] },
+    { t: "順便", en: "“While I'm at it”.", ex: ["來看朋友，順便學中文。"] },
+    { t: "不用…了", en: "“No need to … (any more)”.", ex: ["不用找了。"] }
+  ],
+  roleplay: [
+    { npc: "你好，要去哪裡？;nǐ hǎo, yào qù nǎlǐ?;Hello — where to?", expect: [["到"], ["去"], ["麻煩"]], hint: "麻煩到台北車站。;máfan dào Táiběi chēzhàn.;Taipei Main Station, please.", ok: "好，請繫好安全帶。;hǎo, qǐng jì hǎo ānquándài.;OK, please fasten your seat belt." },
+    { npc: "你趕時間嗎？;nǐ gǎn shíjiān ma?;Are you in a hurry?", expect: [["趕"], ["不"]], hint: "不趕，慢慢開就好。;bù gǎn, mànmàn kāi jiù hǎo.;No hurry — take your time.", ok: "好。;hǎo.;OK." },
+    { npc: "到了，一共兩百元。;dào le, yígòng liǎngbǎi yuán.;Here we are — 200 dollars.", expect: [["給"], ["收據"], ["謝謝"], ["好"]], hint: "好，給你。可以給我收據嗎？;hǎo, gěi nǐ. kěyǐ gěi wǒ shōujù ma?;Here you are. Could I have a receipt?", ok: "收據給你，謝謝！;shōujù gěi nǐ, xièxie!;Here's your receipt, thanks!" }
+  ]
+},
+{
+  id: 1008, track: "tw", num: 8, zh: "看醫生", py: "kàn yīshēng", en: "At the clinic",
+  goal: "Register at a clinic, describe symptoms, and understand how to take medicine.",
+  dialogue: [
+    ["護士", "你好，請問是初診嗎？", "nǐ hǎo, qǐngwèn shì chūzhěn ma?", "Hello — is this your first visit?"],
+    ["大衛", "對，我第一次來。", "duì, wǒ dì yī cì lái.", "Yes, it's my first time."],
+    ["護士", "請給我健保卡或護照，先填這張表。", "qǐng gěi wǒ jiànbǎokǎ huò hùzhào, xiān tián zhè zhāng biǎo.", "Please give me your health card or passport, and fill in this form first."],
+    ["大衛", "好，填好了。", "hǎo, tián hǎo le.", "OK, done."],
+    ["醫生", "你哪裡不舒服？", "nǐ nǎlǐ bù shūfú?", "What seems to be the trouble?"],
+    ["大衛", "我昨天開始咳嗽，喉嚨很痛，還有一點流鼻水。", "wǒ zuótiān kāishǐ késòu, hóulóng hěn tòng, hái yǒu yìdiǎn liú bíshuǐ.", "I started coughing yesterday, my throat's very sore, and I've got a bit of a runny nose."],
+    ["醫生", "有沒有發燒？", "yǒu méiyǒu fāshāo?", "Any temperature?"],
+    ["大衛", "好像沒有。", "hǎoxiàng méiyǒu.", "I don't think so."],
+    ["醫生", "我看一下……喉嚨有點發炎。我開三天的藥給你，一天吃三次，飯後吃。", "wǒ kàn yíxià…… hóulóng yǒudiǎn fāyán. wǒ kāi sān tiān de yào gěi nǐ, yì tiān chī sān cì, fàn hòu chī.", "Let me have a look… your throat's a little inflamed. I'll give you three days of medicine — three times a day, after meals."],
+    ["大衛", "需要打針嗎？", "xūyào dǎzhēn ma?", "Do I need an injection?"],
+    ["醫生", "不用。多喝溫水，早點睡，三天後如果還沒好，再回來看。", "bú yòng. duō hē wēnshuǐ, zǎo diǎn shuì, sān tiān hòu rúguǒ hái méi hǎo, zài huílái kàn.", "No. Drink plenty of warm water, get an early night, and if you're not better in three days, come back."],
+    ["大衛", "好，謝謝醫生。", "hǎo, xièxie yīshēng.", "OK, thank you, doctor."]
+  ],
+  vocab: [
+    "護士|hùshì|nurse|",
+    "初診|chūzhěn|first visit (to a clinic)|",
+    "健保卡|jiànbǎokǎ|health insurance card|",
+    "護照|hùzhào|passport|",
+    "填|tián|to fill in|",
+    "表|biǎo|form|",
+    "咳嗽|késòu|to cough|",
+    "流鼻水|liú bíshuǐ|runny nose|Taiwan word; mainland China says 流鼻涕.",
+    "發炎|fāyán|inflamed|",
+    "開藥|kāi yào|to prescribe medicine|",
+    "飯後|fàn hòu|after meals|",
+    "打針|dǎzhēn|to have an injection|",
+    "溫水|wēnshuǐ|warm water|",
+    "早點|zǎo diǎn|a bit earlier|"
+  ],
+  tw: [
+    "掛號費|guàhàofèi|registration fee|",
+    "部分負擔|bùfèn fùdān|co-payment|With NHI a clinic visit usually costs only a few hundred dollars.",
+    "藥袋|yàodài|medicine envelope|The instructions are printed on the bag.",
+    "看診號碼|kànzhěn hàomǎ|consultation number|Watch the screen for your number.",
+    "喉嚨沙啞|hóulóng shāyǎ|hoarse voice|",
+    "多喝溫水|duō hē wēnshuǐ|drink warm water|Taiwanese advice for almost any illness!"
+  ],
+  sentences: [
+    "請問|是|初診|嗎|？;qǐngwèn shì chūzhěn ma?;Is this your first visit?",
+    "先|填|這|張|表|。;xiān tián zhè zhāng biǎo.;Fill in this form first.",
+    "你|哪裡|不|舒服|？;nǐ nǎlǐ bù shūfú?;What seems to be the trouble?",
+    "我|昨天|開始|咳嗽|。;wǒ zuótiān kāishǐ késòu.;I started coughing yesterday.",
+    "有沒有|發燒|？;yǒu méiyǒu fāshāo?;Any temperature?",
+    "一|天|吃|三|次|，|飯後|吃|。;yì tiān chī sān cì, fàn hòu chī.;Three times a day, after meals.",
+    "如果|還|沒|好|，|再|回來|看|。;rúguǒ hái méi hǎo, zài huílái kàn.;If you're not better, come back.",
+    "*我|要|掛號|。;wǒ yào guàhào.;I'd like to register to see the doctor.",
+    "*藥|一|天|吃|幾|次|？;yào yì tiān chī jǐ cì?;How many times a day do I take the medicine?"
+  ],
+  grammar: [
+    { t: "開始 + verb", en: "“Start …-ing”.", ex: ["我昨天開始咳嗽。"] },
+    { t: "還有一點…", en: "“And a bit of … too”.", ex: ["還有一點流鼻水。"] },
+    { t: "Time period + 吃 + number + 次", en: "How often: 一天吃三次 = three times a day.", ex: ["一天吃三次，飯後吃。"] },
+    { t: "還沒 + verb / adjective", en: "“Not … yet”: 還沒好 = not better yet.", ex: ["三天後如果還沒好，再回來看。"] }
+  ],
+  roleplay: [
+    { npc: "你哪裡不舒服？;nǐ nǎlǐ bù shūfú?;What seems to be the trouble?", expect: [["痛"], ["咳嗽"], ["不舒服"], ["發燒"], ["鼻水"]], hint: "我喉嚨很痛，還有點咳嗽。;wǒ hóulóng hěn tòng, hái yǒu diǎn késòu.;My throat's sore and I've got a bit of a cough.", ok: "我看一下。;wǒ kàn yíxià.;Let me have a look." },
+    { npc: "什麼時候開始的？;shénme shíhòu kāishǐ de?;When did it start?", expect: [["昨天"], ["前天"], ["開始"], ["天"], ["早上"], ["晚上"]], hint: "昨天開始的。;zuótiān kāishǐ de.;It started yesterday.", ok: "好，我開藥給你。;hǎo, wǒ kāi yào gěi nǐ.;OK, I'll give you some medicine." },
+    { npc: "藥一天吃三次，記得嗎？;yào yì tiān chī sān cì, jìde ma?;Three times a day — got that?", expect: [["記得"], ["三次"], ["好"], ["知道"]], hint: "記得，一天三次，飯後吃。;jìde, yì tiān sān cì, fàn hòu chī.;Yes — three times a day, after meals.", ok: "很好，多喝溫水喔！;hěn hǎo, duō hē wēnshuǐ o!;Good — drink plenty of warm water!" }
+  ]
+},
+{
+  id: 1009, track: "tw", num: 9, zh: "在郵局寄包裹", py: "zài yóujú jì bāoguǒ", en: "Posting a parcel",
+  goal: "Send a parcel home: contents, airmail or sea mail, how long, and filling in the form.",
+  dialogue: [
+    ["大衛", "你好，我想寄這個包裹到英國。", "nǐ hǎo, wǒ xiǎng jì zhège bāoguǒ dào Yīngguó.", "Hello, I'd like to send this parcel to the UK."],
+    ["職員", "裡面是什麼東西？", "lǐmiàn shì shénme dōngxi?", "What's inside?"],
+    ["大衛", "是茶葉和一些衣服，送給家人的。", "shì cháyè hé yìxiē yīfú, sòng gěi jiārén de.", "Tea leaves and some clothes — presents for my family."],
+    ["職員", "要寄航空還是海運？航空比較快，海運比較便宜。", "yào jì hángkōng háishì hǎiyùn? hángkōng bǐjiào kuài, hǎiyùn bǐjiào piányí.", "Airmail or sea mail? Air is quicker, sea is cheaper."],
+    ["大衛", "航空大概幾天會到？", "hángkōng dàgài jǐ tiān huì dào?", "Roughly how many days for airmail?"],
+    ["職員", "大概一到兩個星期。我先秤一下……兩公斤。", "dàgài yí dào liǎng ge xīngqí. wǒ xiān chèng yíxià…… liǎng gōngjīn.", "About one to two weeks. Let me weigh it first… two kilos."],
+    ["大衛", "那寄航空好了。", "nà jì hángkōng hǎo le.", "Airmail, then."],
+    ["職員", "好，請填這張單子，寫收件人的姓名、地址和電話。", "hǎo, qǐng tián zhè zhāng dānzi, xiě shōujiànrén de xìngmíng, dìzhǐ hé diànhuà.", "OK, please fill in this form — the recipient's name, address and phone number."],
+    ["大衛", "地址要寫英文嗎？", "dìzhǐ yào xiě Yīngwén ma?", "Should I write the address in English?"],
+    ["職員", "對，寫英文就可以。填好以後給我，我算一下運費。", "duì, xiě Yīngwén jiù kěyǐ. tián hǎo yǐhòu gěi wǒ, wǒ suàn yíxià yùnfèi.", "Yes, English is fine. Give it to me when you're done and I'll work out the postage."]
+  ],
+  vocab: [
+    "郵局|yóujú|post office|",
+    "寄|jì|to send, post|",
+    "包裹|bāoguǒ|parcel|",
+    "職員|zhíyuán|clerk|",
+    "裡面|lǐmiàn|inside|",
+    "茶葉|cháyè|tea leaves|",
+    "家人|jiārén|family|",
+    "航空|hángkōng|airmail|",
+    "海運|hǎiyùn|sea mail|",
+    "秤|chèng|to weigh|",
+    "公斤|gōngjīn|kilogram|",
+    "單子|dānzi|form, slip|",
+    "收件人|shōujiànrén|recipient|",
+    "姓名|xìngmíng|full name|",
+    "地址|dìzhǐ|address|",
+    "運費|yùnfèi|postage|",
+    "算|suàn|to calculate|"
+  ],
+  tw: [
+    "掛號信|guàhàoxìn|registered letter|",
+    "寄件人|jìjiànrén|sender|",
+    "超商取貨|chāoshāng qǔhuò|collect at a convenience store|Online orders are often collected at 7-Eleven.",
+    "宅配|zháipèi|home delivery|",
+    "郵遞區號|yóudì qūhào|postcode|",
+    "抽號碼牌|chōu hàomǎpái|take a queue number|"
+  ],
+  sentences: [
+    "我|想|寄|這|個|包裹|到|英國|。;wǒ xiǎng jì zhège bāoguǒ dào Yīngguó.;I'd like to send this parcel to the UK.",
+    "裡面|是|什麼|東西|？;lǐmiàn shì shénme dōngxi?;What's inside?",
+    "要|寄|航空|還是|海運|？;yào jì hángkōng háishì hǎiyùn?;Airmail or sea mail?",
+    "航空|比較|快|，|海運|比較|便宜|。;hángkōng bǐjiào kuài, hǎiyùn bǐjiào piányí.;Air is quicker, sea is cheaper.",
+    "大概|幾|天|會|到|？;dàgài jǐ tiān huì dào?;Roughly how many days will it take?",
+    "請|填|這|張|單子|。;qǐng tián zhè zhāng dānzi.;Please fill in this form.",
+    "地址|要|寫|英文|嗎|？;dìzhǐ yào xiě Yīngwén ma?;Should I write the address in English?",
+    "*我|要|寄|掛號信|。;wǒ yào jì guàhàoxìn.;I'd like to send a registered letter.",
+    "*我|的|包裹|在|超商|取貨|。;wǒ de bāoguǒ zài chāoshāng qǔhuò.;I'm collecting my parcel at the convenience store."
+  ],
+  grammar: [
+    { t: "寄 + thing + 到 + place", en: "Send something to somewhere.", ex: ["我想寄這個包裹到英國。"] },
+    { t: "A 比較…，B 比較…", en: "Compare two options.", ex: ["航空比較快，海運比較便宜。"] },
+    { t: "…好了", en: "Making a decision: “… then (I'll do that)”.", ex: ["那寄航空好了。"] },
+    { t: "是…的", en: "Explains purpose: 送給家人的 = (they're) for my family.", ex: ["是茶葉和一些衣服，送給家人的。"] }
+  ],
+  roleplay: [
+    { npc: "你要寄什麼？;nǐ yào jì shénme?;What would you like to send?", expect: [["寄"], ["包裹"], ["信"]], hint: "我想寄一個包裹到英國。;wǒ xiǎng jì yí ge bāoguǒ dào Yīngguó.;A parcel to the UK, please.", ok: "好，裡面是什麼？;hǎo, lǐmiàn shì shénme?;OK, what's inside?" },
+    { npc: "要寄航空還是海運？;yào jì hángkōng háishì hǎiyùn?;Airmail or sea mail?", expect: [["航空"], ["海運"]], hint: "航空，比較快。;hángkōng, bǐjiào kuài.;Airmail — it's quicker.", ok: "好，請填這張單子。;hǎo, qǐng tián zhè zhāng dānzi.;OK, please fill in this form." },
+    { npc: "地址寫好了嗎？;dìzhǐ xiě hǎo le ma?;Have you written the address?", expect: [["好了"], ["寫好"], ["還沒"], ["好"]], hint: "寫好了，給你。;xiě hǎo le, gěi nǐ.;Done — here you are.", ok: "謝謝，我算一下運費。;xièxie, wǒ suàn yíxià yùnfèi.;Thanks, I'll work out the postage." }
+  ]
+},
+{
+  id: 1010, track: "tw", num: 10, zh: "交新朋友", py: "jiāo xīn péngyǒu", en: "Making a new friend",
+  goal: "Small talk with a local: where you're from, how long you've been here, and swapping LINE.",
+  dialogue: [
+    ["小美", "你好，我叫小美。你是第一次來台灣嗎？", "nǐ hǎo, wǒ jiào Xiǎoměi. nǐ shì dì yī cì lái Táiwān ma?", "Hi, I'm Xiaomei. Is this your first time in Taiwan?"],
+    ["大衛", "不是，這是第二次了。我叫大衛，從倫敦來的。", "bú shì, zhè shì dì èr cì le. wǒ jiào Dàwèi, cóng Lúndūn lái de.", "No, it's my second time. I'm David, from London."],
+    ["小美", "你來台灣多久了？", "nǐ lái Táiwān duō jiǔ le?", "How long have you been in Taiwan?"],
+    ["大衛", "快一個月了。", "kuài yí ge yuè le.", "Nearly a month."],
+    ["小美", "你最喜歡台灣的什麼？", "nǐ zuì xǐhuān Táiwān de shénme?", "What do you like most about Taiwan?"],
+    ["大衛", "我最喜歡這裡的小吃，還有人很友善。", "wǒ zuì xǐhuān zhèlǐ de xiǎochī, hái yǒu rén hěn yǒushàn.", "The street food most of all — and people are so friendly."],
+    ["小美", "你的中文怎麼這麼好？在哪裡學的？", "nǐ de zhōngwén zěnme zhème hǎo? zài nǎlǐ xué de?", "How is your Chinese so good? Where did you learn it?"],
+    ["大衛", "我在倫敦跟一位台灣老師學的，每個星期上一次課。", "wǒ zài Lúndūn gēn yí wèi Táiwān lǎoshī xué de, měi ge xīngqí shàng yí cì kè.", "In London, from a Taiwanese teacher — one lesson a week."],
+    ["小美", "好厲害！我們加個LINE吧，有空可以一起去爬山。", "hǎo lìhài! wǒmen jiā ge LINE ba, yǒu kòng kěyǐ yìqǐ qù páshān.", "Impressive! Let's add each other on LINE — when you're free we can go hiking."],
+    ["大衛", "好啊！我掃你的QR code。", "hǎo a! wǒ sǎo nǐ de QR code.", "Sure! I'll scan your QR code."],
+    ["小美", "那我們再約時間！", "nà wǒmen zài yuē shíjiān!", "Let's fix a time, then!"]
+  ],
+  vocab: [
+    "交朋友|jiāo péngyǒu|to make friends|",
+    "第一次|dì yī cì|the first time|",
+    "從…來|cóng… lái|to come from|",
+    "多久|duō jiǔ|how long|",
+    "快…了|kuài… le|nearly|",
+    "友善|yǒushàn|friendly|",
+    "這麼|zhème|so (this much)|",
+    "位|wèi|(polite measure word for people)|",
+    "加LINE|jiā LINE|to add someone on LINE|",
+    "有空|yǒu kòng|to be free|",
+    "爬山|páshān|to go hiking|Taipei has trails a short MRT ride away.",
+    "掃|sǎo|to scan|",
+    "約|yuē|to arrange to meet|"
+  ],
+  tw: [
+    "你吃飽了嗎？|nǐ chī bǎo le ma?|have you eaten? (greeting)|Older people often greet you this way.",
+    "真的假的？|zhēn de jiǎ de?|really? no way!|",
+    "超好吃|chāo hǎochī|super tasty|超 = super, used everywhere.",
+    "改天|gǎitiān|another day|",
+    "下次見|xià cì jiàn|see you next time|",
+    "揪團|jiū tuán|get a group together (for an outing)|Taiwan slang."
+  ],
+  sentences: [
+    "你|是|第一次|來|台灣|嗎|？;nǐ shì dì yī cì lái Táiwān ma?;Is this your first time in Taiwan?",
+    "我|是|從|倫敦|來|的|。;wǒ shì cóng Lúndūn lái de.;I'm from London.",
+    "你|來|台灣|多久|了|？;nǐ lái Táiwān duō jiǔ le?;How long have you been in Taiwan?",
+    "快|一|個|月|了|。;kuài yí ge yuè le.;Nearly a month.",
+    "你|最|喜歡|台灣|的|什麼|？;nǐ zuì xǐhuān Táiwān de shénme?;What do you like most about Taiwan?",
+    "我們|加|個|LINE|吧|！;wǒmen jiā ge LINE ba!;Let's add each other on LINE!",
+    "有空|可以|一起|去|爬山|。;yǒu kòng kěyǐ yìqǐ qù páshān.;When we're free we can go hiking together.",
+    "*真的假的|？|好|厲害|！;zhēn de jiǎ de? hǎo lìhài!;No way! That's amazing!",
+    "*那|我們|改天|再|約|！;nà wǒmen gǎitiān zài yuē!;Let's arrange another day, then!"
+  ],
+  grammar: [
+    { t: "是…的", en: "Gives details about a past event (where, how, when).", ex: ["我是從倫敦來的。", "在哪裡學的？"] },
+    { t: "Duration + 了", en: "How long so far: 多久了？ — 快一個月了.", ex: ["你來台灣多久了？", "快一個月了。"] },
+    { t: "怎麼這麼 + adjective", en: "“How come it's so …!” — surprise or a compliment.", ex: ["你的中文怎麼這麼好？"] },
+    { t: "Verb + 個 + object + 吧", en: "A casual, light suggestion.", ex: ["我們加個LINE吧。"] }
+  ],
+  roleplay: [
+    { npc: "你是從哪裡來的？;nǐ shì cóng nǎlǐ lái de?;Where are you from?", expect: [["從"], ["來"], ["英國"], ["倫敦"]], hint: "我是從英國來的。;wǒ shì cóng Yīngguó lái de.;I'm from the UK.", ok: "歡迎你！;huānyíng nǐ!;Welcome!" },
+    { npc: "你來台灣多久了？;nǐ lái Táiwān duō jiǔ le?;How long have you been in Taiwan?", expect: [["了"], ["天"], ["月"], ["年"], ["星期"]], hint: "快一個月了。;kuài yí ge yuè le.;Nearly a month.", ok: "時間過得好快！;shíjiān guò de hǎo kuài!;Time flies!" },
+    { npc: "我們加個LINE吧！;wǒmen jiā ge LINE ba!;Let's add each other on LINE!", expect: [["好"], ["加"], ["掃"]], hint: "好啊！我掃你的QR code。;hǎo a! wǒ sǎo nǐ de QR code.;Sure! I'll scan your QR code.", ok: "太好了，改天一起去爬山！;tài hǎo le, gǎitiān yìqǐ qù páshān!;Great — let's go hiking some time!" }
+  ]
+}
+);
+
+// Easy News (簡易新聞) — practice news reports about everyday life in Taiwan, written for learners.
+// track: "news", ids from 2001. Extra field quiz: [{ q: "中文;English", opts: ["中文;English", …], a: index }].
+// practice: true marks a written-for-learners report (not a real news story).
+EXTRAS.push(
+{
+  id: 2001, track: "news", num: 1, practice: true, zh: "颱風要來了", py: "táifēng yào lái le", en: "A typhoon is on the way",
+  goal: "News words for weather warnings, typhoon days off and staying safe.",
+  dialogue: [
+    ["主播", "各位觀眾晚安，歡迎收看今天的新聞。", "gèwèi guānzhòng wǎn'ān, huānyíng shōukàn jīntiān de xīnwén.", "Good evening, and welcome to today's news."],
+    ["主播", "今年的第一個颱風，明天早上會靠近台灣東部。", "jīnnián de dì yī ge táifēng, míngtiān zǎoshàng huì kàojìn Táiwān dōngbù.", "This year's first typhoon will approach eastern Taiwan tomorrow morning."],
+    ["主播", "氣象署說，風雨會越來越大，請大家不要去海邊和山上。", "qìxiàngshǔ shuō, fēngyǔ huì yuè lái yuè dà, qǐng dàjiā bú yào qù hǎibiān hé shān shàng.", "The weather service says the wind and rain will keep getting stronger, and asks people to stay away from the coast and the mountains."],
+    ["主播", "很多縣市已經宣布，明天停班停課。", "hěn duō xiànshì yǐjīng xuānbù, míngtiān tíngbān tíngkè.", "Many cities and counties have already announced that work and school are cancelled tomorrow."],
+    ["主播", "今天晚上，超市裡很多人在買水、泡麵和麵包。", "jīntiān wǎnshàng, chāoshì lǐ hěn duō rén zài mǎi shuǐ, pàomiàn hé miànbāo.", "This evening, supermarkets were full of people buying water, instant noodles and bread."],
+    ["主播", "有民眾說：「放颱風假很開心，可是也要注意安全。」", "yǒu mínzhòng shuō: “fàng táifēngjià hěn kāixīn, kěshì yě yào zhùyì ānquán.”", "One member of the public said: “A typhoon day off is nice, but we have to stay safe too.”"],
+    ["主播", "氣象署提醒，颱風天請待在家裡，把窗戶關好。", "qìxiàngshǔ tíxǐng, táifēng tiān qǐng dāi zài jiālǐ, bǎ chuānghù guān hǎo.", "The weather service reminds everyone to stay at home on typhoon days and shut their windows properly."]
+  ],
+  quiz: [
+    { q: "颱風什麼時候會靠近台灣？;When will the typhoon approach Taiwan?", opts: ["明天早上;Tomorrow morning", "今天晚上;This evening", "下個星期;Next week"], a: 0 },
+    { q: "明天很多人不用做什麼？;What don't many people have to do tomorrow?", opts: ["上班、上課;Go to work or school", "買東西;Go shopping", "關窗戶;Shut the windows"], a: 0 },
+    { q: "超市裡的人在買什麼？;What are people buying at the supermarket?", opts: ["水和泡麵;Water and instant noodles", "衣服和鞋子;Clothes and shoes", "蛋糕和汽水;Cake and fizzy drinks"], a: 0 }
+  ],
+  vocab: [
+    "各位|gèwèi|everyone (formal)|",
+    "觀眾|guānzhòng|viewers|",
+    "收看|shōukàn|to watch (a programme)|",
+    "新聞|xīnwén|news|",
+    "颱風|táifēng|typhoon|",
+    "靠近|kàojìn|to approach|",
+    "東部|dōngbù|the east|",
+    "氣象署|qìxiàngshǔ|Central Weather Administration|",
+    "越來越|yuè lái yuè|more and more|",
+    "宣布|xuānbù|to announce|",
+    "停班停課|tíngbān tíngkè|work and school cancelled|",
+    "泡麵|pàomiàn|instant noodles|",
+    "民眾|mínzhòng|member of the public|",
+    "注意|zhùyì|to pay attention to|",
+    "安全|ānquán|safety|",
+    "提醒|tíxǐng|to remind|",
+    "待|dāi|to stay|"
+  ],
+  tw: [
+    "颱風假|táifēngjià|typhoon day off|Announced the evening before by each city or county.",
+    "停電|tíngdiàn|power cut|",
+    "防颱|fángtái|typhoon preparation|",
+    "淹水|yānshuǐ|flooding|",
+    "風雨很大|fēngyǔ hěn dà|strong wind and rain|"
+  ],
+  sentences: [
+    "颱風|明天|早上|會|靠近|台灣|。;táifēng míngtiān zǎoshàng huì kàojìn Táiwān.;The typhoon will approach Taiwan tomorrow morning.",
+    "風雨|會|越來越|大|。;fēngyǔ huì yuè lái yuè dà.;The wind and rain will keep getting stronger.",
+    "明天|停班|停課|。;míngtiān tíngbān tíngkè.;Work and school are cancelled tomorrow.",
+    "很多|人|在|買|水|和|泡麵|。;hěn duō rén zài mǎi shuǐ hé pàomiàn.;Lots of people are buying water and instant noodles.",
+    "颱風天|請|待|在|家裡|。;táifēng tiān qǐng dāi zài jiālǐ.;Please stay at home on typhoon days.",
+    "請|把|窗戶|關好|。;qǐng bǎ chuānghù guān hǎo.;Please shut the windows properly.",
+    "*明天|放|颱風假|嗎|？;míngtiān fàng táifēngjià ma?;Is tomorrow a typhoon day off?"
+  ],
+  grammar: [
+    { t: "越來越 + adjective", en: "“More and more …”.", ex: ["風雨會越來越大。"] },
+    { t: "把 + object + verb + 好", en: "Do something properly / completely: 把窗戶關好 = shut the windows properly.", ex: ["把窗戶關好。"] },
+    { t: "News openings", en: "各位觀眾晚安 is how evening news begins; 歡迎收看 = welcome to (the programme).", ex: ["各位觀眾晚安，歡迎收看今天的新聞。"] }
+  ],
+  roleplay: [
+    { npc: "你看新聞了嗎？颱風要來了！;nǐ kàn xīnwén le ma? táifēng yào lái le!;Did you see the news? A typhoon's coming!", expect: [["看"], ["知道"], ["沒"]], hint: "看了，明天放颱風假嗎？;kàn le, míngtiān fàng táifēngjià ma?;Yes — is tomorrow a typhoon day off?", ok: "對，明天停班停課。;duì, míngtiān tíngbān tíngkè.;Yes, no work or school tomorrow." },
+    { npc: "你家有沒有準備水和吃的？;nǐ jiā yǒu méiyǒu zhǔnbèi shuǐ hé chī de?;Have you got water and food in?", expect: [["有"], ["沒"], ["準備"], ["買"]], hint: "還沒，我等一下去超市買。;hái méi, wǒ děng yíxià qù chāoshì mǎi.;Not yet — I'll pop to the supermarket in a bit.", ok: "快去吧，人很多喔！;kuài qù ba, rén hěn duō o!;Go now — it's really busy!" },
+    { npc: "颱風天你要做什麼？;táifēng tiān nǐ yào zuò shénme?;What will you do on the typhoon day?", expect: [["在家"], ["看"], ["睡"], ["吃"], ["玩"], ["做"]], hint: "我要在家看電視，吃泡麵。;wǒ yào zài jiā kàn diànshì, chī pàomiàn.;Stay in, watch TV and eat instant noodles.", ok: "很好，注意安全喔！;hěn hǎo, zhùyì ānquán o!;Good plan — stay safe!" }
+  ]
+},
+{
+  id: 2002, track: "news", num: 2, practice: true, zh: "跨年看煙火", py: "kuànián kàn yānhuǒ", en: "New Year's Eve fireworks",
+  goal: "Talk about seeing in the New Year: crowds, countdowns, extra trains.",
+  dialogue: [
+    ["主播", "今天是十二月三十一日，很多人都在準備跨年。", "jīntiān shì shí'èr yuè sānshíyī rì, hěn duō rén dōu zài zhǔnbèi kuànián.", "Today is the 31st of December, and lots of people are getting ready to see in the New Year."],
+    ["主播", "台北101附近從下午開始，就有很多民眾在等煙火。", "Táiběi yīlíngyī fùjìn cóng xiàwǔ kāishǐ, jiù yǒu hěn duō mínzhòng zài děng yānhuǒ.", "Since the afternoon, crowds have been waiting near Taipei 101 for the fireworks."],
+    ["主播", "晚上十二點，大家會一起倒數：「五、四、三、二、一，新年快樂！」", "wǎnshàng shí'èr diǎn, dàjiā huì yìqǐ dàoshǔ: “wǔ, sì, sān, èr, yī, xīnnián kuàilè!”", "At midnight everyone will count down together: “Five, four, three, two, one — Happy New Year!”"],
+    ["主播", "煙火只有幾分鐘，可是非常漂亮，每年都吸引很多外國遊客。", "yānhuǒ zhǐ yǒu jǐ fēnzhōng, kěshì fēicháng piàoliàng, měi nián dōu xīyǐn hěn duō wàiguó yóukè.", "The fireworks last only a few minutes, but they're stunning and attract lots of foreign visitors every year."],
+    ["主播", "捷運今天晚上會加開班次，方便大家回家。", "jiéyùn jīntiān wǎnshàng huì jiākāi bāncì, fāngbiàn dàjiā huí jiā.", "The MRT will run extra trains tonight to help everyone get home."],
+    ["主播", "警察提醒，人很多的時候，要小心自己的東西，也不要推擠。", "jǐngchá tíxǐng, rén hěn duō de shíhòu, yào xiǎoxīn zìjǐ de dōngxi, yě bú yào tuījǐ.", "Police remind people to look after their belongings in the crowds, and not to push."]
+  ],
+  quiz: [
+    { q: "大家在哪裡等煙火？;Where are people waiting for the fireworks?", opts: ["台北101附近;Near Taipei 101", "台北車站;Taipei Main Station", "松山機場;Songshan Airport"], a: 0 },
+    { q: "大家幾點一起倒數？;What time does everyone count down?", opts: ["晚上十二點;Midnight", "下午五點;5 p.m.", "早上八點;8 a.m."], a: 0 },
+    { q: "捷運今天晚上會怎麼樣？;What will the MRT do tonight?", opts: ["加開班次;Run extra trains", "停駛;Stop running", "提早關門;Close early"], a: 0 }
+  ],
+  vocab: [
+    "跨年|kuànián|to see in the New Year|",
+    "煙火|yānhuǒ|fireworks|",
+    "附近|fùjìn|near, nearby|",
+    "倒數|dàoshǔ|to count down|",
+    "新年快樂|xīnnián kuàilè|Happy New Year|",
+    "吸引|xīyǐn|to attract|",
+    "遊客|yóukè|tourist, visitor|",
+    "加開|jiākāi|to add (extra services)|",
+    "班次|bāncì|(train / bus) services|",
+    "方便|fāngbiàn|convenient; to make it easy|",
+    "警察|jǐngchá|police|",
+    "小心|xiǎoxīn|to be careful|",
+    "推擠|tuījǐ|to push and shove|"
+  ],
+  tw: [
+    "跨年晚會|kuànián wǎnhuì|New Year's Eve concert|",
+    "人擠人|rén jǐ rén|packed with people|",
+    "新年新希望|xīnnián xīn xīwàng|New Year's resolution|",
+    "元旦|Yuándàn|New Year's Day|A public holiday in Taiwan.",
+    "卡位|kǎwèi|bag a good spot|"
+  ],
+  sentences: [
+    "很多|人|在|準備|跨年|。;hěn duō rén zài zhǔnbèi kuànián.;Lots of people are getting ready to see in the New Year.",
+    "大家|在|等|煙火|。;dàjiā zài děng yānhuǒ.;Everyone's waiting for the fireworks.",
+    "晚上|十二|點|，|大家|會|一起|倒數|。;wǎnshàng shí'èr diǎn, dàjiā huì yìqǐ dàoshǔ.;At midnight everyone counts down together.",
+    "煙火|非常|漂亮|。;yānhuǒ fēicháng piàoliàng.;The fireworks are stunning.",
+    "捷運|會|加開|班次|。;jiéyùn huì jiākāi bāncì.;The MRT will run extra trains.",
+    "要|小心|自己|的|東西|。;yào xiǎoxīn zìjǐ de dōngxi.;Look after your belongings.",
+    "*新年|快樂|！|你|的|新年|新|希望|是|什麼|？;xīnnián kuàilè! nǐ de xīnnián xīn xīwàng shì shénme?;Happy New Year! What's your resolution?"
+  ],
+  grammar: [
+    { t: "從…開始，就…", en: "“Ever since …, already …”.", ex: ["從下午開始，就有很多民眾在等煙火。"] },
+    { t: "…的時候", en: "“When …”.", ex: ["人很多的時候，要小心自己的東西。"] },
+    { t: "方便 + someone + verb", en: "Make it easy for someone to do something.", ex: ["方便大家回家。"] }
+  ],
+  roleplay: [
+    { npc: "你今年要去哪裡跨年？;nǐ jīnnián yào qù nǎlǐ kuànián?;Where are you seeing in the New Year?", expect: [["去"], ["在家"], ["跨年"], ["看"]], hint: "我要去101看煙火。;wǒ yào qù yīlíngyī kàn yānhuǒ.;I'm going to watch the fireworks at 101.", ok: "人會很多喔，早點去！;rén huì hěn duō o, zǎo diǎn qù!;It'll be packed — go early!" },
+    { npc: "你的新年新希望是什麼？;nǐ de xīnnián xīn xīwàng shì shénme?;What's your New Year's resolution?", expect: [["希望"], ["想"], ["要"]], hint: "我希望中文越來越好。;wǒ xīwàng zhōngwén yuè lái yuè hǎo.;I hope my Chinese keeps getting better.", ok: "一定可以的！加油！;yídìng kěyǐ de! jiāyóu!;You definitely can! Keep going!" },
+    { npc: "新年快樂！;xīnnián kuàilè!;Happy New Year!", expect: [["新年快樂"], ["快樂"]], hint: "新年快樂！;xīnnián kuàilè!;Happy New Year!", ok: "新的一年也請多多指教！;xīn de yì nián yě qǐng duōduō zhǐjiào!;Here's to another year together!" }
+  ]
+},
+{
+  id: 2003, track: "news", num: 3, practice: true, zh: "中秋節烤肉", py: "Zhōngqiūjié kǎoròu", en: "Mid-Autumn barbecues",
+  goal: "Festival customs: barbecues, mooncakes, pomelos — and taking your rubbish home.",
+  dialogue: [
+    ["主播", "這個週末是中秋節，很多家庭會一起烤肉、賞月。", "zhège zhōumò shì Zhōngqiūjié, hěn duō jiātíng huì yìqǐ kǎoròu, shǎng yuè.", "This weekend is the Mid-Autumn Festival, and many families will get together to barbecue and admire the moon."],
+    ["主播", "在台灣，中秋節烤肉已經變成很多人的習慣。", "zài Táiwān, Zhōngqiūjié kǎoròu yǐjīng biànchéng hěn duō rén de xíguàn.", "In Taiwan, a Mid-Autumn barbecue has become a habit for many people."],
+    ["主播", "這幾天，超市的烤肉醬和木炭都賣得很好。", "zhè jǐ tiān, chāoshì de kǎoròujiàng hé mùtàn dōu mài de hěn hǎo.", "Supermarkets have been selling lots of barbecue sauce and charcoal over the past few days."],
+    ["主播", "除了烤肉，大家也會吃月餅和柚子。", "chúle kǎoròu, dàjiā yě huì chī yuèbǐng hé yòuzi.", "Besides barbecues, people also eat mooncakes and pomelos."],
+    ["主播", "有小朋友說，他最喜歡把柚子皮戴在頭上當帽子。", "yǒu xiǎopéngyǒu shuō, tā zuì xǐhuān bǎ yòuzi pí dài zài tóu shàng dāng màozi.", "One child said his favourite thing is wearing the pomelo peel on his head as a hat."],
+    ["主播", "環保局提醒，烤肉以後要把垃圾帶走，也要注意用火安全。", "huánbǎojú tíxǐng, kǎoròu yǐhòu yào bǎ lèsè dàizǒu, yě yào zhùyì yòng huǒ ānquán.", "The environmental protection bureau reminds people to take their rubbish with them after barbecuing, and to be careful with fire."]
+  ],
+  quiz: [
+    { q: "中秋節很多家庭會做什麼？;What do many families do at Mid-Autumn?", opts: ["烤肉、賞月;Barbecue and admire the moon", "放煙火;Let off fireworks", "去海邊游泳;Swim at the beach"], a: 0 },
+    { q: "中秋節大家會吃什麼水果？;Which fruit do people eat at Mid-Autumn?", opts: ["柚子;Pomelo", "草莓;Strawberries", "香蕉;Bananas"], a: 0 },
+    { q: "烤肉以後要做什麼？;What should you do after a barbecue?", opts: ["把垃圾帶走;Take your rubbish with you", "去買月餅;Go and buy mooncakes", "把柚子皮戴在頭上;Wear pomelo peel on your head"], a: 0 }
+  ],
+  vocab: [
+    "週末|zhōumò|weekend|",
+    "中秋節|Zhōngqiūjié|Mid-Autumn Festival|",
+    "家庭|jiātíng|family, household|",
+    "烤肉|kǎoròu|to barbecue; barbecue|",
+    "賞月|shǎng yuè|to admire the moon|",
+    "習慣|xíguàn|habit, custom|",
+    "烤肉醬|kǎoròujiàng|barbecue sauce|",
+    "木炭|mùtàn|charcoal|",
+    "賣|mài|to sell|",
+    "月餅|yuèbǐng|mooncake|",
+    "柚子|yòuzi|pomelo|",
+    "皮|pí|peel, skin|",
+    "戴|dài|to wear (on the head)|",
+    "當|dāng|as|",
+    "帽子|màozi|hat|",
+    "垃圾|lèsè|rubbish|Taiwan says lèsè; mainland China lājī."
+  ],
+  tw: [
+    "中秋節快樂|Zhōngqiūjié kuàilè|Happy Mid-Autumn Festival|",
+    "一家烤肉萬家香|yì jiā kǎoròu wàn jiā xiāng|“one family barbecues, the whole street smells it”|A famous 1980s sauce advert slogan, often credited with starting the custom.",
+    "蛋黃酥|dànhuángsū|egg-yolk pastry|",
+    "文旦|wéndàn|Wendan pomelo|Taiwan's favourite Mid-Autumn pomelo.",
+    "連假|liánjià|long weekend|"
+  ],
+  sentences: [
+    "這個|週末|是|中秋節|。;zhège zhōumò shì Zhōngqiūjié.;This weekend is the Mid-Autumn Festival.",
+    "很多|家庭|會|一起|烤肉|。;hěn duō jiātíng huì yìqǐ kǎoròu.;Many families barbecue together.",
+    "烤肉醬|賣|得|很|好|。;kǎoròujiàng mài de hěn hǎo.;Barbecue sauce is selling well.",
+    "除了|烤肉|，|大家|也|會|吃|月餅|。;chúle kǎoròu, dàjiā yě huì chī yuèbǐng.;Besides barbecues, people eat mooncakes too.",
+    "他|把|柚子|皮|戴|在|頭|上|。;tā bǎ yòuzi pí dài zài tóu shàng.;He wears the pomelo peel on his head.",
+    "要|把|垃圾|帶走|。;yào bǎ lèsè dàizǒu.;Take your rubbish with you.",
+    "*中秋|連假|你|要|去|哪裡|烤肉|？;Zhōngqiū liánjià nǐ yào qù nǎlǐ kǎoròu?;Where are you barbecuing over the Mid-Autumn long weekend?"
+  ],
+  grammar: [
+    { t: "變成", en: "“Become”, for a change in what something is.", ex: ["中秋節烤肉已經變成很多人的習慣。"] },
+    { t: "Verb + 得 + 很好", en: "How well something is done: 賣得很好 = selling well.", ex: ["烤肉醬和木炭都賣得很好。"] },
+    { t: "把 + object + verb + 在 + place + 當…", en: "Put something somewhere as (something else).", ex: ["把柚子皮戴在頭上當帽子。"] }
+  ],
+  roleplay: [
+    { npc: "中秋節你要烤肉嗎？;Zhōngqiūjié nǐ yào kǎoròu ma?;Are you having a barbecue for Mid-Autumn?", expect: [["要"], ["烤肉"], ["不"], ["會"]], hint: "要啊，我跟朋友一起烤肉。;yào a, wǒ gēn péngyǒu yìqǐ kǎoròu.;Yes, with friends.", ok: "好棒，記得帶烤肉醬！;hǎo bàng, jìde dài kǎoròujiàng!;Brilliant — don't forget the sauce!" },
+    { npc: "你吃過月餅嗎？;nǐ chī guò yuèbǐng ma?;Have you ever had a mooncake?", expect: [["吃過"], ["沒"]], hint: "吃過，我最喜歡蛋黃酥。;chī guò, wǒ zuì xǐhuān dànhuángsū.;Yes — egg-yolk pastries are my favourite.", ok: "我也是！;wǒ yě shì!;Me too!" },
+    { npc: "英國有中秋節嗎？;Yīngguó yǒu Zhōngqiūjié ma?;Is there a Mid-Autumn Festival in the UK?", expect: [["沒有"], ["有"], ["英國"]], hint: "沒有，可是倫敦的中國城會慶祝。;méiyǒu, kěshì Lúndūn de Zhōngguóchéng huì qìngzhù.;No, but London's Chinatown celebrates it.", ok: "真有意思！;zhēn yǒu yìsi!;How interesting!" }
+  ]
+},
+{
+  id: 2004, track: "news", num: 4, practice: true, zh: "垃圾車來了", py: "lèsèchē lái le", en: "Here comes the rubbish truck",
+  goal: "Taiwan's musical rubbish trucks, recycling and food waste.",
+  dialogue: [
+    ["主播", "在台灣，很多城市的垃圾車會放音樂。", "zài Táiwān, hěn duō chéngshì de lèsèchē huì fàng yīnyuè.", "In Taiwan, rubbish trucks in many cities play music."],
+    ["主播", "最常聽到的是「給愛麗絲」和「少女的祈禱」。", "zuì cháng tīngdào de shì “Gěi Àilìsī” hé “Shàonǚ de Qídǎo”.", "The tunes you hear most are Für Elise and A Maiden's Prayer."],
+    ["主播", "聽到音樂，大家就要拿著垃圾出門，在路邊等垃圾車。", "tīngdào yīnyuè, dàjiā jiù yào názhe lèsè chūmén, zài lùbiān děng lèsèchē.", "When they hear the music, people head out with their rubbish and wait by the road for the truck."],
+    ["主播", "垃圾不能直接放在路邊，要自己丟上車。", "lèsè bù néng zhíjiē fàng zài lùbiān, yào zìjǐ diū shàng chē.", "You can't just leave rubbish on the street — you have to throw it onto the truck yourself."],
+    ["主播", "塑膠瓶、紙和鐵罐要做資源回收，廚餘也要分開。", "sùjiāopíng, zhǐ hé tiěguàn yào zuò zīyuán huíshōu, chúyú yě yào fēnkāi.", "Plastic bottles, paper and tins must be recycled, and food waste kept separate."],
+    ["主播", "很多外國人覺得很特別，可是這個方法讓街上更乾淨。", "hěn duō wàiguórén juéde hěn tèbié, kěshì zhège fāngfǎ ràng jiē shàng gèng gānjìng.", "Many foreigners find it unusual, but this system keeps the streets cleaner."]
+  ],
+  quiz: [
+    { q: "垃圾車會放什麼？;What does the rubbish truck play?", opts: ["音樂;Music", "新聞;The news", "廣告;Adverts"], a: 0 },
+    { q: "聽到音樂，大家要做什麼？;What do people do when they hear the music?", opts: ["拿垃圾出門;Take their rubbish out", "關窗戶;Shut the windows", "去睡覺;Go to bed"], a: 0 },
+    { q: "為什麼這個方法很好？;Why is this system good?", opts: ["街上更乾淨;The streets are cleaner", "音樂很好聽;The music is nice", "垃圾車很快;The truck is fast"], a: 0 }
+  ],
+  vocab: [
+    "城市|chéngshì|city|",
+    "垃圾車|lèsèchē|rubbish truck|",
+    "放音樂|fàng yīnyuè|to play music|",
+    "最常|zuì cháng|most often|",
+    "拿著|názhe|holding, carrying|",
+    "出門|chūmén|to go out|",
+    "路邊|lùbiān|roadside|",
+    "直接|zhíjiē|directly, just|",
+    "丟|diū|to throw|",
+    "塑膠瓶|sùjiāopíng|plastic bottle|",
+    "鐵罐|tiěguàn|tin, can|",
+    "資源回收|zīyuán huíshōu|recycling|",
+    "廚餘|chúyú|food waste|",
+    "方法|fāngfǎ|method, system|",
+    "讓|ràng|to make, let|",
+    "乾淨|gānjìng|clean|"
+  ],
+  tw: [
+    "倒垃圾|dào lèsè|take out the rubbish|",
+    "追垃圾車|zhuī lèsèchē|chase the rubbish truck|What you do when you're late!",
+    "專用垃圾袋|zhuānyòng lèsèdài|official rubbish bags|In Taipei you must buy special bags — the fee is in the price.",
+    "回收車|huíshōuchē|recycling truck|",
+    "分類|fēnlèi|to sort (rubbish)|"
+  ],
+  sentences: [
+    "垃圾車|會|放|音樂|。;lèsèchē huì fàng yīnyuè.;The rubbish truck plays music.",
+    "聽到|音樂|，|大家|就|要|出門|。;tīngdào yīnyuè, dàjiā jiù yào chūmén.;When they hear the music, people head out.",
+    "在|路邊|等|垃圾車|。;zài lùbiān děng lèsèchē.;Wait by the road for the rubbish truck.",
+    "垃圾|不|能|直接|放|在|路邊|。;lèsè bù néng zhíjiē fàng zài lùbiān.;You can't just leave rubbish on the street.",
+    "塑膠瓶|要|做|資源回收|。;sùjiāopíng yào zuò zīyuán huíshōu.;Plastic bottles must be recycled.",
+    "這個|方法|讓|街上|更|乾淨|。;zhège fāngfǎ ràng jiē shàng gèng gānjìng.;This system keeps the streets cleaner.",
+    "*我|要|去|倒|垃圾|了|！;wǒ yào qù dào lèsè le!;I'm off to take the rubbish out!"
+  ],
+  grammar: [
+    { t: "聽到…，就…", en: "“As soon as (you) hear …, (you) …”.", ex: ["聽到音樂，大家就要拿著垃圾出門。"] },
+    { t: "Verb + 著", en: "Doing something while holding / in a state: 拿著垃圾 = carrying the rubbish.", ex: ["拿著垃圾出門"] },
+    { t: "讓 + thing + adjective", en: "“Make … (more) …”.", ex: ["這個方法讓街上更乾淨。"] }
+  ],
+  roleplay: [
+    { npc: "你聽到音樂了嗎？垃圾車來了！;nǐ tīngdào yīnyuè le ma? lèsèchē lái le!;Can you hear the music? The rubbish truck's coming!", expect: [["聽到"], ["垃圾"], ["來了"], ["好"], ["快"]], hint: "聽到了！我馬上拿垃圾出去。;tīngdào le! wǒ mǎshàng ná lèsè chūqù.;I hear it! I'll take the rubbish out right now.", ok: "快一點，它不會等你喔！;kuài yìdiǎn, tā bú huì děng nǐ o!;Hurry — it won't wait for you!" },
+    { npc: "塑膠瓶要怎麼丟？;sùjiāopíng yào zěnme diū?;What do you do with plastic bottles?", expect: [["回收"], ["分"]], hint: "要做資源回收。;yào zuò zīyuán huíshōu.;They go in the recycling.", ok: "對，你很懂喔！;duì, nǐ hěn dǒng o!;Right — you know your stuff!" },
+    { npc: "英國的垃圾車也會放音樂嗎？;Yīngguó de lèsèchē yě huì fàng yīnyuè ma?;Do rubbish trucks in the UK play music too?", expect: [["不會"], ["沒有"], ["會"]], hint: "不會，我們把垃圾桶放在門口。;bú huì, wǒmen bǎ lèsètǒng fàng zài ménkǒu.;No — we put our bins out by the door.", ok: "那很方便耶！;nà hěn fāngbiàn ye!;That's handy!" }
+  ]
+},
+{
+  id: 2005, track: "news", num: 5, practice: true, zh: "騎YouBike上班", py: "qí YouBike shàngbān", en: "Cycling to work on YouBike",
+  goal: "Public bikes, commuting, and words like 所以 / 不過 for linking ideas.",
+  dialogue: [
+    ["主播", "最近越來越多人騎YouBike上班、上學。", "zuìjìn yuè lái yuè duō rén qí YouBike shàngbān, shàngxué.", "More and more people have recently been riding YouBikes to work and school."],
+    ["主播", "YouBike是公共腳踏車，用悠遊卡或手機就可以租。", "YouBike shì gōnggòng jiǎotàchē, yòng yōuyóukǎ huò shǒujī jiù kěyǐ zū.", "YouBike is a public bike scheme — you can rent one with an EasyCard or your phone."],
+    ["主播", "騎短程的話很便宜，所以很多人騎到捷運站再坐車。", "qí duǎnchéng de huà hěn piányí, suǒyǐ hěn duō rén qí dào jiéyùn zhàn zài zuò chē.", "Short rides are cheap, so many people cycle to an MRT station and then take the train."],
+    ["主播", "有一位上班族說：「騎車可以運動，又不用等公車，很方便。」", "yǒu yí wèi shàngbānzú shuō: “qí chē kěyǐ yùndòng, yòu bú yòng děng gōngchē, hěn fāngbiàn.”", "One office worker said: “Cycling is exercise, and I don't have to wait for the bus — it's really convenient.”"],
+    ["主播", "不過，下雨天或是上下班時間，有些站常常沒有車可以借。", "búguò, xià yǔ tiān huòshì shàngxiàbān shíjiān, yǒuxiē zhàn chángcháng méiyǒu chē kěyǐ jiè.", "However, on rainy days or at rush hour, some docks often have no bikes left."],
+    ["主播", "交通局提醒，騎車要注意安全，晚上要開車燈。", "jiāotōngjú tíxǐng, qí chē yào zhùyì ānquán, wǎnshàng yào kāi chēdēng.", "The transport department reminds riders to stay safe and use their lights at night."]
+  ],
+  quiz: [
+    { q: "用什麼可以租YouBike？;What can you use to rent a YouBike?", opts: ["悠遊卡或手機;An EasyCard or your phone", "護照;Your passport", "健保卡;Your health card"], a: 0 },
+    { q: "很多人騎YouBike到哪裡？;Where do many people ride YouBikes to?", opts: ["捷運站;MRT stations", "機場;The airport", "海邊;The beach"], a: 0 },
+    { q: "什麼時候常常沒有車可以借？;When are there often no bikes left?", opts: ["下雨天和上下班時間;Rainy days and rush hour", "星期天早上;Sunday mornings", "中秋節;The Mid-Autumn Festival"], a: 0 }
+  ],
+  vocab: [
+    "最近|zuìjìn|recently|",
+    "騎|qí|to ride|",
+    "上班|shàngbān|to go to work|",
+    "上學|shàngxué|to go to school|",
+    "公共|gōnggòng|public|",
+    "腳踏車|jiǎotàchē|bicycle|",
+    "租|zū|to rent|",
+    "短程|duǎnchéng|short trip|",
+    "所以|suǒyǐ|so, therefore|",
+    "上班族|shàngbānzú|office worker|",
+    "運動|yùndòng|exercise|",
+    "公車|gōngchē|bus|",
+    "不過|búguò|however|",
+    "借|jiè|to borrow|",
+    "交通局|jiāotōngjú|transport department|",
+    "車燈|chēdēng|bike light|"
+  ],
+  tw: [
+    "微笑單車|wéixiào dānchē|“Smile Bike” (YouBike's Chinese name)|",
+    "還車|huán chē|return the bike|",
+    "自行車道|zìxíngchē dào|cycle lane|",
+    "河濱|hébīn|riverside|Taipei's riverside cycle paths are lovely at weekends.",
+    "機車|jīchē|scooter|Taiwan's favourite way to get around."
+  ],
+  sentences: [
+    "越來越|多|人|騎|YouBike|上班|。;yuè lái yuè duō rén qí YouBike shàngbān.;More and more people cycle to work on YouBikes.",
+    "用|悠遊卡|就|可以|租|。;yòng yōuyóukǎ jiù kěyǐ zū.;You can rent one with just an EasyCard.",
+    "很多|人|騎|到|捷運站|再|坐|車|。;hěn duō rén qí dào jiéyùn zhàn zài zuò chē.;Many people cycle to the MRT station and then take the train.",
+    "騎車|可以|運動|。;qí chē kěyǐ yùndòng.;Cycling is good exercise.",
+    "不用|等|公車|，|很|方便|。;bú yòng děng gōngchē, hěn fāngbiàn.;No waiting for the bus — very convenient.",
+    "晚上|要|開|車燈|。;wǎnshàng yào kāi chēdēng.;Use your lights at night.",
+    "*週末|一起|去|河濱|騎車|吧|！;zhōumò yìqǐ qù hébīn qí chē ba!;Let's cycle by the river at the weekend!"
+  ],
+  grammar: [
+    { t: "…的話，…", en: "“If …”: 騎短程的話 = if you ride a short distance.", ex: ["騎短程的話很便宜。"] },
+    { t: "所以 / 不過", en: "Linking words: 所以 = so; 不過 = however (softer than 但是).", ex: ["所以很多人騎到捷運站再坐車。", "不過，下雨天常常沒有車可以借。"] },
+    { t: "又 + verb", en: "“And also …” — adds another good point.", ex: ["騎車可以運動，又不用等公車。"] }
+  ],
+  roleplay: [
+    { npc: "你騎過YouBike嗎？;nǐ qí guò YouBike ma?;Have you ever ridden a YouBike?", expect: [["騎過"], ["沒"]], hint: "騎過，很方便！;qí guò, hěn fāngbiàn!;Yes — it's really handy!", ok: "對啊，我每天都騎。;duì a, wǒ měi tiān dōu qí.;I know — I ride one every day." },
+    { npc: "你上班都怎麼去？;nǐ shàngbān dōu zěnme qù?;How do you usually get to work?", expect: [["坐"], ["騎"], ["走路"], ["開車"], ["捷運"], ["公車"]], hint: "我都坐捷運，有時候騎腳踏車。;wǒ dōu zuò jiéyùn, yǒu shíhòu qí jiǎotàchē.;I usually take the MRT, and sometimes cycle.", ok: "很環保耶！;hěn huánbǎo ye!;Very green!" },
+    { npc: "週末要不要一起去河濱騎車？;zhōumò yào bú yào yìqǐ qù hébīn qí chē?;Fancy cycling by the river at the weekend?", expect: [["好"], ["要"], ["不"]], hint: "好啊！幾點見？;hǎo a! jǐ diǎn jiàn?;Sure! What time shall we meet?", ok: "早上九點，捷運站見！;zǎoshàng jiǔ diǎn, jiéyùn zhàn jiàn!;Nine a.m. — see you at the MRT station!" }
+  ]
+},
+{
+  id: 2006, track: "news", num: 6, practice: true, zh: "回家過年", py: "huí jiā guònián", en: "Home for Lunar New Year",
+  goal: "Lunar New Year travel, the reunion dinner and red envelopes.",
+  dialogue: [
+    ["主播", "再過一個星期就是農曆新年了，很多人準備回家過年。", "zài guò yí ge xīngqí jiù shì nónglì xīnnián le, hěn duō rén zhǔnbèi huí jiā guònián.", "Lunar New Year is just a week away, and lots of people are getting ready to go home for it."],
+    ["主播", "高鐵和火車很多班次的票都已經賣完了。", "gāotiě hé huǒchē hěn duō bāncì de piào dōu yǐjīng mài wán le.", "Tickets for many high-speed rail and train services have already sold out."],
+    ["主播", "高鐵公司說，過年期間會加開班次。", "gāotiě gōngsī shuō, guònián qíjiān huì jiākāi bāncì.", "The high-speed rail company says it will add extra services over the holiday."],
+    ["主播", "開車回家的人也要注意，高速公路可能會很塞。", "kāi chē huí jiā de rén yě yào zhùyì, gāosù gōnglù kěnéng huì hěn sāi.", "People driving home should be aware the motorways may be very congested."],
+    ["主播", "除夕晚上，家人會一起吃年夜飯，小朋友會拿到紅包。", "chúxì wǎnshàng, jiārén huì yìqǐ chī niányèfàn, xiǎopéngyǒu huì ná dào hóngbāo.", "On New Year's Eve, families eat the reunion dinner together and children receive red envelopes."],
+    ["主播", "祝大家新年快樂，平安回家！", "zhù dàjiā xīnnián kuàilè, píng'ān huí jiā!", "We wish everyone a happy New Year and a safe journey home!"]
+  ],
+  quiz: [
+    { q: "很多人準備做什麼？;What are lots of people getting ready to do?", opts: ["回家過年;Go home for New Year", "出國旅行;Travel abroad", "搬家;Move house"], a: 0 },
+    { q: "高鐵公司說會怎麼樣？;What did the high-speed rail company say?", opts: ["加開班次;It will add extra services", "票會比較便宜;Tickets will be cheaper", "高鐵會停駛;Trains will stop running"], a: 0 },
+    { q: "除夕晚上，小朋友會拿到什麼？;What do children get on New Year's Eve?", opts: ["紅包;Red envelopes", "月餅;Mooncakes", "聖誕襪;Christmas stockings"], a: 0 }
+  ],
+  vocab: [
+    "再過|zài guò|in (a period of time)|再過一個星期 = in a week's time.",
+    "農曆新年|nónglì xīnnián|Lunar New Year|",
+    "過年|guònián|to celebrate New Year|",
+    "高鐵|gāotiě|high-speed rail|",
+    "火車|huǒchē|train|",
+    "票|piào|ticket|",
+    "賣完|mài wán|to sell out|",
+    "期間|qíjiān|period|",
+    "高速公路|gāosù gōnglù|motorway|",
+    "塞|sāi|congested|",
+    "除夕|chúxì|Lunar New Year's Eve|",
+    "年夜飯|niányèfàn|reunion dinner|",
+    "紅包|hóngbāo|red envelope (gift of money)|",
+    "平安|píng'ān|safe and sound|"
+  ],
+  tw: [
+    "恭喜發財|gōngxǐ fācái|wishing you prosperity|",
+    "搶票|qiǎng piào|scramble for tickets|",
+    "回娘家|huí niángjiā|(a married woman) visits her parents|Traditionally on the second day of New Year.",
+    "大掃除|dàsǎochú|big spring clean|",
+    "壓歲錢|yāsuìqián|New Year money for children|"
+  ],
+  sentences: [
+    "再|過|一|個|星期|就是|農曆|新年|了|。;zài guò yí ge xīngqí jiù shì nónglì xīnnián le.;Lunar New Year is just a week away.",
+    "很多|人|準備|回家|過年|。;hěn duō rén zhǔnbèi huí jiā guònián.;Lots of people are getting ready to go home for New Year.",
+    "很多|班次|的|票|已經|賣完|了|。;hěn duō bāncì de piào yǐjīng mài wán le.;Tickets for many services have sold out.",
+    "高速公路|可能|會|很|塞|。;gāosù gōnglù kěnéng huì hěn sāi.;The motorways may be very congested.",
+    "家人|會|一起|吃|年夜飯|。;jiārén huì yìqǐ chī niányèfàn.;Families eat the reunion dinner together.",
+    "小朋友|會|拿到|紅包|。;xiǎopéngyǒu huì ná dào hóngbāo.;Children get red envelopes.",
+    "*恭喜|發財|，|紅包|拿來|！;gōngxǐ fācái, hóngbāo ná lái!;Happy New Year — now where's my red envelope! (a cheeky greeting)"
+  ],
+  grammar: [
+    { t: "再過 + time + 就是…了", en: "“In … it'll be …”.", ex: ["再過一個星期就是農曆新年了。"] },
+    { t: "Verb + 完", en: "Finish doing something: 賣完 = sold out, 吃完 = finished eating.", ex: ["很多班次的票都已經賣完了。"] },
+    { t: "可能會…", en: "“Might / may …” for something likely to happen.", ex: ["高速公路可能會很塞。"] }
+  ],
+  roleplay: [
+    { npc: "過年你要回家嗎？;guònián nǐ yào huí jiā ma?;Are you going home for New Year?", expect: [["回"], ["要"], ["不"], ["台灣"]], hint: "不回去，我在台灣跟朋友一起過年。;bù huíqù, wǒ zài Táiwān gēn péngyǒu yìqǐ guònián.;No — I'm spending New Year in Taiwan with friends.", ok: "那來我家吃年夜飯吧！;nà lái wǒ jiā chī niányèfàn ba!;Then come to mine for the reunion dinner!" },
+    { npc: "你拿過紅包嗎？;nǐ ná guò hóngbāo ma?;Have you ever been given a red envelope?", expect: [["拿過"], ["沒"]], hint: "還沒拿過，好想要！;hái méi ná guò, hǎo xiǎng yào!;Not yet — I'd love one!", ok: "哈哈，今年給你一個！;hāhā, jīnnián gěi nǐ yí ge!;Ha ha — I'll give you one this year!" },
+    { npc: "新年快樂！;xīnnián kuàilè!;Happy New Year!", expect: [["新年快樂"], ["恭喜"], ["快樂"]], hint: "新年快樂，恭喜發財！;xīnnián kuàilè, gōngxǐ fācái!;Happy New Year — wishing you prosperity!", ok: "你也是！;nǐ yě shì!;You too!" }
+  ]
+}
+);
+
+// Weekly current-affairs news (每週時事), rewritten in simple Chinese by the weekly schedule. Newest at the bottom.
+// Same fields as news.js, plus: weekly: true, date: "YYYY-MM-DD", sources: [{ t: "source title", u: "https://…" }]. ids from 3001.
+
 </script>
 <script>
 "use strict";
@@ -2416,7 +3451,7 @@ const ZY = (() => {
   return py => {
     if (!py) return "";
     if (cache[py]) return cache[py];
-    const r = py.replace(/[A-Za-zÀ-ɏüÜ]+/g, w => (/^[A-Z]{2,}$/.test(w) ? w : word(w)))
+    const r = py.replace(/[A-Za-zÀ-ɏüÜ]+/g, w => (/^[A-Z]{2,}$|[a-z][A-Z]|^(app|code)$/.test(w) ? w : word(w)))
       .replace(/,\s*/g, "，").replace(/\.\s*/g, "。").replace(/\?\s*/g, "？").replace(/!\s*/g, "！").replace(/[“”"]/g, m => (m === "”" ? "」" : "「"))
       .replace(/['’]/g, " ").replace(/\s+/g, " ").trim();
     return (cache[py] = r);
@@ -2424,10 +3459,22 @@ const ZY = (() => {
 })();
 
 /* ========== Build item bank ========== */
+if (typeof EXTRAS === "undefined") window.EXTRAS = [];
+const TRACKS = {
+  tw: { icon: "🇹🇼", name: "Taiwan Life", zh: "臺灣生活會話", desc: "Real situations: shops, bubble tea, the MRT, clinics, taxis…" },
+  news: { icon: "📰", name: "Easy News", zh: "簡易新聞", desc: "Short news reports — listen first, check you understood, then read aloud." }
+};
+EXTRAS.sort((a, b) => (a.track === b.track ? (a.weekly ? 1 : 0) - (b.weekly ? 1 : 0) || a.id - b.id : a.track === "tw" ? -1 : 1));
+EXTRAS.filter(L => L.track === "news").forEach((L, i) => { L.num = i + 1; });
+EXTRAS.forEach(L => { L.label = L.track === "tw" ? `Taiwan Life · ${L.num}` : L.weekly ? `This week's news · ${L.date}` : `Easy News · ${L.num}`; });
+LESSONS.forEach(L => { L.tag = `B${L.book}·L${L.num}`; });
+EXTRAS.forEach(L => { L.tag = L.track === "tw" ? `TW·${L.num}` : `News·${L.num}`; });
+const ALL = LESSONS.concat(EXTRAS);
+const isExtra = lid => lid > 1000;
 const ITEMS = {};
 const BY_LESSON = {};
 const DLG_BY_LESSON = {};
-LESSONS.forEach(L => {
+ALL.forEach(L => {
   const list = BY_LESSON[L.id] = [];
   const addV = (s, i, tw) => {
     const [zh, py, en, note] = s.split("|");
@@ -2461,7 +3508,9 @@ LESSONS.forEach(L => {
 });
 const isPair = it => it && (it.kind === "reply" || it.kind === "dlg");
 const allWords = () => Object.values(ITEMS).filter(i => i.kind === "word");
-const lessonOf = id => LESSONS.find(L => L.id === id);
+const lessonOf = id => ALL.find(L => L.id === id);
+// what a learner can be quizzed on: unlocked textbook lessons, plus extra (Taiwan Life / news) items they've already met
+const avail = i => i.lesson <= S.lesson || (isExtra(i.lesson) && !!S.srs[i.id]);
 
 /* ========== State ========== */
 const KEY = "huayu-forward-v1";
@@ -2607,7 +3656,7 @@ function buildSession(opts = {}) {
   const add = (it, type) => { if (!it || used.has(it.id) || out.length >= N) return; used.add(it.id); out.push({ it, type: type || questionFor(it) }); };
   if (opts.game) {
     const g = GAMES.concat(LISTEN_GAMES).find(g => g.id === opts.game);
-    const pool = Object.values(ITEMS).filter(i => i.lesson <= S.lesson && g.kinds.includes(i.kind));
+    const pool = Object.values(ITEMS).filter(i => avail(i) && g.kinds.includes(i.kind));
     const seenFirst = pool.filter(i => S.srs[i.id]), fresh = pool.filter(i => !S.srs[i.id]);
     shuffle(seenFirst).concat(shuffle(fresh)).slice(0, opts.n || 12).forEach(i => add(i, pick(g.types, 1)[0]));
     return shuffle(out);
@@ -2632,7 +3681,7 @@ function buildSession(opts = {}) {
   // 1) mistakes (up to ~30%)
   shuffle(Object.keys(S.wrong)).slice(0, Math.round(N * 0.3)).forEach(id => add(ITEMS[id]));
   // 2) due reviews from unlocked lessons
-  const unlocked = Object.values(ITEMS).filter(i => i.lesson <= S.lesson);
+  const unlocked = Object.values(ITEMS).filter(avail);
   shuffle(unlocked.filter(i => S.srs[i.id] && S.srs[i.id].due <= d)).slice(0, Math.round(N * 0.35)).forEach(i => add(i));
   // 3) new items from current lesson (words first, then sentences, then replies)
   const cur = BY_LESSON[S.lesson];
@@ -2690,6 +3739,9 @@ function renderHome() {
   </section>
   <h3>🎧 Listening Lab 聽力練習</h3>
   <div class="grid2 lab">${LISTEN_GAMES.map(g => `<button class="tile" data-game="${g.id}">${g.icon}<b>${g.name}</b><span>${g.desc}</span></button>`).join("")}</div>
+  <h3>🇹🇼 Real-life Taiwan</h3>
+  ${(() => { const wk = EXTRAS.filter(L => L.weekly).slice(-1)[0]; return wk ? `<button class="card news-hl" data-l="${wk.id}"><div class="tag">🗞️ This week's news · ${esc(wk.date)}</div><div class="lt2">${esc(wk.zh)}</div><div class="muted small">${esc(wk.en)}</div></button>` : ""; })()}
+  <div class="grid2">${Object.entries(TRACKS).map(([k, t]) => `<button class="tile" data-track="${k}">${t.icon}<b>${t.name}</b><span>${t.zh} · ${EXTRAS.filter(L => L.track === k).length} ${k === "news" ? "reports" : "conversations"}</span></button>`).join("")}</div>
   <h3>🎮 Games — pick one</h3>
   <div class="grid2">${GAMES.map(g => `<button class="tile" data-game="${g.id}">${g.icon}<b>${g.name}</b><span>${g.desc}</span></button>`).join("")}
     <button class="tile" data-go="talk">🗣️<b>Talk</b><span>Role-play a real chat</span></button>
@@ -2699,16 +3751,33 @@ function renderHome() {
   $("#curLesson").onclick = () => renderLesson(L.id);
   view.querySelectorAll("[data-go]").forEach(b => b.onclick = () => route(b.dataset.go));
   view.querySelectorAll("[data-game]").forEach(b => b.onclick = () => startSession(buildSession({ game: b.dataset.game })));
+  view.querySelectorAll("[data-track]").forEach(b => b.onclick = () => renderLessons(b.dataset.track));
+  view.querySelectorAll(".news-hl[data-l]").forEach(b => b.onclick = () => renderLesson(+b.dataset.l));
 }
 
 /* ========== LESSONS ========== */
-function renderLessons() {
+let LESSON_TAB = "book";
+function trackRows(list) {
+  return list.map(L => `<button class="card lrow" data-l="${L.id}"><div class="num ${L.track}">${L.weekly ? "🗞️" : L.num}</div><div class="lmain"><div class="lt2">${esc(L.zh)}</div><div class="muted small">${esc(L.en)}</div>
+    <div class="bar sm"><i style="width:${lessonProgress(L.id)}%"></i></div></div><div class="chev">›</div></button>`).join("");
+}
+function renderLessons(tab) {
   setTab("lessons");
-  view.innerHTML = `<h2>Lessons</h2><p class="muted">From 《學華語向前走》Books 1–${Math.max(...LESSONS.map(L => L.book))} (${LESSONS.length} lessons), with 🇹🇼 everyday Taiwan extras for adults.</p>` +
+  if (tab) LESSON_TAB = tab;
+  const segs = `<div class="seg">${[["book", "📘 Textbook"], ["tw", "🇹🇼 Taiwan Life"], ["news", "📰 News"]].map(([k, n]) => `<button data-seg="${k}" class="${LESSON_TAB === k ? "on" : ""}">${n}</button>`).join("")}</div>`;
+  if (LESSON_TAB !== "book") {
+    const t = TRACKS[LESSON_TAB], list = EXTRAS.filter(L => L.track === LESSON_TAB);
+    const weekly = list.filter(L => L.weekly).reverse(), base = list.filter(L => !L.weekly);
+    view.innerHTML = `<h2>${t.icon} ${t.name} <span class="zh">${t.zh}</span></h2>${segs}<p class="muted">${t.desc} A step up from the textbook — always open, no unlocking needed.</p>` +
+      (weekly.length ? `<h3>🗞️ This week's news 每週時事</h3>` + trackRows(weekly) + `<h3>📰 Everyday Taiwan reports</h3>` : "") + trackRows(base);
+  } else {
+  view.innerHTML = `<h2>Lessons</h2>${segs}<p class="muted">From 《學華語向前走》Books 1–${Math.max(...LESSONS.map(L => L.book))} (${LESSONS.length} lessons), with 🇹🇼 everyday Taiwan extras for adults.</p>` +
     LESSONS.map(L => `${L.num === 1 ? `<h3>📘 Book ${L.book} 第${"一二三四五六七八九十"[L.book - 1] || L.book}冊</h3>` : ""}<button class="card lrow ${L.id > S.lesson ? "locked" : ""}" data-l="${L.id}">
       <div class="num">${L.num}</div><div class="lmain"><div class="lt2">${esc(L.zh)}</div><div class="muted small">${esc(L.en)}</div>
       <div class="bar sm"><i style="width:${lessonProgress(L.id)}%"></i></div></div><div class="chev">${L.id > S.lesson ? "🔒" : "›"}</div></button>`).join("");
+  }
   view.querySelectorAll("[data-l]").forEach(b => b.onclick = () => renderLesson(+b.dataset.l));
+  view.querySelectorAll("[data-seg]").forEach(b => b.onclick = () => renderLessons(b.dataset.seg));
 }
 function renderLesson(id) {
   setTab("lessons");
@@ -2717,11 +3786,12 @@ function renderLesson(id) {
   view.innerHTML = `
   <button class="back" id="back">‹ Lessons</button>
   <div class="tag">${L.label}</div><h2 class="zh-h">${esc(L.zh)}</h2>${pyHTML(L.py)}<p class="en">${esc(L.en)} — <i>${esc(L.goal)}</i></p>
-  ${id > S.lesson ? `<div class="note">🔒 This lesson unlocks when the previous one reaches 70%. You can still look and practise.</div>` : ""}
+  ${!isExtra(id) && id > S.lesson ? `<div class="note">🔒 This lesson unlocks when the previous one reaches 70%. You can still look and practise.</div>` : ""}
   <div class="row gap wrap"><button class="btn" id="pl">Practise this lesson</button><button class="btn ghost" id="rp">🗣️ Role-play</button></div>
   <div class="row gap wrap"><button class="btn ghost" id="lp">🎧 Listening practice</button><button class="btn ghost" id="ra">🎙️ Read-along</button></div>
-  <h3>Dialogue <button class="mini" id="playAll">▶ Play all</button></h3>
-  <div class="dlg">${L.dialogue.map(([who, zh, py, en]) => `<div class="line"><div class="who">${esc(who)}</div><div class="lmain"><div class="zh">${esc(zh)} ${spk(zh)}</div>${pyHTML(py)}${enHTML(en)}</div></div>`).join("")}</div>
+  ${L.track === "news" ? newsTop(L) : ""}
+  <h3>${L.track === "news" ? "News report 新聞稿" : "Dialogue"} <button class="mini" id="playAll">▶ Play all</button></h3>
+  <div class="dlg ${L.track === "news" ? "newsdlg" : ""}" id="dlgBox">${L.dialogue.map(([who, zh, py, en]) => `<div class="line"><div class="who">${esc(who)}</div><div class="lmain"><div class="zh">${esc(zh)} ${spk(zh)}</div>${pyHTML(py)}${enHTML(en)}</div></div>`).join("")}</div>
   <h3>Words</h3>
   <div class="wlist">${words.filter(w => !w.tw).map(wordRow).join("")}</div>
   <h3>🇹🇼 How people really say it in Taiwan</h3>
@@ -2734,6 +3804,31 @@ function renderLesson(id) {
   $("#lp").onclick = () => startSession(buildSession({ lesson: id, listen: true }));
   $("#ra").onclick = () => renderReadAlong(id);
   $("#playAll").onclick = async () => { for (const [, zh] of L.dialogue) await speak(zh); };
+  if (L.track === "news") wireNews(L);
+}
+function newsTop(L) {
+  const src = (L.sources || []).map(s => `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join(" · ");
+  return `<div class="note">${L.weekly ? `🗞️ Real news from ${esc(L.date)}, rewritten in simpler Chinese.${src ? `<br><span class="small">Sources: ${src}</span>` : ""}` : "📰 A practice news report written for learners, about everyday life in Taiwan."}</div>
+  <div class="card listen-first"><b>Step 1 · Listen first, no peeking 👂</b><p class="muted small">Play the report (slow version too) and see how much you catch before reading.</p>
+    <div class="row gap"><button class="btn" id="nPlay">▶ Play</button><button class="btn ghost" id="nSlow">🐢 Slow</button><button class="btn ghost" id="nShow">👀 Show text</button></div></div>
+  <div class="card"><b>Step 2 · Did you understand? 聽懂了嗎？</b><div id="quiz">${(L.quiz || []).map((q, k) => { const [qz, qe] = q.q.split(";"); return `<div class="qz" data-q="${k}"><div class="zh qzq">${k + 1}. ${esc(qz)} ${spk(qz)}</div>${enHTML(qe)}<div class="opts">${shuffle(q.opts.map((o, j) => ({ o, j }))).map(({ o, j }) => { const [oz, oe] = o.split(";"); return `<button class="opt" data-a="${j}"><span class="zh">${esc(oz)}</span>${S.english ? `<small>${esc(oe)}</small>` : ""}</button>`; }).join("")}</div></div>`; }).join("")}</div><div id="qzScore" class="muted small"></div></div>
+  <p class="muted small">Step 3 · Read the report below, then try 🎙️ Read-along to read it like a newsreader.</p>`;
+}
+function wireNews(L) {
+  const box = $("#dlgBox"); box.classList.add("hide-text");
+  const play = async rate => { for (const [, zh] of L.dialogue) { if (!document.contains(box)) return; await speak(zh, rate); } };
+  $("#nPlay").onclick = () => play();
+  $("#nSlow").onclick = () => play(0.6);
+  $("#nShow").onclick = () => { box.classList.toggle("hide-text"); $("#nShow").textContent = box.classList.contains("hide-text") ? "👀 Show text" : "🙈 Hide text"; };
+  let right = 0, done = 0;
+  view.querySelectorAll(".qz").forEach(q => q.querySelectorAll(".opt").forEach(b => b.onclick = e => {
+    if (e.target.closest("[data-say]") || q.dataset.done) return;
+    q.dataset.done = 1; done++;
+    const ans = L.quiz[+q.dataset.q].a, ok = +b.dataset.a === ans; if (ok) right++;
+    q.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (+x.dataset.a === ans) x.classList.add("right"); });
+    if (!ok) b.classList.add("bad");
+    if (done === L.quiz.length) $("#qzScore").innerHTML = `<b>${right} / ${L.quiz.length}</b> ${right === L.quiz.length ? "— 全對！Spot on!" : "— tap 👀 Show text and listen again to check."}`;
+  }));
 }
 function wordRow(w) {
   return `<div class="wrow"><div class="lmain"><span class="zh">${esc(w.zh)}</span> <span class="pyi ph">${phonSpans(w.py)}</span><div class="en">${esc(w.en)}</div>${w.note ? `<div class="muted small">${esc(w.note)}</div>` : ""}</div>${spk(w.zh)}</div>`;
@@ -2993,7 +4088,7 @@ function renderTalk(lid) {
   setTab("talk");
   if (!lid) {
     view.innerHTML = `<h2>Talk 🗣️</h2><p class="muted">Have a short conversation with 小美 Xiaomei. She speaks, you answer out loud (or type). She'll understand any answer that fits — it doesn't have to match the hint exactly.</p>` +
-      LESSONS.map(L => `${L.num === 1 ? `<h3>📘 Book ${L.book}</h3>` : ""}<button class="card lrow" data-t="${L.id}"><div class="num">${L.num}</div><div class="lmain"><div class="lt2">${esc(L.zh)}</div><div class="muted small">${esc(L.roleplay.map(r => r.npc.split(";")[2]).filter(Boolean)[0] || L.en)}</div></div><div class="chev">›</div></button>`).join("");
+      ALL.map(L => `${L.num === 1 && !L.track ? `<h3>📘 Book ${L.book}</h3>` : ""}${L.track && (L.num === 1) ? `<h3>${TRACKS[L.track].icon} ${TRACKS[L.track].name}</h3>` : ""}<button class="card lrow" data-t="${L.id}"><div class="num">${L.num}</div><div class="lmain"><div class="lt2">${esc(L.zh)}</div><div class="muted small">${esc(L.roleplay.map(r => r.npc.split(";")[2]).filter(Boolean)[0] || L.en)}</div></div><div class="chev">›</div></button>`).join("");
     view.querySelectorAll("[data-t]").forEach(b => b.onclick = () => renderTalk(+b.dataset.t));
     return;
   }
@@ -3076,7 +4171,7 @@ function renderAsk() {
   view.innerHTML = `<h2>Ask ❓</h2><p class="muted">Look up any word or sentence from your lessons (English, pinyin or Chinese), or read the explanations below.</p>
   <input class="search" id="sq" placeholder="e.g. birthday, xihuan, 喜歡, how many…" autocomplete="off"><div id="sr"></div>
   <h3>Common questions</h3>${FAQ.map(([q, a]) => `<details class="card faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
-  <h3>All grammar points</h3>${LESSONS.map(L => L.grammar.map(g => `<details class="card faq"><summary><span class="tag">B${L.book}·L${L.num}</span> ${esc(g.t)}</summary><p>${esc(g.en)}</p>${g.ex.map(x => `<div class="ex">${esc(x)} ${spk(x)}</div>`).join("")}</details>`).join("")).join("")}`;
+  <h3>All grammar points</h3>${ALL.map(L => L.grammar.map(g => `<details class="card faq"><summary><span class="tag">${L.tag}</span> ${esc(g.t)}</summary><p>${esc(g.en)}</p>${g.ex.map(x => `<div class="ex">${esc(x)} ${spk(x)}</div>`).join("")}</details>`).join("")).join("")}`;
   const strip = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, "").toLowerCase();
   $("#sq").oninput = e => {
     const q = e.target.value.trim(); if (!q) { $("#sr").innerHTML = ""; return; }
@@ -3135,10 +4230,10 @@ function renderReadAlong(id, role = "") {
   const scores = {};
   let cur = -1, running = false;
   view.innerHTML = `<button class="back" id="back">‹ ${esc(L.zh)}</button>
-  <h2>🎙️ Read-along 課文朗讀</h2>
+  <h2>🎙️ Read-along ${L.track === "news" ? "新聞朗讀" : "課文朗讀"}</h2>
   <p class="muted">Listen to each line, then tap 🎤 and read it aloud. Characters turn <span class="g">green</span> when heard correctly and <span class="r">red</span> when missed.${role ? "" : " Pick a character to act out a part — 小美's voice reads the other lines for you."}</p>
   ${SR ? "" : `<div class="note">Speech checking isn't supported in this browser (try Chrome or Safari). You can still listen and read along, then tap ✓.</div>`}
-  <div class="chips">${["", ...who].map(w => `<button class="chip ${w === role ? "on" : ""}" data-role="${esc(w)}">${w ? "I'm " + esc(w) : "All lines"}</button>`).join("")}</div>
+  <div class="chips">${["", ...who].map(w => `<button class="chip ${w === role ? "on" : ""}" data-role="${esc(w)}">${w ? (w === "主播" ? "I'm the newsreader 主播" : "I'm " + esc(w)) : "All lines"}</button>`).join("")}</div>
   <div class="row gap"><button class="btn" id="start">▶ ${role ? "Start the scene" : "Start from the top"}</button></div>
   <div class="dlg ra">${L.dialogue.map(([w, zh, py, en], i) => `<div class="line ra-line ${mine(i) ? "mine" : "theirs"}" id="ra${i}"><div class="who">${esc(w)}</div><div class="lmain">
     <div class="zh ra-zh" id="raz${i}">${esc(zh)}</div>${pyHTML(py)}${enHTML(en)}
