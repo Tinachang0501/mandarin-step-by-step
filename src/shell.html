@@ -151,11 +151,16 @@ body.phon-both .ph-zy{display:block}
 .qzq{font-size:17px;font-weight:600}
 .dlg.hide-text .lmain>.zh,.dlg.hide-text .lmain>.py,.dlg.hide-text .lmain>.en{filter:blur(7px);user-select:none}
 .newsdlg .who{color:#3b5b8c}
+/* members */
+.lrow.members .num{background:#c9bfae}.lrow.members .lt2{color:var(--muted)}
+.lock-pill{display:inline-block;background:#fdf0d5;color:#8a5a12;border-radius:999px;font-size:11px;font-weight:700;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.join .btn{margin:6px 0}.acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#boot{padding:60px 0;text-align:center;color:var(--muted)}
 </style>
 </head>
 <body>
 <header><div class="brand">學華語向前走<small>Step-by-Step Mandarin · Taiwan</small></div><div class="hdr-r"><button class="phon-btn" data-phon aria-label="Switch pinyin / zhuyin">Pinyin</button><button id="gear" aria-label="Settings">⚙️</button></div></header>
-<main id="view"></main>
+<main id="view"><div id="boot">載入中… Loading</div></main>
 <nav>
   <button data-tab="home" class="on"><span>🏠</span>Today</button>
   <button data-tab="lessons"><span>📚</span>Lessons</button>
@@ -166,12 +171,18 @@ body.phon-both .ph-zy{display:block}
 <div id="toast"></div>
 <script>
 /*DATA*/
-/*DATA2*/
-/*DATA3*/
-/*EXTRA*/
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+/*CONFIG*/
 </script>
 <script>
+function startApp() {
 /*APP*/
+}
+/*MEMBERS*/
 </script>
 </body>
 </html>

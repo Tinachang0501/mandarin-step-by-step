@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>會員管理 · 學華語向前走</title>
+<style>
+:root{--bg:#fbf6ee;--ink:#22302f;--muted:#6b7a78;--teal:#1f5f5b;--line:#e9e1d4;--bad:#c8433a;--ok:#2e8b57}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+header{background:var(--teal);color:#fff;padding:14px 16px;font-weight:700}
+main{max-width:720px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:999px;padding:10px 18px;font:600 15px inherit;font-family:inherit;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal);border:2px solid var(--teal)}.btn.danger{background:#fff;color:var(--bad);border:1px solid var(--bad);padding:6px 12px;font-size:13px}
+input,textarea{width:100%;font:15px inherit;font-family:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:10px;margin:4px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.muted{color:var(--muted)}.small{font-size:13px}.ok{color:var(--ok)}.err{color:var(--bad)}.hidden{display:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<header>學華語向前走 · 會員管理</header>
+<main>
+  <div class="card" id="who"><span class="muted">載入中…</span></div>
+  <div id="panel" class="hidden">
+    <div class="card">
+      <b>新增會員</b>
+      <p class="muted small">收到學員付款後，輸入學員登入用的 Gmail。學員重新整理網頁就會看到全部課程。</p>
+      <label>Gmail<input id="em" type="email" placeholder="student@gmail.com" autocomplete="off"></label>
+      <label>姓名／備註（例如付款日期、方案、到期日）<input id="nt" placeholder="John Smith · 2027-01-05 匯款 · 季繳"></label>
+      <button class="btn" id="add">加入會員</button> <span id="addMsg" class="small"></span>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><b>會員名單 <span id="cnt" class="muted"></span></b><input id="q" placeholder="搜尋 Gmail 或備註" style="max-width:220px;margin:0"></div>
+      <table><thead><tr><th>Gmail</th><th>備註</th><th>加入日期</th><th></th></tr></thead><tbody id="list"></tbody></table>
+    </div>
+    <div class="card">
+      <b>上傳會員專屬課程</b>
+      <p class="muted small">選擇 <code>paid.json</code>（執行 <code>python3 build.py</code> 後在 build 資料夾裡）。同一課重複上傳會覆蓋成新版本，不會重複。</p>
+      <input type="file" id="file" accept=".json,application/json">
+      <button class="btn ghost" id="up">上傳課程</button> <span id="upMsg" class="small"></span>
+      <p class="muted small" id="lc"></p>
+    </div>
+  </div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+/*CONFIG*/
+</script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const cfg = window.FIREBASE_CONFIG || {};
+let auth, db, members = [];
+if (!cfg.apiKey) { $("#who").innerHTML = `<span class="err">尚未設定 Firebase（src/firebase-config.js 的 apiKey 是空的）。</span>`; }
+else {
+  firebase.initializeApp(cfg); auth = firebase.auth(); db = firebase.firestore();
+  auth.onAuthStateChanged(u => {
+    if (!u) { $("#who").innerHTML = `<div class="row"><span>請用管理員的 Google 帳號登入。</span><button class="btn" id="si">Google 登入</button></div>`; $("#si").onclick = () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => alert(e.message)); $("#panel").classList.add("hidden"); return; }
+    const isAdmin = (window.ADMIN_EMAILS || []).map(e => e.toLowerCase()).includes((u.email || "").toLowerCase());
+    $("#who").innerHTML = `<div class="row" style="justify-content:space-between"><span>${esc(u.email)} ${isAdmin ? `<span class="ok">· 管理員</span>` : `<span class="err">· 不是管理員帳號</span>`}</span><button class="btn ghost" id="so">登出</button></div>`;
+    $("#so").onclick = () => auth.signOut();
+    if (isAdmin) { $("#panel").classList.remove("hidden"); load(); }
+  });
+}
+async function load() {
+  try {
+    const snap = await db.collection("hy_members").get();
+    members = snap.docs.map(d => ({ email: d.id, ...d.data() })).sort((a, b) => (b.added || "").localeCompare(a.added || ""));
+    draw();
+    const ls = await db.collection("hy_lessons").get();
+    $("#lc").textContent = `目前雲端有 ${ls.size} 課會員專屬課程。`;
+  } catch (e) { $("#list").innerHTML = `<tr><td colspan="4" class="err">讀取失敗：${esc(e.message)}（請確認 Firestore 規則已加入 hy_ 的段落）</td></tr>`; }
+}
+function draw() {
+  const q = $("#q").value.trim().toLowerCase();
+  const rows = members.filter(m => !q || (m.email + " " + (m.note || "")).toLowerCase().includes(q));
+  $("#cnt").textContent = `（${members.length} 人）`;
+  $("#list").innerHTML = rows.map(m => `<tr><td>${esc(m.email)}</td><td>${esc(m.note || "")}</td><td class="small">${esc((m.added || "").slice(0, 10))}</td><td><button class="btn danger" data-del="${esc(m.email)}">移除</button></td></tr>`).join("") || `<tr><td colspan="4" class="muted">還沒有會員。</td></tr>`;
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => {
+    if (!confirm(`確定移除 ${b.dataset.del}？移除後這個帳號只能看免費課程。`)) return;
+    await db.collection("hy_members").doc(b.dataset.del).delete(); load();
+  });
+}
+$("#q").oninput = draw;
+$("#add").onclick = async () => {
+  const email = $("#em").value.trim().toLowerCase(), note = $("#nt").value.trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $("#addMsg").innerHTML = `<span class="err">Gmail 格式不對</span>`; return; }
+  try {
+    await db.collection("hy_members").doc(email).set({ note, added: new Date().toISOString(), by: auth.currentUser.email });
+    $("#addMsg").innerHTML = `<span class="ok">已加入 ${esc(email)}</span>`; $("#em").value = ""; $("#nt").value = ""; load();
+  } catch (e) { $("#addMsg").innerHTML = `<span class="err">失敗：${esc(e.message)}</span>`; }
+};
+$("#up").onclick = async () => {
+  const f = $("#file").files[0]; if (!f) { $("#upMsg").innerHTML = `<span class="err">請先選擇 paid.json</span>`; return; }
+  try {
+    const list = JSON.parse(await f.text());
+    if (!Array.isArray(list) || !list.every(L => L && L.id && L.zh && L.dialogue)) throw new Error("檔案格式不對");
+    for (let i = 0; i < list.length; i += 200) {
+      const batch = db.batch();
+      list.slice(i, i + 200).forEach(L => batch.set(db.collection("hy_lessons").doc(String(L.id)), { json: JSON.stringify(L), track: L.track || "book", updated: new Date().toISOString() }));
+      await batch.commit();
+    }
+    $("#upMsg").innerHTML = `<span class="ok">已上傳 ${list.length} 課</span>`; load();
+  } catch (e) { $("#upMsg").innerHTML = `<span class="err">上傳失敗：${esc(e.message)}</span>`; }
+};
+</script>
+</body>
+</html>

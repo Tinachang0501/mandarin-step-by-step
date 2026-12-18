@@ -119,6 +119,12 @@ ALL.forEach(L => {
 const isPair = it => it && (it.kind === "reply" || it.kind === "dlg");
 const allWords = () => Object.values(ITEMS).filter(i => i.kind === "word");
 const lessonOf = id => ALL.find(L => L.id === id);
+/* ===== Members-only lessons (see members.js) ===== */
+if (typeof LOCKED === "undefined") window.LOCKED = [];
+const lockedOf = id => LOCKED.find(L => L.id === id);
+const TEXT_TOTAL = LESSONS.length + LOCKED.filter(L => !L.track).length;
+// the textbook lesson to work on now: S.lesson if it is loaded, otherwise the highest loaded lesson before it (progress is kept)
+const CUR = () => (lessonOf(S.lesson) && !isExtra(S.lesson) ? S.lesson : (LESSONS.filter(L => L.id <= S.lesson).slice(-1)[0] || LESSONS[0]).id);
 // what a learner can be quizzed on: unlocked textbook lessons, plus extra (Taiwan Life / news) items they've already met
 const avail = i => i.lesson <= S.lesson || (isExtra(i.lesson) && !!S.srs[i.id]);
 
@@ -230,7 +236,7 @@ function lessonProgress(lid) {
   return Math.round((learned / list.length) * 100);
 }
 function maybeAdvance() {
-  if (S.lesson < LESSONS.length && lessonProgress(S.lesson) >= 70) { S.lesson++; save(); return true; }
+  if (lessonOf(S.lesson) && LESSONS.some(L => L.id === S.lesson + 1) && lessonProgress(S.lesson) >= 70) { S.lesson++; save(); return true; }
   return false;
 }
 
@@ -294,7 +300,7 @@ function buildSession(opts = {}) {
   const unlocked = Object.values(ITEMS).filter(avail);
   shuffle(unlocked.filter(i => S.srs[i.id] && S.srs[i.id].due <= d)).slice(0, Math.round(N * 0.35)).forEach(i => add(i));
   // 3) new items from current lesson (words first, then sentences, then replies)
-  const cur = BY_LESSON[S.lesson];
+  const cur = BY_LESSON[CUR()];
   const order = { word: 0, sent: 1, reply: 2 };
   cur.filter(i => !S.srs[i.id]).sort((a, b) => order[a.kind] - order[b.kind]).slice(0, Math.max(6, N - out.length - 4)).forEach(i => add(i));
   // 4) top up with current lesson, then anything unlocked
@@ -332,7 +338,7 @@ function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.ad
 function renderHome() {
   setTab("home");
   const d = today(); const doneToday = S.days[d] || 0;
-  const L = lessonOf(S.lesson); const mist = Object.keys(S.wrong).length;
+  const L = lessonOf(CUR()); const mist = Object.keys(S.wrong).length;
   const dueCount = Object.values(S.srs).filter(r => r.due <= d).length;
   view.innerHTML = `
   <section class="hero">
@@ -343,15 +349,16 @@ function renderHome() {
     <button class="btn big" id="go">${doneToday ? "Practise more" : "Start today's practice"} →</button>
   </section>
   <section class="card cur" id="curLesson">
-    <div class="tag">Current: ${L.label} · ${L.id}/${LESSONS.length}</div>
+    <div class="tag">Current: ${L.label} · ${L.id}/${TEXT_TOTAL}</div>
     <div class="lt">${esc(L.zh)}</div>${pyHTML(L.py)}<div class="en">${esc(L.en)}</div>
     <div class="bar"><i style="width:${lessonProgress(L.id)}%"></i></div><div class="muted small">${lessonProgress(L.id)}% learned · next lesson unlocks at 70%</div>
   </section>
   <h3>🎧 Listening Lab 聽力練習</h3>
   <div class="grid2 lab">${LISTEN_GAMES.map(g => `<button class="tile" data-game="${g.id}">${g.icon}<b>${g.name}</b><span>${g.desc}</span></button>`).join("")}</div>
   <h3>🇹🇼 Real-life Taiwan</h3>
-  ${(() => { const wk = EXTRAS.filter(L => L.weekly).slice(-1)[0]; return wk ? `<button class="card news-hl" data-l="${wk.id}"><div class="tag">🗞️ This week's news · ${esc(wk.date)}</div><div class="lt2">${esc(wk.zh)}</div><div class="muted small">${esc(wk.en)}</div></button>` : ""; })()}
-  <div class="grid2">${Object.entries(TRACKS).map(([k, t]) => `<button class="tile" data-track="${k}">${t.icon}<b>${t.name}</b><span>${t.zh} · ${EXTRAS.filter(L => L.track === k).length} ${k === "news" ? "reports" : "conversations"}</span></button>`).join("")}</div>
+  ${(() => { const wk = EXTRAS.concat(LOCKED).filter(L => L.weekly).sort((a, b) => a.id - b.id).slice(-1)[0]; return wk ? `<button class="card news-hl" data-l="${wk.id}"><div class="tag">🗞️ This week's news · ${esc(wk.date)}${lockedOf(wk.id) ? `<span class="lock-pill">🔐 Members</span>` : ""}</div><div class="lt2">${esc(wk.zh)}</div><div class="muted small">${esc(wk.en)}</div></button>` : ""; })()}
+  <div class="grid2">${Object.entries(TRACKS).map(([k, t]) => `<button class="tile" data-track="${k}">${t.icon}<b>${t.name}</b><span>${t.zh} · ${EXTRAS.concat(LOCKED).filter(L => L.track === k).length} ${k === "news" ? "reports" : "conversations"}</span></button>`).join("")}</div>
+  ${LOCKED.length ? `<button class="card join-cta" id="joinCta"><div class="tag">🔐 Members</div><div class="lt2">Unlock all ${LESSONS.length + EXTRAS.length + LOCKED.length} lessons</div><div class="muted small">You're using the free lessons (first 3 of each section). ${MEMBER.status === "pending" ? "Your account isn't on the members list yet." : "Members get every textbook lesson, Taiwan Life chat and weekly news."}</div></button>` : ""}
   <h3>🎮 Games — pick one</h3>
   <div class="grid2">${GAMES.map(g => `<button class="tile" data-game="${g.id}">${g.icon}<b>${g.name}</b><span>${g.desc}</span></button>`).join("")}
     <button class="tile" data-go="talk">🗣️<b>Talk</b><span>Role-play a real chat</span></button>
@@ -363,12 +370,16 @@ function renderHome() {
   view.querySelectorAll("[data-game]").forEach(b => b.onclick = () => startSession(buildSession({ game: b.dataset.game })));
   view.querySelectorAll("[data-track]").forEach(b => b.onclick = () => renderLessons(b.dataset.track));
   view.querySelectorAll(".news-hl[data-l]").forEach(b => b.onclick = () => renderLesson(+b.dataset.l));
+  const jc = $("#joinCta"); if (jc) jc.onclick = () => renderJoin();
 }
 
 /* ========== LESSONS ========== */
 let LESSON_TAB = "book";
+function lockedRow(L) {
+  return `<button class="card lrow members" data-l="${L.id}"><div class="num ${L.track || ""}">${L.weekly ? "🗞️" : L.num || ""}</div><div class="lmain"><div class="lt2">${esc(L.zh)}<span class="lock-pill">🔐 Members</span></div><div class="muted small">${esc(L.en)}</div></div><div class="chev">🔐</div></button>`;
+}
 function trackRows(list) {
-  return list.map(L => `<button class="card lrow" data-l="${L.id}"><div class="num ${L.track}">${L.weekly ? "🗞️" : L.num}</div><div class="lmain"><div class="lt2">${esc(L.zh)}</div><div class="muted small">${esc(L.en)}</div>
+  return list.map(L => lockedOf(L.id) ? lockedRow(L) : `<button class="card lrow" data-l="${L.id}"><div class="num ${L.track}">${L.weekly ? "🗞️" : L.num}</div><div class="lmain"><div class="lt2">${esc(L.zh)}</div><div class="muted small">${esc(L.en)}</div>
     <div class="bar sm"><i style="width:${lessonProgress(L.id)}%"></i></div></div><div class="chev">›</div></button>`).join("");
 }
 function renderLessons(tab) {
@@ -376,13 +387,14 @@ function renderLessons(tab) {
   if (tab) LESSON_TAB = tab;
   const segs = `<div class="seg">${[["book", "📘 Textbook"], ["tw", "🇹🇼 Taiwan Life"], ["news", "📰 News"]].map(([k, n]) => `<button data-seg="${k}" class="${LESSON_TAB === k ? "on" : ""}">${n}</button>`).join("")}</div>`;
   if (LESSON_TAB !== "book") {
-    const t = TRACKS[LESSON_TAB], list = EXTRAS.filter(L => L.track === LESSON_TAB);
+    const t = TRACKS[LESSON_TAB], list = EXTRAS.concat(LOCKED).filter(L => L.track === LESSON_TAB).sort((a, b) => a.id - b.id);
     const weekly = list.filter(L => L.weekly).reverse(), base = list.filter(L => !L.weekly);
-    view.innerHTML = `<h2>${t.icon} ${t.name} <span class="zh">${t.zh}</span></h2>${segs}<p class="muted">${t.desc} A step up from the textbook — always open, no unlocking needed.</p>` +
+    view.innerHTML = `<h2>${t.icon} ${t.name} <span class="zh">${t.zh}</span></h2>${segs}<p class="muted">${t.desc} A step up from the textbook — no unlocking needed${LOCKED.length ? " (🔐 = members only)" : ""}.</p>` +
       (weekly.length ? `<h3>🗞️ This week's news 每週時事</h3>` + trackRows(weekly) + `<h3>📰 Everyday Taiwan reports</h3>` : "") + trackRows(base);
   } else {
-  view.innerHTML = `<h2>Lessons</h2>${segs}<p class="muted">From 《學華語向前走》Books 1–${Math.max(...LESSONS.map(L => L.book))} (${LESSONS.length} lessons), with 🇹🇼 everyday Taiwan extras for adults.</p>` +
-    LESSONS.map(L => `${L.num === 1 ? `<h3>📘 Book ${L.book} 第${"一二三四五六七八九十"[L.book - 1] || L.book}冊</h3>` : ""}<button class="card lrow ${L.id > S.lesson ? "locked" : ""}" data-l="${L.id}">
+  const BOOK = LESSONS.concat(LOCKED.filter(L => !L.track)).sort((a, b) => a.id - b.id);
+  view.innerHTML = `<h2>Lessons</h2>${segs}<p class="muted">From 《學華語向前走》Books 1–${Math.max(...BOOK.map(L => L.book))} (${BOOK.length} lessons), with 🇹🇼 everyday Taiwan extras for adults.</p>` +
+    BOOK.map(L => lockedOf(L.id) ? `${L.num === 1 ? `<h3>📘 Book ${L.book} 第${"一二三四五六七八九十"[L.book - 1] || L.book}冊</h3>` : ""}${lockedRow(L)}` : `${L.num === 1 ? `<h3>📘 Book ${L.book} 第${"一二三四五六七八九十"[L.book - 1] || L.book}冊</h3>` : ""}<button class="card lrow ${L.id > S.lesson ? "locked" : ""}" data-l="${L.id}">
       <div class="num">${L.num}</div><div class="lmain"><div class="lt2">${esc(L.zh)}</div><div class="muted small">${esc(L.en)}</div>
       <div class="bar sm"><i style="width:${lessonProgress(L.id)}%"></i></div></div><div class="chev">${L.id > S.lesson ? "🔒" : "›"}</div></button>`).join("");
   }
@@ -390,6 +402,7 @@ function renderLessons(tab) {
   view.querySelectorAll("[data-seg]").forEach(b => b.onclick = () => renderLessons(b.dataset.seg));
 }
 function renderLesson(id) {
+  if (!lessonOf(id)) return renderJoin(id);
   setTab("lessons");
   const L = lessonOf(id);
   const words = BY_LESSON[id].filter(i => i.kind === "word");
@@ -805,6 +818,7 @@ function renderSettings() {
   <button class="mini" id="test">🔊 Test voice</button>
   ${VOICES.some(v => /zh[-_]TW/i.test(v.lang)) ? "" : `<p class="muted small">No Taiwan (zh-TW) voice found on this device. On iPhone: Settings → Accessibility → Spoken Content → Voices → Chinese (Taiwan). On Android: install Google “Chinese (Taiwan)” voice data.</p>`}
   <p class="muted small">Speaking checks: ${SR ? "✅ supported in this browser" : "❌ not supported here — use Chrome or Safari"}</p></div>
+  ${accountCard()}
   <div class="card set"><b>Move progress between devices</b>
   <button class="btn ghost" id="cp">Copy progress code</button>
   <textarea id="code" placeholder="Paste a progress code here"></textarea><button class="btn ghost" id="ps">Load pasted code</button></div>
@@ -812,6 +826,7 @@ function renderSettings() {
   <button class="mini danger" id="rs">Reset all progress</button></div>
   <p class="muted small">Lesson content adapted from 《學華語向前走》第一至三冊, © 僑務委員會 (OCAC, Taiwan), used under its open licence. Audio uses your device's Taiwan Mandarin voice.</p>`;
   $("#back").onclick = renderHome;
+  wireAccount();
   $("#nm").onchange = e => { S.name = e.target.value.trim(); save(); };
   $("#gl").onchange = e => { S.goal = +e.target.value; save(); };
   $("#ph").onchange = e => { S.phon = e.target.value; save(); applyPhon(); };
@@ -829,6 +844,41 @@ function renderSettings() {
     catch (e) { toast("That code doesn't look right"); }
   };
   $("#rs").onclick = e => { const b = e.target; if (b.dataset.sure) { S = defaultState(); save(); renderHome(); toast("Progress reset"); } else { b.dataset.sure = 1; b.textContent = "Tap again to confirm reset"; } };
+}
+
+/* ========== MEMBERSHIP 會員 ========== */
+function accountCard() {
+  const st = MEMBER.status;
+  if (st === "free") return "";
+  return `<div class="card set"><b>Account 會員帳號</b><div class="acct"><span class="muted small">${MEMBER.email ? "Signed in as " + esc(MEMBER.email) : "Not signed in"} · ${{ member: "✅ Member", pending: "⏳ Not on the members list yet", guest: "Free lessons", offline: "⚠️ Couldn't reach the server" }[st] || ""}</span>
+    ${MEMBER.email ? `<button class="mini" id="so">Sign out</button>` : `<button class="mini" id="si">Sign in with Google</button>`}</div>${st === "member" ? "" : `<button class="mini" id="jn">🔐 About membership</button>`}</div>`;
+}
+function wireAccount() {
+  const si = $("#si"), so = $("#so"), jn = $("#jn");
+  if (si) si.onclick = () => memberSignIn();
+  if (so) so.onclick = () => memberSignOut();
+  if (jn) jn.onclick = () => renderJoin();
+}
+function renderJoin(id) {
+  setTab("lessons");
+  const L = id ? lockedOf(id) || lessonOf(id) : null, st = MEMBER.status, c = window.JOIN_CONTACT || {};
+  const contact = [c.email ? `✉️ <a href="mailto:${esc(c.email)}?subject=${encodeURIComponent("Step-by-Step Mandarin membership")}">${esc(c.email)}</a>` : "", c.line ? `LINE ID: <b>${esc(c.line)}</b>` : "", c.page ? `<a href="${esc(c.page)}" target="_blank" rel="noopener">More about membership</a>` : ""].filter(Boolean).join("<br>");
+  view.innerHTML = `<button class="back" id="back">‹ Lessons</button>
+  ${L ? `<div class="tag">🔐 Members only</div><h2 class="zh-h">${esc(L.zh)}</h2>${pyHTML(L.py)}<p class="en">${esc(L.en)}</p>` : `<h2>🔐 Membership 會員</h2>`}
+  <div class="card join">
+    <p><b>Free:</b> the first 3 lessons of every section — Textbook, Taiwan Life, Easy News and weekly news.<br><b>Members:</b> all ${LESSONS.length + EXTRAS.length + LOCKED.length} lessons, with new weekly news every week.</p>
+    ${st === "free" || st === "offline" ? `<p class="muted small">${st === "offline" ? "Couldn't reach the members server — check your connection and reload." : "Sign-in isn't switched on yet."}</p>`
+      : st === "pending" ? `<div class="note">You're signed in as <b>${esc(MEMBER.email)}</b>, but this account isn't on the members list yet. Once your teacher adds it, reload this page.</div><button class="mini" id="so">Use a different Google account</button>`
+      : st === "member" ? `<div class="note good">✅ You're a member.</div>`
+      : `<p>Already a member? Sign in with the Google account you gave your teacher.</p><button class="btn" id="si">Sign in with Google</button>`}
+    <h3>How to join</h3>
+    <p class="small">Contact Teacher Tina with the Gmail address you'd like to use. After payment, she adds it to the members list and every lesson unlocks when you sign in.</p>
+    ${contact ? `<p class="small">${contact}</p>` : ""}
+  </div>
+  <p class="muted small">Your practice progress is saved on this device and is kept when you become a member.</p>`;
+  $("#back").onclick = () => renderLessons();
+  wireAccount();
+  if (MEMBER.status === "pending") { const so = $("#so"); so.onclick = async () => { await FB.auth.signOut(); memberSignIn(); }; }
 }
 
 /* ========== READ-ALONG 課文朗讀 ========== */
