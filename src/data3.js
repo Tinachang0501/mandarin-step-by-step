@@ -56,9 +56,35 @@ LESSONS.push(
     { t: "請先…", en: "Polite instruction: 請 = please, 先 = first.", ex: ["請先打開課本。"] }
   ],
   roleplay: [
-    { npc: "放假的時候你做了什麼？;fàngjià de shíhòu nǐ zuò le shénme?;What did you do in the holidays?", expect: [["去"], ["在家"], ["了"]], hint: "我去台灣玩了。;wǒ qù Táiwān wán le.;I went to Taiwan.", ok: "好棒喔！;hǎo bàng o!;Brilliant!" },
-    { npc: "你天天練習中文嗎？;nǐ tiāntiān liànxí zhōngwén ma?;Do you practise Chinese every day?", expect: [["天天"], ["練習"], ["不"], ["有時候"]], hint: "對，我天天練習寫字。;duì, wǒ tiāntiān liànxí xiě zì.;Yes, I practise writing characters every day.", ok: "很好！;hěn hǎo!;Very good!" },
-    { npc: "我們現在開始上課吧！;wǒmen xiànzài kāishǐ shàng kè ba!;Let's start the lesson now!", expect: [["好"], ["遊戲"], ["等"]], hint: "好！今天會玩遊戲嗎？;hǎo! jīntiān huì wán yóuxì ma?;OK! Will we play games today?", ok: "等一下，先打開課本！;děng yíxià, xiān dǎkāi kèběn!;In a moment — open your book first!" }
+    { npc: "放假的時候你做了什麼？;fàngjià de shíhòu nǐ zuò le shénme?;What did you do in the holidays?", expect: [["去"], ["在家"], ["了"]], hint: "我去台灣玩了。;wǒ qù Táiwān wán le.;I went to Taiwan.", ok: "好棒喔！;hǎo bàng o!;Brilliant!",
+      reacts: [
+        { if: [["在家"], ["沒有"], ["沒去"]], say: "在家休息也很好啊！;zài jiā xiūxí yě hěn hǎo a!;Resting at home is nice too!" },
+        { if: [["台灣"]], say: "台灣很好玩吧！;Táiwān hěn hǎowán ba!;Taiwan's great fun, isn't it!" },
+        { if: [["玩"], ["旅行"]], say: "哇，聽起來好好玩喔！;wa, tīngqǐlái hǎo hǎowán o!;Wow, that sounds like great fun!" }
+      ],
+      qa: [
+        { if: [["你呢"], ["你做"], ["你去"]], say: "我回南部看爺爺奶奶了。;wǒ huí nánbù kàn yéye nǎinai le.;I went down south to see my grandparents." },
+        { if: [["好玩嗎"], ["怎麼樣"]], say: "很好玩，我吃了很多好吃的！;hěn hǎowán, wǒ chī le hěn duō hǎochī de!;Great fun — I ate loads of good food!" }
+      ] },
+    { npc: "你天天練習中文嗎？;nǐ tiāntiān liànxí zhōngwén ma?;Do you practise Chinese every day?", expect: [["天天"], ["練習"], ["不"], ["有時候"]], hint: "對，我天天練習寫字。;duì, wǒ tiāntiān liànxí xiě zì.;Yes, I practise writing characters every day.", ok: "很好！;hěn hǎo!;Very good!",
+      reacts: [
+        { if: [["不"], ["沒有"], ["有時候"]], say: "沒關係，有空就練習吧！;méi guānxi, yǒu kòng jiù liànxí ba!;No worries — just practise when you're free!" },
+        { if: [["天天"], ["對"], ["是"]], say: "你好認真喔！;nǐ hǎo rènzhēn o!;You're so hard-working!" }
+      ],
+      qa: [
+        { if: [["怎麼練習"], ["怎麼"]], say: "每天聽一點、說一點，就會進步！;měitiān tīng yìdiǎn, shuō yìdiǎn, jiù huì jìnbù!;Listen a bit and speak a bit every day, and you'll improve!" },
+        { if: [["你呢"], ["你天天"], ["你也"]], say: "我天天練習英文，可是好難喔！;wǒ tiāntiān liànxí yīngwén, kěshì hǎo nán o!;I practise English every day, but it's so hard!" }
+      ] },
+    { npc: "我們現在開始上課吧！;wǒmen xiànzài kāishǐ shàng kè ba!;Let's start the lesson now!", expect: [["好"], ["遊戲"], ["等"]], hint: "好！今天會玩遊戲嗎？;hǎo! jīntiān huì wán yóuxì ma?;OK! Will we play games today?", ok: "好，請打開課本！;hǎo, qǐng dǎkāi kèběn!;Right, please open your books!",
+      reacts: [
+        { if: [["等"]], say: "好，我等你一下喔！;hǎo, wǒ děng nǐ yíxià o!;OK, I'll wait a moment for you!" },
+        { if: [["遊戲"]], say: "好啊，先打開課本喔！;hǎo a, xiān dǎkāi kèběn o!;Sure — open your book first!" }
+      ],
+      qa: [
+        { if: [["遊戲"]], say: "會，下課前我們玩遊戲！;huì, xià kè qián wǒmen wán yóuxì!;Yes — we'll play a game before the end of class!" },
+        { if: [["幾頁"], ["第幾課"]], say: "我們從第十頁開始。;wǒmen cóng dì shí yè kāishǐ.;We'll start from page ten." },
+        { if: [["學什麼"], ["什麼"]], say: "今天我們學新的生字。;jīntiān wǒmen xué xīn de shēngzì.;Today we're learning new characters." }
+      ] }
   ]
 },
 {
@@ -120,9 +146,36 @@ LESSONS.push(
     { t: "Verb + 了 + object，再…", en: "“After doing X, (then) …”.", ex: ["吃了餅乾，我們再一起看書。"] }
   ],
   roleplay: [
-    { npc: "你回來了！今天怎麼樣？;nǐ huílái le! jīntiān zěnmeyàng?;You're back! How was today?", expect: [["開心"], ["好"], ["累"], ["不錯"]], hint: "我很開心！;wǒ hěn kāixīn!;I had a great day!", ok: "太好了！;tài hǎo le!;Brilliant!" },
-    { npc: "你累不累？;nǐ lèi bú lèi?;Are you tired?", expect: [["累"]], hint: "我很累，也很餓。;wǒ hěn lèi, yě hěn è.;I'm tired, and hungry too.", ok: "那我們去吃點東西吧！;nà wǒmen qù chī diǎn dōngxi ba!;Let's go and get something to eat, then!" },
-    { npc: "你想先吃東西，還是先休息？;nǐ xiǎng xiān chī dōngxi, háishì xiān xiūxí?;Do you want to eat first, or rest first?", expect: [["先"], ["吃"], ["休息"]], hint: "我想先吃東西，再休息。;wǒ xiǎng xiān chī dōngxi, zài xiūxí.;I'd like to eat first, then rest.", ok: "好啊！;hǎo a!;Sure!" }
+    { npc: "你回來了！今天怎麼樣？;nǐ huílái le! jīntiān zěnmeyàng?;You're back! How was today?", expect: [["開心"], ["好"], ["累"], ["不錯"]], hint: "我很開心！;wǒ hěn kāixīn!;I had a great day!", ok: "這樣啊！;zhèyàng a!;Ah, I see!",
+      reacts: [
+        { if: [["不好"], ["不開心"], ["不太"]], say: "唉，辛苦你了，休息一下吧！;āi, xīnkǔ nǐ le, xiūxí yíxià ba!;Aw, poor you — have a little rest!" },
+        { if: [["累"]], say: "辛苦了，快坐下來吧！;xīnkǔ le, kuài zuò xiàlái ba!;You must be tired — come and sit down!" },
+        { if: [["開心"], ["不錯"], ["好"]], say: "太好了！看你笑得好開心！;tài hǎo le! kàn nǐ xiào de hǎo kāixīn!;Brilliant! You look so happy!" }
+      ],
+      qa: [
+        { if: [["你呢"], ["你今天"]], say: "我今天也很好，謝謝！;wǒ jīntiān yě hěn hǎo, xièxie!;I've had a good day too, thanks!" },
+        { if: [["跑"], ["比賽"]], say: "聽說你跑得最快，好厲害！;tīngshuō nǐ pǎo de zuì kuài, hǎo lìhài!;I hear you were the fastest — amazing!" }
+      ] },
+    { npc: "你累不累？;nǐ lèi bú lèi?;Are you tired?", expect: [["累"]], hint: "我很累，也很餓。;wǒ hěn lèi, yě hěn è.;I'm tired, and hungry too.", ok: "那我們去吃點東西吧！;nà wǒmen qù chī diǎn dōngxi ba!;Let's go and get something to eat, then!",
+      reacts: [
+        { if: [["不累"], ["不會"]], say: "哇，你精神真好！;wa, nǐ jīngshén zhēn hǎo!;Wow, you're full of beans!" },
+        { if: [["餓"]], say: "那我們快去吃東西吧！;nà wǒmen kuài qù chī dōngxi ba!;Then let's hurry and get some food!" },
+        { if: [["累"]], say: "辛苦了，今天早點睡喔！;xīnkǔ le, jīntiān zǎo diǎn shuì o!;Poor you — get an early night tonight!" }
+      ],
+      qa: [
+        { if: [["吃什麼"]], say: "我想吃牛肉麵！;wǒ xiǎng chī niúròumiàn!;I fancy beef noodles!" },
+        { if: [["你呢"], ["你累"]], say: "我還好，不太累。;wǒ hái hǎo, bú tài lèi.;I'm OK, not too tired." }
+      ] },
+    { npc: "你想先吃東西，還是先休息？;nǐ xiǎng xiān chī dōngxi, háishì xiān xiūxí?;Do you want to eat first, or rest first?", expect: [["先"], ["吃"], ["休息"]], hint: "我想先吃東西，再休息。;wǒ xiǎng xiān chī dōngxi, zài xiūxí.;I'd like to eat first, then rest.", ok: "好啊！;hǎo a!;Sure!",
+      reacts: [
+        { if: [["先休息"], ["先睡"]], say: "好，你先休息，我等你。;hǎo, nǐ xiān xiūxí, wǒ děng nǐ.;OK, you rest first — I'll wait for you." },
+        { if: [["吃"]], say: "好，我們去吃好吃的！;hǎo, wǒmen qù chī hǎochī de!;OK, let's go and eat something tasty!" },
+        { if: [["休息"]], say: "好，你先好好休息吧！;hǎo, nǐ xiān hǎohǎo xiūxí ba!;OK, have a good rest first!" }
+      ],
+      qa: [
+        { if: [["吃什麼"]], say: "冰箱裡有水餃喔！;bīngxiāng lǐ yǒu shuǐjiǎo o!;There are dumplings in the fridge!" },
+        { if: [["你呢"], ["你想"]], say: "我想先吃，我好餓喔！;wǒ xiǎng xiān chī, wǒ hǎo è o!;I'd eat first — I'm starving!" }
+      ] }
   ]
 },
 {
@@ -185,9 +238,34 @@ LESSONS.push(
     { t: "Adjective + 的", en: "“The … one”: the noun can be dropped — 太貴的 = an expensive one.", ex: ["不要買太貴的。"] }
   ],
   roleplay: [
-    { npc: "歡迎光臨！你要買什麼？;huānyíng guānglín! nǐ yào mǎi shénme?;Welcome! What would you like?", expect: [["買"], ["要"]], hint: "我要買筆記本。;wǒ yào mǎi bǐjìběn.;I'd like a notebook.", ok: "好，在這裡。;hǎo, zài zhèlǐ.;OK, here you are." },
-    { npc: "你要幾本？;nǐ yào jǐ běn?;How many would you like?", expect: [["本"]], hint: "我要三本。;wǒ yào sān běn.;Three, please.", ok: "沒問題！;méi wèntí!;No problem!" },
-    { npc: "還要別的嗎？;hái yào bié de ma?;Anything else?", expect: [["不用"], ["多少錢"], ["要"]], hint: "不用了，一共多少錢？;bú yòng le, yígòng duōshǎo qián?;No thanks. How much is that altogether?", ok: "一共三十六塊，謝謝！;yígòng sānshíliù kuài, xièxie!;That's 36 dollars altogether. Thank you!" }
+    { npc: "歡迎光臨！你要買什麼？;huānyíng guānglín! nǐ yào mǎi shénme?;Welcome! What would you like?", expect: [["買"], ["要"]], hint: "我要買筆記本。;wǒ yào mǎi bǐjìběn.;I'd like a notebook.", ok: "好，在這裡。;hǎo, zài zhèlǐ.;OK, here you are.",
+      reacts: [
+        { if: [["不要"], ["看看"]], say: "沒問題，慢慢看！;méi wèntí, mànmàn kàn!;No problem — take your time!" },
+        { if: [["鉛筆"]], say: "鉛筆在這裡，有很多顏色喔！;qiānbǐ zài zhèlǐ, yǒu hěn duō yánsè o!;Pencils are here — lots of colours!" },
+        { if: [["筆記本"], ["本子"]], say: "筆記本在這邊，請看看。;bǐjìběn zài zhèbiān, qǐng kànkàn.;The notebooks are over here — have a look." }
+      ],
+      qa: [
+        { if: [["多少錢"], ["幾塊"]], say: "鉛筆一枝十塊，筆記本一本十二塊。;qiānbǐ yì zhī shí kuài, bǐjìběn yì běn shí'èr kuài.;Pencils are 10 dollars each, notebooks 12." },
+        { if: [["有"]], say: "有啊，在這邊！;yǒu a, zài zhèbiān!;Yes, over here!" }
+      ] },
+    { npc: "你要幾本？;nǐ yào jǐ běn?;How many would you like?", expect: [["本"]], hint: "我要三本。;wǒ yào sān běn.;Three, please.", ok: "沒問題！;méi wèntí!;No problem!",
+      reacts: [
+        { if: [["一本"]], say: "一本，沒問題！;yì běn, méi wèntí!;Just one — no problem!" },
+        { if: [["十"]], say: "哇，買這麼多！;wa, mǎi zhème duō!;Wow, that's a lot!" }
+      ],
+      qa: [
+        { if: [["多少錢"], ["幾塊"]], say: "一本十二塊。;yì běn shí'èr kuài.;Twelve dollars each." },
+        { if: [["顏色"]], say: "有紅色、藍色和黃色。;yǒu hóngsè, lánsè hé huángsè.;There's red, blue and yellow." }
+      ] },
+    { npc: "還要別的嗎？;hái yào bié de ma?;Anything else?", expect: [["不用"], ["多少錢"], ["要"]], hint: "不用了，一共多少錢？;bú yòng le, yígòng duōshǎo qián?;No thanks. How much is that altogether?", ok: "好的，謝謝你！;hǎo de, xièxie nǐ!;Right — thank you!",
+      reacts: [
+        { if: [["不用"], ["不要"], ["沒有"]], say: "好的，馬上幫你算。;hǎo de, mǎshàng bāng nǐ suàn.;Right, I'll add it up for you." },
+        { if: [["要"]], say: "好，你慢慢看！;hǎo, nǐ mànmàn kàn!;Sure, take your time!" }
+      ],
+      qa: [
+        { if: [["多少錢"], ["一共"], ["幾塊"]], say: "一共三十六塊，謝謝！;yígòng sānshíliù kuài, xièxie!;That's 36 dollars altogether. Thank you!" },
+        { if: [["刷卡"], ["信用卡"]], say: "可以啊，刷卡也可以。;kěyǐ a, shuākǎ yě kěyǐ.;Sure, cards are fine too." }
+      ] }
   ]
 },
 {
@@ -251,9 +329,37 @@ LESSONS.push(
     { t: "別 + verb", en: "“Don't …” — 別忘了 = don't forget.", ex: ["別忘了還要買草莓蛋糕。"] }
   ],
   roleplay: [
-    { npc: "你的生日是幾月幾號？;nǐ de shēngrì shì jǐ yuè jǐ hào?;When is your birthday?", expect: [["月"], ["號"]], hint: "我的生日是五月十號。;wǒ de shēngrì shì wǔ yuè shí hào.;My birthday is 10 May.", ok: "我記住了！;wǒ jìzhù le!;Got it — I'll remember!" },
-    { npc: "生日的時候你想做什麼？;shēngrì de shíhòu nǐ xiǎng zuò shénme?;What would you like to do on your birthday?", expect: [["想"], ["請"], ["吃"]], hint: "我想請朋友來家裡玩。;wǒ xiǎng qǐng péngyǒu lái jiālǐ wán.;I'd like to have friends round.", ok: "好好玩喔！;hǎo hǎowán o!;Sounds fun!" },
-    { npc: "你要喝什麼飲料？;nǐ yào hē shénme yǐnliào?;What would you like to drink?", expect: [["奶茶"], ["可樂"], ["汽水"], ["茶"], ["水"], ["咖啡"], ["要"]], hint: "我要珍珠奶茶，半糖少冰。;wǒ yào zhēnzhū nǎichá, bàn táng shǎo bīng.;Bubble tea, half sugar, less ice.", ok: "好，馬上來！;hǎo, mǎshàng lái!;Coming right up!" }
+    { npc: "你的生日是幾月幾號？;nǐ de shēngrì shì jǐ yuè jǐ hào?;When is your birthday?", expect: [["月"], ["號"]], hint: "我的生日是五月十號。;wǒ de shēngrì shì wǔ yuè shí hào.;My birthday is 10 May.", ok: "我記住了！;wǒ jìzhù le!;Got it — I'll remember!",
+      reacts: [
+        { if: [["九月"], ["十月"], ["十一月"]], say: "是秋天的生日耶！;shì qiūtiān de shēngrì ye!;An autumn birthday!" },
+        { if: [["十二月"], ["一月"], ["二月"]], say: "是冬天的生日耶！;shì dōngtiān de shēngrì ye!;A winter birthday!" },
+        { if: [["三月"], ["四月"], ["五月"]], say: "是春天的生日耶！;shì chūntiān de shēngrì ye!;A spring birthday!" },
+        { if: [["六月"], ["七月"], ["八月"]], say: "是夏天的生日耶！;shì xiàtiān de shēngrì ye!;A summer birthday!" }
+      ],
+      qa: [
+        { if: [["你呢"], ["你的生日"], ["你的"]], say: "我的生日快到了喔！;wǒ de shēngrì kuài dào le o!;Mine's coming up soon!" },
+        { if: [["為什麼"]], say: "因為我要祝你生日快樂啊！;yīnwèi wǒ yào zhù nǐ shēngrì kuàilè a!;Because I want to wish you happy birthday!" }
+      ] },
+    { npc: "生日的時候你想做什麼？;shēngrì de shíhòu nǐ xiǎng zuò shénme?;What would you like to do on your birthday?", expect: [["想"], ["請"], ["吃"]], hint: "我想請朋友來家裡玩。;wǒ xiǎng qǐng péngyǒu lái jiālǐ wán.;I'd like to have friends round.", ok: "好好玩喔！;hǎo hǎowán o!;Sounds fun!",
+      reacts: [
+        { if: [["不想"], ["不知道"], ["沒有"]], say: "沒關係，慢慢想！;méi guānxi, mànmàn xiǎng!;No rush — have a think!" },
+        { if: [["吃"]], say: "好棒，生日就是要吃好吃的！;hǎo bàng, shēngrì jiù shì yào chī hǎochī de!;Brilliant — birthdays are for good food!" },
+        { if: [["朋友"], ["請"]], say: "好熱鬧喔，一定很好玩！;hǎo rènào o, yídìng hěn hǎowán!;How lively — it'll be great fun!" }
+      ],
+      qa: [
+        { if: [["可以來"], ["你要來"], ["你來"], ["你會來"]], say: "好啊，我一定去！;hǎo a, wǒ yídìng qù!;Sure, I'll definitely come!" },
+        { if: [["你呢"], ["你想"]], say: "我想跟家人去吃火鍋。;wǒ xiǎng gēn jiārén qù chī huǒguō.;I'd like to go for hot pot with my family." }
+      ] },
+    { npc: "你要喝什麼飲料？;nǐ yào hē shénme yǐnliào?;What would you like to drink?", expect: [["奶茶"], ["可樂"], ["汽水"], ["茶"], ["水"], ["咖啡"], ["要"]], hint: "我要珍珠奶茶，半糖少冰。;wǒ yào zhēnzhū nǎichá, bàn táng shǎo bīng.;Bubble tea, half sugar, less ice.", ok: "好，馬上來！;hǎo, mǎshàng lái!;Coming right up!",
+      reacts: [
+        { if: [["不要"], ["不用"], ["不喝"]], say: "好，想喝再跟我說喔！;hǎo, xiǎng hē zài gēn wǒ shuō o!;OK — just tell me if you want something!" },
+        { if: [["奶茶"]], say: "好，奶茶馬上來！;hǎo, nǎichá mǎshàng lái!;OK, one milk tea coming up!" },
+        { if: [["可樂"], ["汽水"]], say: "好，給你冰的！;hǎo, gěi nǐ bīng de!;OK, a nice cold one for you!" }
+      ],
+      qa: [
+        { if: [["有什麼"], ["有沒有"], ["哪些"]], say: "有奶茶、可樂和果汁。;yǒu nǎichá, kělè hé guǒzhī.;There's milk tea, cola and juice." },
+        { if: [["你呢"], ["你喝"], ["你要"]], say: "我要一杯紅茶。;wǒ yào yì bēi hóngchá.;I'll have a black tea." }
+      ] }
   ]
 },
 {
@@ -320,9 +426,42 @@ LESSONS.push(
     { t: "還是…好 / 比較…", en: "還是 X 好 = X is better after all; 比較 = more (by comparison).", ex: ["還是夏天好，比較舒服。"] }
   ],
   roleplay: [
-    { npc: "倫敦今天天氣怎麼樣？;Lúndūn jīntiān tiānqì zěnmeyàng?;What's the weather like in London today?", expect: [["冷"], ["熱"], ["雨"], ["涼"], ["好"], ["暖"]], hint: "今天很冷，還下雨。;jīntiān hěn lěng, hái xià yǔ.;It's cold today, and it's raining too.", ok: "要多穿一點衣服喔！;yào duō chuān yìdiǎn yīfú o!;Make sure you wrap up warm!" },
-    { npc: "現在大概幾度？;xiànzài dàgài jǐ dù?;Roughly what's the temperature now?", expect: [["度"]], hint: "差不多五度。;chàbuduō wǔ dù.;About five degrees.", ok: "哇，好冷！台北現在二十度。;wa, hǎo lěng! Táiběi xiànzài èrshí dù.;Wow, that's cold! It's 20 in Taipei now." },
-    { npc: "你喜歡什麼季節？;nǐ xǐhuān shénme jìjié?;Which season do you like?", expect: [["天"], ["喜歡"]], hint: "我喜歡春天，比較舒服。;wǒ xǐhuān chūntiān, bǐjiào shūfú.;I like spring — it's more comfortable.", ok: "我也是！;wǒ yě shì!;Me too!" }
+    { npc: "倫敦今天天氣怎麼樣？;Lúndūn jīntiān tiānqì zěnmeyàng?;What's the weather like in London today?", expect: [["冷"], ["熱"], ["雨"], ["涼"], ["好"], ["暖"]], hint: "今天很冷，還下雨。;jīntiān hěn lěng, hái xià yǔ.;It's cold today, and it's raining too.", ok: "這樣啊！;zhèyàng a!;Ah, I see!",
+      reacts: [
+        { if: [["不冷"], ["不太冷"], ["不熱"], ["不太熱"], ["暖"]], say: "真好，很舒服吧！;zhēn hǎo, hěn shūfú ba!;Lovely — nice and comfy!" },
+        { if: [["雨"]], say: "下雨啊，記得帶傘喔！;xià yǔ a, jìde dài sǎn o!;Rain? Remember your umbrella!" },
+        { if: [["不好"], ["不太好"]], say: "那今天就待在家吧！;nà jīntiān jiù dāi zài jiā ba!;Stay in today, then!" },
+        { if: [["冷"], ["涼"]], say: "要多穿一點衣服喔！;yào duō chuān yìdiǎn yīfú o!;Make sure you wrap up warm!" },
+        { if: [["熱"]], say: "要多喝水喔！;yào duō hē shuǐ o!;Make sure you drink lots of water!" },
+        { if: [["好"]], say: "天氣好，可以出去走走！;tiānqì hǎo, kěyǐ chūqù zǒuzǒu!;Nice weather — you can go out for a stroll!" }
+      ],
+      qa: [
+        { if: [["台北"], ["台灣"], ["你那裡"], ["你呢"]], say: "台北今天不冷不熱，很舒服。;Táiběi jīntiān bù lěng bú rè, hěn shūfú.;It's neither hot nor cold in Taipei today — lovely." }
+      ] },
+    { npc: "現在大概幾度？;xiànzài dàgài jǐ dù?;Roughly what's the temperature now?", expect: [["度"]], hint: "差不多五度。;chàbuduō wǔ dù.;About five degrees.", ok: "台北現在二十度。;Táiběi xiànzài èrshí dù.;It's 20 degrees in Taipei now.",
+      reacts: [
+        { if: [["三十"]], say: "哇，好熱！台北現在才二十度。;wa, hǎo rè! Táiběi xiànzài cái èrshí dù.;Wow, that's hot! It's only 20 in Taipei now." },
+        { if: [["二十"]], say: "跟台北差不多耶！台北現在二十度。;gēn Táiběi chàbuduō ye! Táiběi xiànzài èrshí dù.;About the same as Taipei! It's 20 here now." },
+        { if: [["十"]], say: "有點涼喔！台北現在二十度。;yǒudiǎn liáng o! Táiběi xiànzài èrshí dù.;A bit cool! It's 20 in Taipei now." },
+        { if: [["零"], ["負"], ["一度"], ["兩度"], ["二度"], ["三度"], ["四度"], ["五度"], ["六度"], ["七度"], ["八度"], ["九度"]], say: "哇，好冷！台北現在二十度。;wa, hǎo lěng! Táiběi xiànzài èrshí dù.;Wow, that's cold! It's 20 in Taipei now." }
+      ],
+      qa: [
+        { if: [["下雪"]], say: "台北不太會下雪喔。;Táiběi bú tài huì xià xuě o.;It hardly ever snows in Taipei." },
+        { if: [["台北"], ["你那裡"], ["你呢"]], say: "我這裡二十度，不冷不熱。;wǒ zhèlǐ èrshí dù, bù lěng bú rè.;It's 20 here — not hot, not cold." }
+      ] },
+    { npc: "你喜歡什麼季節？;nǐ xǐhuān shénme jìjié?;Which season do you like?", expect: [["天"], ["喜歡"]], hint: "我喜歡春天，比較舒服。;wǒ xǐhuān chūntiān, bǐjiào shūfú.;I like spring — it's more comfortable.", ok: "很好啊！;hěn hǎo a!;Nice!",
+      reacts: [
+        { if: [["不喜歡"]], say: "每個人都不一樣嘛！;měi ge rén dōu bù yíyàng ma!;Everyone's different!" },
+        { if: [["春天"]], say: "我也是！春天的花好漂亮。;wǒ yě shì! chūntiān de huā hǎo piàoliàng.;Me too! Spring flowers are so pretty." },
+        { if: [["夏天"]], say: "夏天可以去海邊玩！;xiàtiān kěyǐ qù hǎibiān wán!;You can go to the beach in summer!" },
+        { if: [["秋天"]], say: "秋天很涼快，很舒服！;qiūtiān hěn liángkuài, hěn shūfú!;Autumn's nice and cool — so pleasant!" },
+        { if: [["冬天"]], say: "冬天可以吃火鍋，真棒！;dōngtiān kěyǐ chī huǒguō, zhēn bàng!;You can have hot pot in winter — great!" }
+      ],
+      qa: [
+        { if: [["台灣"], ["台北"]], say: "台灣的夏天很長，很熱喔！;Táiwān de xiàtiān hěn cháng, hěn rè o!;Summers in Taiwan are long and hot!" },
+        { if: [["你呢"], ["你喜歡"], ["你最喜歡"]], say: "我最喜歡春天，不冷不熱。;wǒ zuì xǐhuān chūntiān, bù lěng bú rè.;I like spring best — not too hot, not too cold." },
+        { if: [["為什麼"]], say: "因為天氣很舒服啊！;yīnwèi tiānqì hěn shūfú a!;Because the weather's so nice!" }
+      ] }
   ]
 },
 {
@@ -389,9 +528,34 @@ LESSONS.push(
     { t: "Verb + 在 + place", en: "Where something ends up: 掛在窗戶上 = hang on the window.", ex: ["買一些彩色的燈掛在窗戶上。", "買一隻聖誕襪掛在房間裡。"] }
   ],
   roleplay: [
-    { npc: "聖誕節快到了！你想要什麼禮物？;Shèngdànjié kuài dào le! nǐ xiǎng yào shénme lǐwù?;Christmas is nearly here! What present would you like?", expect: [["想要"], ["要"], ["禮物"]], hint: "我想要一本中文書。;wǒ xiǎng yào yì běn zhōngwén shū.;I'd like a Chinese book.", ok: "好主意！;hǎo zhǔyì!;Good idea!" },
-    { npc: "英國人聖誕節做什麼？;Yīngguó rén Shèngdànjié zuò shénme?;What do British people do at Christmas?", expect: [["吃"], ["家"], ["禮物"], ["看"], ["送"]], hint: "我們跟家人一起吃飯，送禮物。;wǒmen gēn jiārén yìqǐ chī fàn, sòng lǐwù.;We have a meal with family and give presents.", ok: "好溫馨喔！;hǎo wēnxīn o!;How lovely!" },
-    { npc: "你會寄聖誕卡片嗎？;nǐ huì jì shèngdàn kǎpiàn ma?;Do you send Christmas cards?", expect: [["會"], ["寄"], ["不"]], hint: "會，我會寄卡片給朋友。;huì, wǒ huì jì kǎpiàn gěi péngyǒu.;Yes, I send cards to friends.", ok: "那也寄一張給我吧！;nà yě jì yì zhāng gěi wǒ ba!;Then send one to me too!" }
+    { npc: "聖誕節快到了！你想要什麼禮物？;Shèngdànjié kuài dào le! nǐ xiǎng yào shénme lǐwù?;Christmas is nearly here! What present would you like?", expect: [["想要"], ["要"], ["禮物"]], hint: "我想要一本中文書。;wǒ xiǎng yào yì běn zhōngwén shū.;I'd like a Chinese book.", ok: "好主意！;hǎo zhǔyì!;Good idea!",
+      reacts: [
+        { if: [["不要"], ["不想"], ["不用"], ["沒有"]], say: "真的嗎？你好特別喔！;zhēn de ma? nǐ hǎo tèbié o!;Really? You're one of a kind!" },
+        { if: [["書"]], say: "看書很好，我也喜歡！;kàn shū hěn hǎo, wǒ yě xǐhuān!;Reading's great — I love it too!" },
+        { if: [["手機"], ["電腦"]], say: "哇，那個很貴耶！;wa, nàge hěn guì ye!;Wow, that's pricey!" }
+      ],
+      qa: [
+        { if: [["你呢"], ["你想要"], ["你要"]], say: "我想要一條新的圍巾。;wǒ xiǎng yào yì tiáo xīn de wéijīn.;I'd like a new scarf." },
+        { if: [["送我"], ["給我"]], say: "好啊，我會想想看！;hǎo a, wǒ huì xiǎngxiǎngkàn!;OK, I'll have a think!" }
+      ] },
+    { npc: "英國人聖誕節做什麼？;Yīngguó rén Shèngdànjié zuò shénme?;What do British people do at Christmas?", expect: [["吃"], ["家"], ["禮物"], ["看"], ["送"]], hint: "我們跟家人一起吃飯，送禮物。;wǒmen gēn jiārén yìqǐ chī fàn, sòng lǐwù.;We have a meal with family and give presents.", ok: "好溫馨喔！;hǎo wēnxīn o!;How lovely!",
+      reacts: [
+        { if: [["火雞"]], say: "火雞！我還沒吃過耶！;huǒjī! wǒ hái méi chī guò ye!;Turkey! I've never had it!" },
+        { if: [["電視"]], say: "一起看電視，好輕鬆喔！;yìqǐ kàn diànshì, hǎo qīngsōng o!;Watching telly together — so relaxing!" },
+        { if: [["禮物"], ["送"]], say: "收到禮物一定很開心！;shōudào lǐwù yídìng hěn kāixīn!;Getting presents must be so exciting!" }
+      ],
+      qa: [
+        { if: [["台灣"], ["你們"], ["你呢"]], say: "台灣也有人過聖誕節，可是不放假。;Táiwān yě yǒu rén guò Shèngdànjié, kěshì bú fàngjià.;People celebrate Christmas in Taiwan too, but there's no day off." },
+        { if: [["你家"], ["你會"]], say: "我會跟朋友去吃大餐！;wǒ huì gēn péngyǒu qù chī dàcān!;I'm going out for a big meal with friends!" }
+      ] },
+    { npc: "你會寄聖誕卡片嗎？;nǐ huì jì shèngdàn kǎpiàn ma?;Do you send Christmas cards?", expect: [["會"], ["寄"], ["不"]], hint: "會，我會寄卡片給朋友。;huì, wǒ huì jì kǎpiàn gěi péngyǒu.;Yes, I send cards to friends.", ok: "那也寄一張給我吧！;nà yě jì yì zhāng gěi wǒ ba!;Then send one to me too!",
+      reacts: [
+        { if: [["不會"], ["不寄"], ["不"], ["沒有"]], say: "沒關係，現在大家都傳訊息了。;méi guānxi, xiànzài dàjiā dōu chuán xùnxí le.;No worries — everyone sends messages now." }
+      ],
+      qa: [
+        { if: [["地址"]], say: "我等一下傳給你！;wǒ děng yíxià chuán gěi nǐ!;I'll send it to you in a bit!" },
+        { if: [["你呢"], ["你會"], ["你寄"]], say: "我會寄卡片給英國的朋友。;wǒ huì jì kǎpiàn gěi Yīngguó de péngyǒu.;I send cards to friends in the UK." }
+      ] }
   ]
 },
 {
@@ -458,9 +622,35 @@ LESSONS.push(
     { t: "給 + person + 打電話", en: "Ring someone — 給 comes before the person.", ex: ["我給你媽媽打電話。"] }
   ],
   roleplay: [
-    { npc: "你怎麼了？臉色不太好。;nǐ zěnme le? liǎnsè bú tài hǎo.;What's wrong? You don't look well.", expect: [["痛"], ["不舒服"], ["感冒"], ["發燒"], ["累"]], hint: "我頭很痛，好像感冒了。;wǒ tóu hěn tòng, hǎoxiàng gǎnmào le.;I've got a bad headache — I think I've caught a cold.", ok: "真糟糕！;zhēn zāogāo!;Oh no!" },
-    { npc: "你什麼時候開始覺得不舒服？;nǐ shénme shíhòu kāishǐ juéde bù shūfú?;When did you start feeling unwell?", expect: [["早上"], ["昨天"], ["晚上"], ["今天"], ["下午"], ["時候"]], hint: "昨天晚上就有點不舒服。;zuótiān wǎnshàng jiù yǒudiǎn bù shūfú.;I felt a bit poorly last night already.", ok: "你要多喝水，多休息。;nǐ yào duō hē shuǐ, duō xiūxí.;Drink lots of water and get plenty of rest." },
-    { npc: "要不要我陪你去看醫生？;yào bú yào wǒ péi nǐ qù kàn yīshēng?;Shall I come to the doctor with you?", expect: [["要"], ["好"], ["謝謝"], ["不用"]], hint: "好，謝謝你！;hǎo, xièxie nǐ!;Yes please, thank you!", ok: "別客氣，記得帶健保卡！;bié kèqì, jìde dài jiànbǎokǎ!;No problem — remember your health card!" }
+    { npc: "你怎麼了？臉色不太好。;nǐ zěnme le? liǎnsè bú tài hǎo.;What's wrong? You don't look well.", expect: [["痛"], ["不舒服"], ["感冒"], ["發燒"], ["累"]], hint: "我頭很痛，好像感冒了。;wǒ tóu hěn tòng, hǎoxiàng gǎnmào le.;I've got a bad headache — I think I've caught a cold.", ok: "真糟糕！;zhēn zāogāo!;Oh no!",
+      reacts: [
+        { if: [["發燒"]], say: "發燒了？快去休息吧！;fāshāo le? kuài qù xiūxí ba!;A fever? Go and rest!" },
+        { if: [["頭"]], say: "真可憐，頭痛最難受了。;zhēn kělián, tóutòng zuì nánshòu le.;Poor you — headaches are the worst." },
+        { if: [["肚子"]], say: "真可憐，肚子痛很難受吧！;zhēn kělián, dùzi tòng hěn nánshòu ba!;Poor you — tummy aches are horrible!" },
+        { if: [["累"]], say: "你太累了，今天早點睡吧！;nǐ tài lèi le, jīntiān zǎo diǎn shuì ba!;You're worn out — get an early night!" }
+      ],
+      qa: [
+        { if: [["藥"]], say: "家裡有藥，可是先問醫生比較好。;jiālǐ yǒu yào, kěshì xiān wèn yīshēng bǐjiào hǎo.;There's medicine at home, but best to ask a doctor first." },
+        { if: [["你呢"], ["你還好"], ["你有沒有"]], say: "我很好，謝謝你！;wǒ hěn hǎo, xièxie nǐ!;I'm fine, thank you!" }
+      ] },
+    { npc: "你什麼時候開始覺得不舒服？;nǐ shénme shíhòu kāishǐ juéde bù shūfú?;When did you start feeling unwell?", expect: [["早上"], ["昨天"], ["晚上"], ["今天"], ["下午"], ["時候"]], hint: "昨天晚上就有點不舒服。;zuótiān wǎnshàng jiù yǒudiǎn bù shūfú.;I felt a bit poorly last night already.", ok: "你要多喝水，多休息。;nǐ yào duō hē shuǐ, duō xiūxí.;Drink lots of water and get plenty of rest.",
+      reacts: [
+        { if: [["昨天"], ["前天"], ["好幾天"]], say: "那你一定很累，要多休息！;nà nǐ yídìng hěn lèi, yào duō xiūxí!;You must be worn out — get plenty of rest!" },
+        { if: [["今天"], ["早上"], ["剛剛"], ["下午"]], say: "那今天要多喝水、多休息喔！;nà jīntiān yào duō hē shuǐ, duō xiūxí o!;Then drink lots of water and rest today!" }
+      ],
+      qa: [
+        { if: [["怎麼辦"]], say: "多休息，還不舒服就去看醫生。;duō xiūxí, hái bù shūfú jiù qù kàn yīshēng.;Rest, and if you still feel poorly, see a doctor." },
+        { if: [["你呢"], ["你有沒有"], ["你會"]], say: "我沒事，可是好像很多人感冒了。;wǒ méi shì, kěshì hǎoxiàng hěn duō rén gǎnmào le.;I'm fine, but it seems lots of people have colds." }
+      ] },
+    { npc: "要不要我陪你去看醫生？;yào bú yào wǒ péi nǐ qù kàn yīshēng?;Shall I come to the doctor with you?", expect: [["要"], ["好"], ["謝謝"], ["不用"]], hint: "好，謝謝你！;hǎo, xièxie nǐ!;Yes please, thank you!", ok: "別客氣，記得帶健保卡！;bié kèqì, jìde dài jiànbǎokǎ!;No problem — remember your health card!",
+      reacts: [
+        { if: [["不用"], ["不要"], ["沒關係"]], say: "好，那你好好休息，有事打給我！;hǎo, nà nǐ hǎohǎo xiūxí, yǒu shì dǎ gěi wǒ!;OK — rest well, and ring me if you need anything!" }
+      ],
+      qa: [
+        { if: [["健保卡"]], say: "健保卡就是看病要用的卡片。;jiànbǎokǎ jiù shì kànbìng yào yòng de kǎpiàn.;A health card is the card you use to see a doctor." },
+        { if: [["醫院"], ["診所"], ["哪"]], say: "我家附近有一家診所，很近。;wǒ jiā fùjìn yǒu yì jiā zhěnsuǒ, hěn jìn.;There's a clinic near my place — very close." },
+        { if: [["什麼時候"], ["幾點"], ["現在"]], say: "我們現在就去吧！;wǒmen xiànzài jiù qù ba!;Let's go right now!" }
+      ] }
   ]
 },
 {
@@ -527,9 +717,34 @@ LESSONS.push(
     { t: "才 = only just", en: "Stresses that something happened very recently.", ex: ["我們上個星期才學了扯鈴。"] }
   ],
   roleplay: [
-    { npc: "下課了！我們來玩什麼？;xià kè le! wǒmen lái wán shénme?;Break time! What shall we play?", expect: [["玩"], ["來"], ["捉迷藏"], ["跳繩"]], hint: "我們來玩捉迷藏吧！;wǒmen lái wán zhuōmícáng ba!;Let's play hide-and-seek!", ok: "好啊！;hǎo a!;OK!" },
-    { npc: "你敢不敢溜滑梯？;nǐ gǎn bù gǎn liū huátī?;Do you dare go on the slide?", expect: [["敢"]], hint: "我敢！一點都不怕。;wǒ gǎn! yìdiǎn dōu bú pà.;I dare! I'm not scared at all.", ok: "你好厲害！;nǐ hǎo lìhài!;You're amazing!" },
-    { npc: "我們猜拳決定吧！剪刀、石頭、布！;wǒmen cāiquán juédìng ba! jiǎndāo, shítou, bù!;Let's decide with rock, paper, scissors!", expect: [["贏"], ["輸"], ["剪刀"], ["石頭"], ["布"], ["再"]], hint: "哈哈！我贏了！;hāhā! wǒ yíng le!;Ha ha! I won!", ok: "不公平！再來一次！;bù gōngpíng! zài lái yí cì!;Not fair! One more go!" }
+    { npc: "下課了！我們來玩什麼？;xià kè le! wǒmen lái wán shénme?;Break time! What shall we play?", expect: [["玩"], ["來"], ["捉迷藏"], ["跳繩"]], hint: "我們來玩捉迷藏吧！;wǒmen lái wán zhuōmícáng ba!;Let's play hide-and-seek!", ok: "好啊！;hǎo a!;OK!",
+      reacts: [
+        { if: [["不想"], ["不要"], ["不玩"]], say: "好吧，那我們休息一下。;hǎo ba, nà wǒmen xiūxí yíxià.;Fair enough — let's have a rest, then." },
+        { if: [["捉迷藏"]], say: "好啊！你先當鬼，我去躲！;hǎo a! nǐ xiān dāng guǐ, wǒ qù duǒ!;OK! You're 'it' — I'll go and hide!" },
+        { if: [["跳繩"]], say: "好啊！我們比賽誰跳得多！;hǎo a! wǒmen bǐsài shéi tiào de duō!;OK! Let's see who can skip the most!" }
+      ],
+      qa: [
+        { if: [["多久"], ["幾分鐘"]], say: "下課有十分鐘，快一點！;xià kè yǒu shí fēnzhōng, kuài yìdiǎn!;Break's ten minutes — hurry!" },
+        { if: [["你呢"], ["你想"], ["你喜歡"]], say: "我最喜歡玩捉迷藏！;wǒ zuì xǐhuān wán zhuōmícáng!;I love hide-and-seek best!" }
+      ] },
+    { npc: "你敢不敢溜滑梯？;nǐ gǎn bù gǎn liū huátī?;Do you dare go on the slide?", expect: [["敢"]], hint: "我敢！一點都不怕。;wǒ gǎn! yìdiǎn dōu bú pà.;I dare! I'm not scared at all.", ok: "你好厲害！;nǐ hǎo lìhài!;You're amazing!",
+      reacts: [
+        { if: [["不敢"], ["好怕"], ["很怕"], ["害怕"]], say: "沒關係，我陪你一起溜！;méi guānxi, wǒ péi nǐ yìqǐ liū!;No worries — I'll go down with you!" }
+      ],
+      qa: [
+        { if: [["你呢"], ["你敢"]], say: "我敢啊，我最喜歡溜滑梯了！;wǒ gǎn a, wǒ zuì xǐhuān liū huátī le!;I dare — I love the slide!" },
+        { if: [["高"]], say: "不會很高啦，別擔心！;bú huì hěn gāo la, bié dānxīn!;It's not that high — don't worry!" }
+      ] },
+    { npc: "我們猜拳決定吧！剪刀、石頭、布！;wǒmen cāiquán juédìng ba! jiǎndāo, shítou, bù!;Let's decide with rock, paper, scissors!", expect: [["贏"], ["輸"], ["剪刀"], ["石頭"], ["布"], ["再"]], hint: "哈哈！我贏了！;hāhā! wǒ yíng le!;Ha ha! I won!", ok: "不公平！再來一次！;bù gōngpíng! zài lái yí cì!;Not fair! One more go!",
+      reacts: [
+        { if: [["你輸"], ["我贏"]], say: "不公平！再來一次！;bù gōngpíng! zài lái yí cì!;Not fair! One more go!" },
+        { if: [["我輸"], ["輸了"], ["你贏"]], say: "耶！我贏了！;yē! wǒ yíng le!;Yay! I won!" },
+        { if: [["再"]], say: "好，再來一次！剪刀、石頭、布！;hǎo, zài lái yí cì! jiǎndāo, shítou, bù!;OK, again! Rock, paper, scissors!" }
+      ],
+      qa: [
+        { if: [["出什麼"]], say: "我出剪刀！;wǒ chū jiǎndāo!;I did scissors!" },
+        { if: [["誰贏"]], say: "好像是你贏了！;hǎoxiàng shì nǐ yíng le!;Looks like you won!" }
+      ] }
   ]
 },
 {
@@ -594,9 +809,35 @@ LESSONS.push(
     { t: "就在…", en: "就 stresses “right (there)”.", ex: ["有一個大公園，就在我家前面。"] }
   ],
   roleplay: [
-    { npc: "你家離這裡遠不遠？;nǐ jiā lí zhèlǐ yuǎn bù yuǎn?;Is your home far from here?", expect: [["遠"], ["近"]], hint: "有一點遠。;yǒu yìdiǎn yuǎn.;It's a bit far.", ok: "辛苦了！;xīnkǔ le!;That's quite a trek!" },
-    { npc: "你家附近有什麼？;nǐ jiā fùjìn yǒu shénme?;What's near your home?", expect: [["有"]], hint: "我家附近有一個大公園。;wǒ jiā fùjìn yǒu yí ge dà gōngyuán.;There's a big park near my home.", ok: "真好！可以去散步。;zhēn hǎo! kěyǐ qù sànbù.;Lovely! You can go for walks." },
-    { npc: "你認識你的鄰居嗎？;nǐ rènshì nǐ de línjū ma?;Do you know your neighbours?", expect: [["認識"]], hint: "我認識右邊的鄰居。;wǒ rènshì yòubiān de línjū.;I know the neighbours on the right.", ok: "有好鄰居很重要！;yǒu hǎo línjū hěn zhòngyào!;Good neighbours really matter!" }
+    { npc: "你家離這裡遠不遠？;nǐ jiā lí zhèlǐ yuǎn bù yuǎn?;Is your home far from here?", expect: [["遠"], ["近"]], hint: "有一點遠。;yǒu yìdiǎn yuǎn.;It's a bit far.", ok: "這樣啊！;zhèyàng a!;Ah, I see!",
+      reacts: [
+        { if: [["不遠"], ["不太遠"], ["近"]], say: "真方便！;zhēn fāngbiàn!;How handy!" },
+        { if: [["遠"]], say: "辛苦了！;xīnkǔ le!;That's quite a trek!" }
+      ],
+      qa: [
+        { if: [["怎麼來"]], say: "我走路來的。;wǒ zǒulù lái de.;I walked." },
+        { if: [["你呢"], ["你家"]], say: "我家很近，走路十分鐘。;wǒ jiā hěn jìn, zǒulù shí fēnzhōng.;Mine's close — ten minutes on foot." }
+      ] },
+    { npc: "你家附近有什麼？;nǐ jiā fùjìn yǒu shénme?;What's near your home?", expect: [["有"]], hint: "我家附近有一個大公園。;wǒ jiā fùjìn yǒu yí ge dà gōngyuán.;There's a big park near my home.", ok: "真好，很方便！;zhēn hǎo, hěn fāngbiàn!;Nice — very handy!",
+      reacts: [
+        { if: [["沒有"], ["什麼都沒"]], say: "很安靜吧！;hěn ānjìng ba!;Nice and quiet, I bet!" },
+        { if: [["公園"]], say: "真好！可以去散步。;zhēn hǎo! kěyǐ qù sànbù.;Lovely! You can go for walks." },
+        { if: [["超市"], ["商店"]], say: "買東西很方便耶！;mǎi dōngxi hěn fāngbiàn ye!;Shopping must be really easy!" },
+        { if: [["餐廳"]], say: "那吃飯很方便耶！;nà chī fàn hěn fāngbiàn ye!;Handy for eating out, then!" }
+      ],
+      qa: [
+        { if: [["你呢"], ["你家"]], say: "我家附近有夜市，很熱鬧！;wǒ jiā fùjìn yǒu yèshì, hěn rènào!;There's a night market near me — really lively!" },
+        { if: [["夜市"]], say: "夜市有很多小吃，晚上才開。;yèshì yǒu hěn duō xiǎochī, wǎnshàng cái kāi.;Night markets have loads of snacks — they only open in the evening." }
+      ] },
+    { npc: "你認識你的鄰居嗎？;nǐ rènshì nǐ de línjū ma?;Do you know your neighbours?", expect: [["認識"]], hint: "我認識右邊的鄰居。;wǒ rènshì yòubiān de línjū.;I know the neighbours on the right.", ok: "有好鄰居很重要！;yǒu hǎo línjū hěn zhòngyào!;Good neighbours really matter!",
+      reacts: [
+        { if: [["不認識"], ["不太認識"]], say: "沒關係，下次可以打個招呼！;méi guānxi, xià cì kěyǐ dǎ ge zhāohū!;No worries — say hello next time!" },
+        { if: [["都認識"], ["很好"], ["朋友"]], say: "哇，你們感情真好！;wa, nǐmen gǎnqíng zhēn hǎo!;Wow, you must get on well!" }
+      ],
+      qa: [
+        { if: [["你呢"], ["你認識"]], say: "我認識我家樓上的阿姨，她很好。;wǒ rènshì wǒ jiā lóushàng de āyí, tā hěn hǎo.;I know the lady upstairs — she's lovely." },
+        { if: [["名字"], ["叫什麼"]], say: "她姓王，我叫她王阿姨。;tā xìng Wáng, wǒ jiào tā Wáng āyí.;Her surname's Wang — I call her Auntie Wang." }
+      ] }
   ]
 },
 {
@@ -662,9 +903,39 @@ LESSONS.push(
     { t: "什麼都不…", en: "Question word + 都 + negative = “nothing at all”.", ex: ["我什麼都不會，怎麼辦？"] }
   ],
   roleplay: [
-    { npc: "文化週你想介紹什麼？;wénhuà zhōu nǐ xiǎng jièshào shénme?;What would you like to present for Culture Week?", expect: [["介紹"], ["教"], ["表演"], ["想"]], hint: "我想介紹英國的下午茶。;wǒ xiǎng jièshào Yīngguó de xiàwǔchá.;I'd like to present British afternoon tea.", ok: "好特別喔！;hǎo tèbié o!;How unusual!" },
-    { npc: "你會用筷子嗎？;nǐ huì yòng kuàizi ma?;Can you use chopsticks?", expect: [["會"]], hint: "會，可是夾豆子不太會。;huì, kěshì jiā dòuzi bú tài huì.;Yes, but I'm not very good at picking up beans.", ok: "沒關係，我教你！;méi guānxi, wǒ jiāo nǐ!;Never mind, I'll teach you!" },
-    { npc: "你最喜歡哪個台灣小吃？;nǐ zuì xǐhuān nǎ ge Táiwān xiǎochī?;Which Taiwanese snack do you like best?", expect: [["喜歡"], ["飯"], ["豆腐"], ["米粉"], ["奶茶"], ["雞"]], hint: "我最喜歡滷肉飯。;wǒ zuì xǐhuān lǔròufàn.;I like braised pork rice best.", ok: "我也是！好好吃！;wǒ yě shì! hǎo hǎochī!;Me too! So tasty!" }
+    { npc: "文化週你想介紹什麼？;wénhuà zhōu nǐ xiǎng jièshào shénme?;What would you like to present for Culture Week?", expect: [["介紹"], ["教"], ["表演"], ["想"]], hint: "我想介紹英國的下午茶。;wǒ xiǎng jièshào Yīngguó de xiàwǔchá.;I'd like to present British afternoon tea.", ok: "好特別喔！;hǎo tèbié o!;How unusual!",
+      reacts: [
+        { if: [["不知道"], ["不想"], ["還沒"]], say: "沒關係，慢慢想！;méi guānxi, mànmàn xiǎng!;No rush — have a think!" },
+        { if: [["下午茶"], ["茶"]], say: "下午茶！我好想試試看！;xiàwǔchá! wǒ hǎo xiǎng shìshìkàn!;Afternoon tea! I'd love to try it!" },
+        { if: [["表演"], ["唱歌"], ["跳舞"]], say: "好期待你的表演！;hǎo qídài nǐ de biǎoyǎn!;Can't wait to see your performance!" },
+        { if: [["教"]], say: "好啊，我想學！;hǎo a, wǒ xiǎng xué!;Great — I want to learn!" }
+      ],
+      qa: [
+        { if: [["什麼時候"], ["哪一天"]], say: "文化週在下個星期。;wénhuà zhōu zài xià ge xīngqí.;Culture Week is next week." },
+        { if: [["你呢"], ["你想"], ["你要"]], say: "我想介紹台灣的珍珠奶茶！;wǒ xiǎng jièshào Táiwān de zhēnzhū nǎichá!;I want to present Taiwanese bubble tea!" }
+      ] },
+    { npc: "你會用筷子嗎？;nǐ huì yòng kuàizi ma?;Can you use chopsticks?", expect: [["會"]], hint: "會，可是夾豆子不太會。;huì, kěshì jiā dòuzi bú tài huì.;Yes, but I'm not very good at picking up beans.", ok: "沒關係，我教你！;méi guānxi, wǒ jiāo nǐ!;Never mind, I'll teach you!",
+      reacts: [
+        { if: [["不會"], ["不太會"]], say: "沒關係，我教你！;méi guānxi, wǒ jiāo nǐ!;Never mind, I'll teach you!" },
+        { if: [["會"]], say: "哇，你好厲害！;wa, nǐ hǎo lìhài!;Wow, impressive!" }
+      ],
+      qa: [
+        { if: [["怎麼"]], say: "上面那枝動，下面那枝不動。;shàngmiàn nà zhī dòng, xiàmiàn nà zhī bú dòng.;The top one moves, the bottom one stays still." },
+        { if: [["你呢"], ["你會"]], say: "我當然會啊，天天用！;wǒ dāngrán huì a, tiāntiān yòng!;Of course — I use them every day!" }
+      ] },
+    { npc: "你最喜歡哪個台灣小吃？;nǐ zuì xǐhuān nǎ ge Táiwān xiǎochī?;Which Taiwanese snack do you like best?", expect: [["喜歡"], ["飯"], ["豆腐"], ["米粉"], ["奶茶"], ["雞"]], hint: "我最喜歡滷肉飯。;wǒ zuì xǐhuān lǔròufàn.;I like braised pork rice best.", ok: "好吃吧！;hǎochī ba!;Tasty, isn't it!",
+      reacts: [
+        { if: [["不喜歡"]], say: "那你一定要試試滷肉飯！;nà nǐ yídìng yào shìshì lǔròufàn!;Then you must try braised pork rice!" },
+        { if: [["臭豆腐"]], say: "哇，你敢吃臭豆腐，好厲害！;wa, nǐ gǎn chī chòudòufǔ, hǎo lìhài!;Wow, you dare eat stinky tofu — impressive!" },
+        { if: [["滷肉飯"]], say: "我也是！滷肉飯好好吃！;wǒ yě shì! lǔròufàn hǎo hǎochī!;Me too! Braised pork rice is so tasty!" },
+        { if: [["奶茶"]], say: "珍珠奶茶我天天都想喝！;zhēnzhū nǎichá wǒ tiāntiān dōu xiǎng hē!;I could drink bubble tea every day!" },
+        { if: [["雞"]], say: "我也很喜歡，好香喔！;wǒ yě hěn xǐhuān, hǎo xiāng o!;I love it too — smells amazing!" }
+      ],
+      qa: [
+        { if: [["多少錢"]], say: "不太貴，大概幾十塊。;bú tài guì, dàgài jǐ shí kuài.;Not expensive — a few dozen dollars, roughly." },
+        { if: [["你呢"], ["你最喜歡"], ["你喜歡"]], say: "我最喜歡滷肉飯！;wǒ zuì xǐhuān lǔròufàn!;Braised pork rice is my favourite!" },
+        { if: [["哪裡"], ["在哪"]], say: "夜市常常買得到喔！;yèshì chángcháng mǎi de dào o!;You can often get them at night markets!" }
+      ] }
   ]
 },
 {
@@ -729,9 +1000,35 @@ LESSONS.push(
     { t: "更 + adjective", en: "“Even more …”.", ex: ["那個更可怕！"] }
   ],
   roleplay: [
-    { npc: "你去過遊樂園嗎？;nǐ qù guò yóulèyuán ma?;Have you been to a theme park?", expect: [["去過"], ["沒"]], hint: "我去過很多次。;wǒ qù guò hěn duō cì.;I've been lots of times.", ok: "真好！;zhēn hǎo!;Nice!" },
-    { npc: "你覺得什麼最好玩？;nǐ juéde shénme zuì hǎowán?;What do you think is the most fun?", expect: [["好玩"], ["喜歡"], ["車"], ["輪"], ["木馬"]], hint: "我覺得摩天輪最好玩。;wǒ juéde mótiānlún zuì hǎowán.;I think the big wheel is the most fun.", ok: "我也喜歡！;wǒ yě xǐhuān!;I like that too!" },
-    { npc: "你敢不敢坐雲霄飛車？;nǐ gǎn bù gǎn zuò yúnxiāo fēichē?;Do you dare go on the roller coaster?", expect: [["敢"]], hint: "我不敢，太可怕了！;wǒ bù gǎn, tài kěpà le!;I daren't — it's too scary!", ok: "哈哈，我也有點緊張。;hāhā, wǒ yě yǒudiǎn jǐnzhāng.;Ha ha, I get a bit nervous too." }
+    { npc: "你去過遊樂園嗎？;nǐ qù guò yóulèyuán ma?;Have you been to a theme park?", expect: [["去過"], ["沒"]], hint: "我去過很多次。;wǒ qù guò hěn duō cì.;I've been lots of times.", ok: "真好！;zhēn hǎo!;Nice!",
+      reacts: [
+        { if: [["沒"]], say: "那下次我們一起去！;nà xià cì wǒmen yìqǐ qù!;Then let's go together next time!" },
+        { if: [["很多次"], ["常常"]], say: "哇，你一定很喜歡！;wa, nǐ yídìng hěn xǐhuān!;Wow, you must love them!" }
+      ],
+      qa: [
+        { if: [["哪"]], say: "台灣有好幾個遊樂園喔！;Táiwān yǒu hǎo jǐ ge yóulèyuán o!;Taiwan has quite a few theme parks!" },
+        { if: [["你呢"], ["你去過"]], say: "我去過，好好玩喔！;wǒ qù guò, hǎo hǎowán o!;I have — so much fun!" }
+      ] },
+    { npc: "你覺得什麼最好玩？;nǐ juéde shénme zuì hǎowán?;What do you think is the most fun?", expect: [["好玩"], ["喜歡"], ["車"], ["輪"], ["木馬"]], hint: "我覺得摩天輪最好玩。;wǒ juéde mótiānlún zuì hǎowán.;I think the big wheel is the most fun.", ok: "我也喜歡！;wǒ yě xǐhuān!;I like that too!",
+      reacts: [
+        { if: [["不好玩"], ["都不"]], say: "這樣啊，那我們去吃東西吧！;zhèyàng a, nà wǒmen qù chī dōngxi ba!;Oh well — let's go and eat, then!" },
+        { if: [["雲霄飛車"]], say: "哇，你好勇敢！;wa, nǐ hǎo yǒnggǎn!;Wow, you're brave!" },
+        { if: [["摩天輪"]], say: "摩天輪上面看得好遠喔！;mótiānlún shàngmiàn kàn de hǎo yuǎn o!;You can see so far from the big wheel!" },
+        { if: [["木馬"]], say: "旋轉木馬好可愛！;xuánzhuǎn mùmǎ hǎo kě'ài!;The carousel is so cute!" }
+      ],
+      qa: [
+        { if: [["你呢"], ["你覺得"], ["你喜歡"]], say: "我覺得摩天輪最好玩！;wǒ juéde mótiānlún zuì hǎowán!;I think the big wheel's the most fun!" },
+        { if: [["為什麼"]], say: "因為可以看到很漂亮的風景。;yīnwèi kěyǐ kàndào hěn piàoliàng de fēngjǐng.;Because you can see lovely views." }
+      ] },
+    { npc: "你敢不敢坐雲霄飛車？;nǐ gǎn bù gǎn zuò yúnxiāo fēichē?;Do you dare go on the roller coaster?", expect: [["敢"]], hint: "我不敢，太可怕了！;wǒ bù gǎn, tài kěpà le!;I daren't — it's too scary!", ok: "哈哈，我也有點緊張。;hāhā, wǒ yě yǒudiǎn jǐnzhāng.;Ha ha, I get a bit nervous too.",
+      reacts: [
+        { if: [["不敢"], ["好怕"], ["很怕"], ["害怕"]], say: "哈哈，我也有點緊張。;hāhā, wǒ yě yǒudiǎn jǐnzhāng.;Ha ha, I get a bit nervous too." },
+        { if: [["敢"]], say: "哇，你好勇敢！我們一起坐！;wa, nǐ hǎo yǒnggǎn! wǒmen yìqǐ zuò!;Wow, you're brave! Let's ride it together!" }
+      ],
+      qa: [
+        { if: [["你呢"], ["你敢"]], say: "我有點怕，可是想試試看！;wǒ yǒudiǎn pà, kěshì xiǎng shìshìkàn!;I'm a bit scared, but I want to give it a go!" },
+        { if: [["可怕"], ["快"]], say: "很快，可是也很刺激！;hěn kuài, kěshì yě hěn cìjī!;It's fast, but really thrilling!" }
+      ] }
   ]
 },
 {
@@ -795,9 +1092,35 @@ LESSONS.push(
     { t: "祝你…", en: "Wishes start with 祝 (wish): 祝你生日快樂.", ex: ["祝你生日快樂、天天開心。"] }
   ],
   roleplay: [
-    { npc: "今天是我的生日！;jīntiān shì wǒ de shēngrì!;It's my birthday today!", expect: [["生日快樂"], ["快樂"], ["祝"]], hint: "祝你生日快樂、天天開心！;zhù nǐ shēngrì kuàilè, tiāntiān kāixīn!;Happy birthday — be happy every day!", ok: "謝謝你的祝福！;xièxie nǐ de zhùfú!;Thank you for your good wishes!" },
-    { npc: "你會用電腦做卡片嗎？;nǐ huì yòng diànnǎo zuò kǎpiàn ma?;Can you make cards on the computer?", expect: [["會"]], hint: "會，我可以教你。;huì, wǒ kěyǐ jiāo nǐ.;Yes, I can show you.", ok: "太好了！;tài hǎo le!;Brilliant!" },
-    { npc: "你想要什麼圖案？;nǐ xiǎng yào shénme tú'àn?;What design would you like?", expect: [["要"], ["圖案"], ["蛋糕"], ["氣球"], ["花"], ["貓"], ["狗"]], hint: "我想要有蛋糕和氣球的圖案。;wǒ xiǎng yào yǒu dàngāo hé qìqiú de tú'àn.;I'd like a design with a cake and balloons.", ok: "好可愛喔！;hǎo kě'ài o!;How cute!" }
+    { npc: "今天是我的生日！;jīntiān shì wǒ de shēngrì!;It's my birthday today!", expect: [["生日快樂"], ["快樂"], ["祝"]], hint: "祝你生日快樂、天天開心！;zhù nǐ shēngrì kuàilè, tiāntiān kāixīn!;Happy birthday — be happy every day!", ok: "謝謝你的祝福！;xièxie nǐ de zhùfú!;Thank you for your good wishes!",
+      reacts: [
+        { if: [["禮物"]], say: "哇，還有禮物！謝謝你！;wa, hái yǒu lǐwù! xièxie nǐ!;Wow, a present too! Thank you!" },
+        { if: [["開心"]], say: "謝謝，我今天真的很開心！;xièxie, wǒ jīntiān zhēn de hěn kāixīn!;Thanks — I'm really happy today!" }
+      ],
+      qa: [
+        { if: [["幾歲"]], say: "這是秘密喔！;zhè shì mìmì o!;That's a secret!" },
+        { if: [["怎麼過"], ["做什麼"], ["要去"]], say: "晚上要跟朋友去吃蛋糕！;wǎnshàng yào gēn péngyǒu qù chī dàngāo!;I'm having cake with friends tonight!" }
+      ] },
+    { npc: "你會用電腦做卡片嗎？;nǐ huì yòng diànnǎo zuò kǎpiàn ma?;Can you make cards on the computer?", expect: [["會"]], hint: "會，我可以教你。;huì, wǒ kěyǐ jiāo nǐ.;Yes, I can show you.", ok: "太好了！;tài hǎo le!;Brilliant!",
+      reacts: [
+        { if: [["不會"], ["不太會"]], say: "沒關係，我們一起學！;méi guānxi, wǒmen yìqǐ xué!;No worries — let's learn together!" },
+        { if: [["教"]], say: "太好了，那你教我！;tài hǎo le, nà nǐ jiāo wǒ!;Brilliant — then you teach me!" }
+      ],
+      qa: [
+        { if: [["給誰"], ["什麼卡片"]], say: "我想做一張謝謝卡給朋友。;wǒ xiǎng zuò yì zhāng xièxie kǎ gěi péngyǒu.;I want to make a thank-you card for my friends." },
+        { if: [["你呢"], ["你會"]], say: "我不太會，所以要問你啊！;wǒ bú tài huì, suǒyǐ yào wèn nǐ a!;Not really — that's why I'm asking you!" }
+      ] },
+    { npc: "你想要什麼圖案？;nǐ xiǎng yào shénme tú'àn?;What design would you like?", expect: [["要"], ["圖案"], ["蛋糕"], ["氣球"], ["花"], ["貓"], ["狗"]], hint: "我想要有蛋糕和氣球的圖案。;wǒ xiǎng yào yǒu dàngāo hé qìqiú de tú'àn.;I'd like a design with a cake and balloons.", ok: "好可愛喔！;hǎo kě'ài o!;How cute!",
+      reacts: [
+        { if: [["不要"]], say: "好，那我幫你選一個！;hǎo, nà wǒ bāng nǐ xuǎn yí ge!;OK, I'll pick one for you!" },
+        { if: [["蛋糕"], ["氣球"]], say: "好，很有生日的感覺！;hǎo, hěn yǒu shēngrì de gǎnjué!;Great — that feels really birthdayish!" },
+        { if: [["貓"], ["狗"]], say: "好可愛喔！我也喜歡小動物。;hǎo kě'ài o! wǒ yě xǐhuān xiǎo dòngwù.;So cute! I love little animals too." },
+        { if: [["花"]], say: "花好漂亮，很適合！;huā hǎo piàoliàng, hěn shìhé!;Flowers are lovely — perfect!" }
+      ],
+      qa: [
+        { if: [["顏色"]], say: "我覺得粉紅色很可愛！;wǒ juéde fěnhóngsè hěn kě'ài!;I think pink is lovely!" },
+        { if: [["你呢"], ["你想要"], ["你喜歡"]], say: "我喜歡小貓的圖案！;wǒ xǐhuān xiǎo māo de tú'àn!;I like kitten designs!" }
+      ] }
   ]
 }
 );
