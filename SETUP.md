@@ -10,19 +10,17 @@
 
 ## 老師需要做的步驟
 
-### 1. 提供設定資料給 Claude
-- 國字注音 Firebase 專案的 `firebaseConfig`：主控台 → ⚙️ 專案設定 → 一般 → 你的應用程式。
-- 管理員 Gmail。
-- 學員聯絡用的 Email（會顯示在加入會員頁面上，LINE ID 已經預設為 tinachang0501）。
+### 1. 建立新的 Firebase 專案（免費 Spark 方案，不需信用卡）
+1. 到 https://console.firebase.google.com ，按「新增專案」，名稱例如 `mandarin-step-by-step`。Google Analytics 可以關掉。
+2. **Authentication**：按「開始使用」→ Sign-in method → **Google** → 啟用 → 選支援電子郵件 → 儲存。再到 Settings → 授權網域，加入 `tinachang0501.github.io`。
+3. **Firestore Database**：按「建立資料庫」→ 位置選 `asia-east1`（台灣），建立後不能改 → 選「正式版模式」。
+4. **Firestore → 規則**：把 repo 裡的 `firestore.rules` 整段貼上，把 `admin@gmail.com` 換成管理員 Gmail，按「發布」。這是獨立的專案，整段取代沒關係。
+5. **專案設定**（左上 ⚙️）→ 一般 → 你的應用程式 → 按網頁圖示 `</>` → 取個名字註冊（不用勾 Hosting）→ 複製 `firebaseConfig`。
 
-### 2. Firebase 主控台設定
-1. **Authentication → Sign-in method**：確認 **Google** 已啟用（國字注音應該已經開了）。
-2. **Authentication → Settings → Authorized domains**：確認有 `tinachang0501.github.io`。
-3. **Firestore Database → 規則**：
-   - ⚠️ **不要整個取代**國字注音原本的規則。
-   - 把 `firestore.rules.snippet` 的內容貼進原本的 `match /databases/{database}/documents { … }` 大括號裡面。
-   - 把裡面的 `admin@gmail.com` 換成管理員 Gmail，再按「發布」。
-   - 新的集合名稱都用 `hy_` 開頭，不會碰到國字注音的資料。
+### 2. 提供設定資料給 Claude
+- 上面第 5 步的 `firebaseConfig`（會公開在網頁上，不是密碼）。
+- 管理員 Gmail。
+- 學員聯絡用的 Email（會顯示在加入會員頁面上；LINE ID 已預設為 tinachang0501）。
 
 ### 3. 讓付費內容真的不外流（重要）
 現在的 GitHub repo 是**公開**的，裡面的舊版本和 `src/` 資料夾都有全部課文。要真正保護付費內容，需要分成兩個 repo：
@@ -49,4 +47,4 @@
 | `src/admin.html` | 會員管理頁原始檔 |
 | `tools/split.js` | 把課程分成免費與會員專屬（免費規則：每區前 3 則） |
 | `build.py` | 產生 `index.html`、`admin.html`、`build/paid.json`（`build/` 不會上傳到 GitHub） |
-| `firestore.rules.snippet` | 要加進 Firestore 規則的段落 |
+| `firestore.rules` | 整段貼進新 Firebase 專案的 Firestore 規則 |

@@ -1,6 +1,9 @@
-// ===== 學華語向前走 membership (add INSIDE the existing `match /databases/{database}/documents { ... }` block) =====
-// Do NOT replace the 國字注音 project's existing rules — paste these lines next to them.
-// Replace admin@gmail.com with the teacher's admin Gmail (same as ADMIN_EMAILS in src/firebase-config.js).
+rules_version = '2';
+// Firestore rules for the 學華語向前走 membership project (its own Firebase project).
+// Replace admin@gmail.com with the teacher's admin Gmail (same as ADMIN_EMAILS in src/firebase-config.js),
+// then paste the whole file into Firebase console → Firestore Database → Rules → Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
     function hyAdmin() {
       return request.auth != null && request.auth.token.email_verified == true
         && request.auth.token.email.lower() in ['admin@gmail.com'];
@@ -9,11 +12,19 @@
       return request.auth != null && request.auth.token.email_verified == true
         && exists(/databases/$(database)/documents/hy_members/$(request.auth.token.email.lower()));
     }
+    // members-only lessons: members read, admin uploads
     match /hy_lessons/{id} {
       allow read: if hyMember() || hyAdmin();
       allow write: if hyAdmin();
     }
+    // members list: a user may check their own entry; only the admin lists or changes it
     match /hy_members/{email} {
       allow get: if hyAdmin() || (request.auth != null && request.auth.token.email.lower() == email);
       allow list, write: if hyAdmin();
     }
+    // everything else is closed
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
