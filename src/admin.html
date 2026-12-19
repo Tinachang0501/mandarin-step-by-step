@@ -27,7 +27,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;b
     <div class="card">
       <b>新增會員</b>
       <p class="muted small">收到學員付款後，輸入學員登入用的 Gmail。學員重新整理網頁就會看到全部課程。</p>
-      <label>Gmail<input id="em" type="email" placeholder="student@gmail.com" autocomplete="off"></label>
+      <label>學員的 Google 帳號 Email（通常是 Gmail）<input id="em" type="email" placeholder="student@gmail.com" autocomplete="off"></label>
       <label>姓名／備註（例如付款日期、方案、到期日）<input id="nt" placeholder="John Smith · 2027-01-05 匯款 · 季繳"></label>
       <button class="btn" id="add">加入會員</button> <span id="addMsg" class="small"></span>
     </div>
@@ -37,7 +37,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;b
     </div>
     <div class="card">
       <b>上傳會員專屬課程</b>
-      <p class="muted small">選擇 <code>paid.json</code>（執行 <code>python3 build.py</code> 後在 build 資料夾裡）。同一課重複上傳會覆蓋成新版本，不會重複。</p>
+      <p class="muted small">選擇 Claude 傳給老師的 <code>paid.json</code> 檔案。同一課重複上傳會覆蓋成新版本，不會重複。</p>
       <input type="file" id="file" accept=".json,application/json">
       <button class="btn ghost" id="up">上傳課程</button> <span id="upMsg" class="small"></span>
       <p class="muted small" id="lc"></p>
