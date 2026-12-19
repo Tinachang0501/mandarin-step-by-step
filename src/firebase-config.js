@@ -1,5 +1,5 @@
 // ===== Membership settings (edit these) =====
-// Firebase web config from the dedicated 學華語向前走 Firebase project: console → Project settings → General → Your apps.
+// Firebase web config from the dedicated 學華語很簡單 Firebase project: console → Project settings → General → Your apps.
 // It is safe to publish; access is controlled by the Firestore rules in firestore.rules.
 // While apiKey is empty the site runs in "free only" mode (first 3 of each section, no sign-in).
 window.FIREBASE_CONFIG = {

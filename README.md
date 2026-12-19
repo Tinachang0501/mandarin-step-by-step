@@ -1,4 +1,4 @@
-# 學華語向前走 · Step-by-Step Mandarin (Taiwan)
+# 學華語很簡單 · Step-by-Step Mandarin (Taiwan)
 
 A phone-friendly Mandarin learning app for English speakers: daily practice (20–30 questions), flashcards, sentence games, speaking checks, role-play chats, a mistakes book, and English explanations. Taiwan-style everyday Mandarin, traditional characters with pinyin.
 

@@ -1,5 +1,5 @@
 rules_version = '2';
-// Firestore rules for the 學華語向前走 membership project (its own Firebase project).
+// Firestore rules for the 學華語很簡單 membership project (its own Firebase project).
 // Replace admin@gmail.com with the teacher's admin Gmail (same as ADMIN_EMAILS in src/firebase-config.js),
 // then paste the whole file into Firebase console → Firestore Database → Rules → Publish.
 service cloud.firestore {
