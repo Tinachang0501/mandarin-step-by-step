@@ -14,7 +14,7 @@
 1. 到 https://console.firebase.google.com ，按「新增專案」，名稱例如 `xue-huayu-hen-jiandan`（專案名稱只能用英文、數字、空格和連字號）。Google Analytics 可以關掉。
 2. **Authentication**：按「開始使用」→ Sign-in method → **Google** → 啟用 → 選支援電子郵件 → 儲存。再到 Settings → 授權網域，加入 `tinachang0501.github.io`。
 3. **Firestore Database**：按「建立資料庫」→ 位置選 `asia-east1`（台灣），建立後不能改 → 選「正式版模式」。
-4. **Firestore → 規則**：把 repo 裡的 `firestore.rules` 整段貼上，把 `admin@gmail.com` 換成管理員 Gmail，按「發布」。這是獨立的專案，整段取代沒關係。
+4. **Firestore → 規則**：把 repo 裡的 `firestore.rules` 整段貼上（管理員 Gmail 已填好），按「發布」。這是獨立的專案，整段取代沒關係。
 5. **專案設定**（左上 ⚙️）→ 一般 → 你的應用程式 → 按網頁圖示 `</>` → 取個名字註冊（不用勾 Hosting）→ 複製 `firebaseConfig`。
 
 ### 2. 提供設定資料給 Claude

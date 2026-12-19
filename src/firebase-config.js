@@ -9,6 +9,6 @@ window.FIREBASE_CONFIG = {
   appId: ""
 };
 // Gmail address(es) allowed to manage members in admin.html (must match firestore.rules).
-window.ADMIN_EMAILS = [];
+window.ADMIN_EMAILS = ["tinachang19790501@gmail.com"];
 // How new learners ask to join (shown on the "Members only" page).
 window.JOIN_CONTACT = { email: "", line: "tinachang0501", page: "" };
