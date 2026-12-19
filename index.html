@@ -156,10 +156,15 @@ body.phon-both .ph-zy{display:block}
 .lock-pill{display:inline-block;background:#fdf0d5;color:#8a5a12;border-radius:999px;font-size:11px;font-weight:700;padding:1px 8px;margin-left:6px;vertical-align:middle}
 .join .btn{margin:6px 0}.acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 #boot{padding:60px 0;text-align:center;color:var(--muted)}
+/* text size & colours */
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 12px}
+.swatch{width:44px;height:44px;border-radius:12px;border:2px solid #cfc6b6;font:700 15px var(--zh);cursor:pointer}
+.swatch.on{outline:3px solid var(--teal);outline-offset:2px}
+.look-prev{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;margin:4px 0 10px;font-size:17px}
 </style>
 </head>
 <body>
-<header><div class="brand">學華語很簡單<small>Step-by-Step Mandarin · Taiwan</small></div><div class="hdr-r"><button class="phon-btn" data-phon aria-label="Switch pinyin / zhuyin">Pinyin</button><button id="gear" aria-label="Settings">⚙️</button></div></header>
+<header><div class="brand">學華語很簡單<small>Step-by-Step Mandarin · Taiwan</small></div><div class="hdr-r"><button class="phon-btn" id="aa" aria-label="Text size and colours">Aa</button><button class="phon-btn" data-phon aria-label="Switch pinyin / zhuyin">Pinyin</button><button id="gear" aria-label="Settings">⚙️</button></div></header>
 <main id="view"><div id="boot">載入中… Loading</div></main>
 <nav>
   <button data-tab="home" class="on"><span>🏠</span>Today</button>
@@ -331,7 +336,7 @@ const avail = i => i.lesson <= S.lesson || (isExtra(i.lesson) && !!S.srs[i.id]);
 
 /* ========== State ========== */
 const KEY = "huayu-forward-v1";
-const defaultState = () => ({ lesson: 1, goal: 25, pinyin: true, phon: "pinyin", english: true, rate: 0.85, voice: "", srs: {}, wrong: {}, days: {}, streak: 0, lastDay: 0, name: "" });
+const defaultState = () => ({ lesson: 1, goal: 25, pinyin: true, phon: "pinyin", english: true, rate: 0.85, voice: "", size: 1, bg: "cream", fg: "ink", srs: {}, wrong: {}, days: {}, streak: 0, lastDay: 0, name: "" });
 let S;
 try { S = Object.assign(defaultState(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = defaultState(); }
 if (!["pinyin", "zhuyin", "both", "none"].includes(S.phon)) S.phon = "pinyin";
@@ -347,6 +352,39 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-phon]"); if (!b) return;
   S.phon = PHON[(PHON.indexOf(S.phon) + 1) % PHON.length]; save(); applyPhon(); toast("Pronunciation guide: " + PHON_LABEL[S.phon]);
 });
+
+/* ========== Text size & colours 字體與顏色 ========== */
+const SIZES = [0.9, 1, 1.15, 1.3, 1.5];
+const BGS = { cream: ["#fbf6ee", "Cream 米色"], white: ["#ffffff", "White 白色"], yellow: ["#fff6cc", "Yellow 淺黃"], blue: ["#e6f0fa", "Blue 淺藍"], green: ["#e6f4e8", "Green 淺綠"], pink: ["#fbeaf0", "Pink 淺粉"] };
+const FGS = { ink: ["#22302f", "Dark grey 深灰"], black: ["#000000", "Black 黑色"], navy: ["#14285c", "Navy 深藍"], brown: ["#3d2814", "Brown 咖啡"], green: ["#0f3d2a", "Dark green 墨綠"] };
+function applyLook() {
+  if (!SIZES.includes(S.size)) S.size = 1;
+  if (!BGS[S.bg]) S.bg = "cream";
+  if (!FGS[S.fg]) S.fg = "ink";
+  const r = document.documentElement.style;
+  r.setProperty("--bg", BGS[S.bg][0]); r.setProperty("--ink", FGS[S.fg][0]);
+  if (S.fg !== "ink") r.setProperty("--muted", FGS[S.fg][0] + "c0"); else r.removeProperty("--muted");
+  const v = document.getElementById("view"); if (v) v.style.zoom = S.size;
+}
+function lookCard() {
+  const pct = Math.round(S.size * 100);
+  const sw = (key, list, cur, kind) => Object.entries(list).map(([k, [c, n]]) => `<button class="swatch ${k === cur ? "on" : ""}" data-${kind}="${k}" style="background:${kind === "bg" ? c : "#fff"};color:${kind === "fg" ? c : "#22302f"}" aria-label="${n}" title="${n}">${kind === "fg" ? "字A" : ""}</button>`).join("");
+  return `<div class="card set" id="lookCard"><b>Text size &amp; colours 字體與顏色</b>
+  <label>Text size 字體大小 <span class="row" style="gap:8px;align-items:center;flex-wrap:nowrap;flex:none"><button class="mini" id="szDown" aria-label="Smaller text">A−</button><b id="szPct">${pct}%</b><button class="mini" id="szUp" aria-label="Larger text">A+</button></span></label>
+  <div class="small muted">Background 背景顏色</div><div class="swatches">${sw("bg", BGS, S.bg, "bg")}</div>
+  <div class="small muted">Text colour 文字顏色</div><div class="swatches">${sw("fg", FGS, S.fg, "fg")}</div>
+  <div class="look-prev"><span class="zh">你好！我是小美。</span> Hello! I'm Xiaomei.</div>
+  <button class="mini" id="lookReset">Reset 恢復預設</button></div>`;
+}
+function wireLook(rerender) {
+  const set = (k, v) => { S[k] = v; save(); applyLook(); rerender(); };
+  const i = SIZES.indexOf(S.size);
+  $("#szDown").onclick = () => i > 0 && set("size", SIZES[i - 1]);
+  $("#szUp").onclick = () => i < SIZES.length - 1 && set("size", SIZES[i + 1]);
+  view.querySelectorAll("[data-bg]").forEach(b => b.onclick = () => set("bg", b.dataset.bg));
+  view.querySelectorAll("[data-fg]").forEach(b => b.onclick = () => set("fg", b.dataset.fg));
+  $("#lookReset").onclick = () => { S.size = 1; S.bg = "cream"; set("fg", "ink"); };
+}
 
 /* ========== Speech output (Taiwan voice first) ========== */
 let VOICES = [];
@@ -1027,6 +1065,7 @@ function renderAsk() {
 function renderSettings() {
   setTab("");
   view.innerHTML = `<button class="back" id="back">‹ Back</button><h2>Settings ⚙️</h2>
+  ${lookCard()}
   <div class="card set"><label>Your name <input id="nm" value="${esc(S.name)}" placeholder="optional"></label>
   <label>Questions per day <select id="gl">${[20, 25, 30].map(n => `<option ${S.goal === n ? "selected" : ""}>${n}</option>`).join("")}</select></label>
   <label>Pronunciation guide <select id="ph">${PHON.map(p => `<option value="${p}" ${S.phon === p ? "selected" : ""}>${{ pinyin: "Pinyin", zhuyin: "Zhuyin 注音符號", both: "Pinyin + Zhuyin", none: "None" }[p]}</option>`).join("")}</select></label>
@@ -1044,6 +1083,7 @@ function renderSettings() {
   <button class="mini danger" id="rs">Reset all progress</button></div>
   <p class="muted small">Lesson content adapted from 《學華語向前走》第一至三冊, © 僑務委員會 (OCAC, Taiwan), used under its open licence. Audio uses your device's Taiwan Mandarin voice.</p>`;
   $("#back").onclick = renderHome;
+  wireLook(() => { const y = window.scrollY; renderSettings(); window.scrollTo(0, y); });
   wireAccount();
   $("#nm").onchange = e => { S.name = e.target.value.trim(); save(); };
   $("#gl").onchange = e => { S.goal = +e.target.value; save(); };
@@ -1178,6 +1218,8 @@ function route(name) {
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => route(b.dataset.tab));
 $("#gear").onclick = () => route("settings");
+$("#aa").onclick = () => { route("settings"); const c = $("#lookCard"); if (c) c.scrollIntoView({ block: "start" }); };
+applyLook();
 applyPhon();
 renderHome();
 

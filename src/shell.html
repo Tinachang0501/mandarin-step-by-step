@@ -156,10 +156,15 @@ body.phon-both .ph-zy{display:block}
 .lock-pill{display:inline-block;background:#fdf0d5;color:#8a5a12;border-radius:999px;font-size:11px;font-weight:700;padding:1px 8px;margin-left:6px;vertical-align:middle}
 .join .btn{margin:6px 0}.acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 #boot{padding:60px 0;text-align:center;color:var(--muted)}
+/* text size & colours */
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 12px}
+.swatch{width:44px;height:44px;border-radius:12px;border:2px solid #cfc6b6;font:700 15px var(--zh);cursor:pointer}
+.swatch.on{outline:3px solid var(--teal);outline-offset:2px}
+.look-prev{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;margin:4px 0 10px;font-size:17px}
 </style>
 </head>
 <body>
-<header><div class="brand">學華語很簡單<small>Step-by-Step Mandarin · Taiwan</small></div><div class="hdr-r"><button class="phon-btn" data-phon aria-label="Switch pinyin / zhuyin">Pinyin</button><button id="gear" aria-label="Settings">⚙️</button></div></header>
+<header><div class="brand">學華語很簡單<small>Step-by-Step Mandarin · Taiwan</small></div><div class="hdr-r"><button class="phon-btn" id="aa" aria-label="Text size and colours">Aa</button><button class="phon-btn" data-phon aria-label="Switch pinyin / zhuyin">Pinyin</button><button id="gear" aria-label="Settings">⚙️</button></div></header>
 <main id="view"><div id="boot">載入中… Loading</div></main>
 <nav>
   <button data-tab="home" class="on"><span>🏠</span>Today</button>
