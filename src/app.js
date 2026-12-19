@@ -707,6 +707,8 @@ function qReplySpeak(Q, it) {
 }
 
 /* ========== TALK (role-play) ========== */
+// the learner asked 小美 a question back (嗎/呢/什麼/哪… or a question mark)
+const ASKS = /[嗎呢？?]|什麼|哪|誰|怎麼|幾點|幾歲|多少錢|為什麼|是不是|有沒有|要不要|對不對|好不好/;
 function renderTalk(lid) {
   setTab("talk");
   if (!lid) {
@@ -747,12 +749,27 @@ function renderTalk(lid) {
     const r = L.roleplay[step];
     bubble("me", alts[0], "", typed ? "" : "(heard by mic)");
     const id = "r" + L.id + "-" + step;
-    if (matchExpect(r.expect, alts)) {
+    const hit = list => (list || []).find(x => matchExpect(x.if, alts));
+    if (matchExpect(r.expect, alts) || hit(r.reacts)) { // an answer she has a reaction for counts as understood too
       if (ITEMS[id]) record(id, true);
-      const [oz, op, oe] = r.ok.split(";");
+      // 小美 reacts to WHAT was said: a matching `reacts` entry (e.g. yes / no / a preference) beats the default `ok`,
+      // and if the learner asked something back she answers it (`qa`), or admits she doesn't know.
+      const found = list => (list || []).find(x => matchExpect(x.if, alts));
+      const react = found(r.reacts);
+      const asked = alts.some(a => ASKS.test(a));
+      const ans = asked ? found(r.qa) : null;
+      const lines = [];
+      const [oz, op, oe] = (react ? react.say : r.ok).split(";");
       let name = ""; const m = norm(alts[0]).match(/我叫(.{1,4})/); if (step === 1 && L.id === 1 && m) name = m[1] + "，";
-      if (oz) { bubble("npc", name + oz, op || "", oe || ""); if (op) speak(name + oz); }
-      step++; setTimeout(npcTurn, 1100);
+      if (oz) lines.push([name + oz, op || "", oe || ""]);
+      // skip an answer that only repeats what the reaction already said (我也沒有哥哥。/ 我沒有哥哥。)
+      const same = (a, b) => { const x = [...norm(a)]; return x.length && x.filter(c => norm(b).includes(c)).length / x.length >= 0.75; };
+      if (ans) { if (!(lines.length && same(ans.say.split(";")[0], lines[0][0]))) lines.push(ans.say.split(";")); }
+      else if (asked) lines.push(["嗯……這個我也不太清楚耶！", "ǹg…… zhège wǒ yě bú tài qīngchǔ ye!", "Hmm… I'm not really sure about that one!"]);
+      (async () => {
+        for (const [z, p, e] of lines) { bubble("npc", z, p, e); if (p) await Promise.race([speak(z), new Promise(r => setTimeout(r, 1500 + 400 * z.length))]); }
+        step++; setTimeout(npcTurn, 900);
+      })();
     } else {
       tries++;
       if (tries >= 2) { if (ITEMS[id]) record(id, false); showHint(); }
